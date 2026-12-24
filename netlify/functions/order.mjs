@@ -6,7 +6,7 @@
 //   GEO_RADIUS_M    — необязательно: с какого расстояния от отеля принимать заказы, в метрах (обычно 200; 0 — не проверять)
 import { ITEMS, MENU_ID, ROOMS, RULES, isOpen, readItems, sum, tashkent } from "../lib/menu.mjs";
 import { config as bot, connectBot, sendAll, telegram } from "../lib/telegram.mjs";
-import { addRecord, changeRecord, getRecord, getStop, newId, removeKey } from "../lib/store.mjs";
+import { addRecord, changeRecord, getPlace, getRecord, getStop, newId, removeKey } from "../lib/store.mjs";
 import { buttonsFor } from "../lib/buttons.mjs";
 import { line, sameSite, tooMany } from "../lib/http.mjs";
 
@@ -139,7 +139,11 @@ export default async (req, context) => {
     ].join("\n");
   }
 
-  const place = checkPlace(body.geo);
+  let place = checkPlace(body.geo);
+  if (place === "far") {
+    const p = await safe(getPlace, null);
+    if (p && now < p.until && distance(p, body.geo) <= p.r + Math.min(body.geo.acc, MAX_ERROR_M)) place = "";
+  }
   if (place) return fail(403, place);
   if (tooMany("ip:" + ((context && context.ip) || "unknown"), MAX_PER_IP, now) || tooMany("all", MAX_TOTAL, now)) return fail(429, "too many");
   if (!bot().token) return fail(500, "server not configured");

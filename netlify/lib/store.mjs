@@ -42,6 +42,9 @@ async function update(key, empty, change) {
   }
   throw new Error("busy");
 }
+// Временное место для проверки: { lat, lon, r, until }. Хранится здесь, потому что код проекта открыт всем
+export const getPlace = () => store().get("place", { type: "json" });
+export const setPlace = (p) => store().setJSON("place", p);
 export const getStop = async () => (await store().get("stop", { type: "json" })) || [];
 export async function toggleStop(key) {
   const list = await update("stop", [], (l) => (l.includes(key) ? l.filter((k) => k !== key) : [...l, key]));
