@@ -4,10 +4,9 @@
 //   CHAT_IDS        — номера групп через запятую, например -1001111111111,-1002222222222
 //   ALLOWED_ORIGIN  — необязательно: другой сайт, с которого можно слать заказы, например https://hotel.uz
 //   GEO_RADIUS_M    — необязательно: с какого расстояния от отеля принимать заказы, в метрах (обычно 200; 0 — не проверять)
-import { createHash } from "node:crypto";
 import { ITEMS, MENU_ID, ROOMS, RULES, isOpen, readItems, sum, tashkent } from "../lib/menu.mjs";
 import { config as bot, connectBot, sendAll, telegram } from "../lib/telegram.mjs";
-import { addRecord, changeRecord, getPlace, getRecord, getStop, newId, removeKey, setPlace } from "../lib/store.mjs";
+import { addRecord, changeRecord, getPlace, getRecord, getStop, newId, removeKey } from "../lib/store.mjs";
 import { buttonsFor } from "../lib/buttons.mjs";
 import { line, sameSite, tooMany } from "../lib/http.mjs";
 
@@ -104,13 +103,6 @@ export default async (req, context) => {
   if (raw.length > 10000) return fail(413, "too long");
   let body;
   try { body = JSON.parse(raw) || {}; } catch { return fail(400, "bad json"); }
-
-  if (body.setPlace) {   // разовая настройка, убирается сразу после неё
-    const { key, lat, lon, r } = body.setPlace, until = Date.parse(RULES.openUntil);
-    if (createHash("sha256").update(String(key)).digest("hex") !== "89ad777d0e55416512c7108c865f3c2c94bfc75aae74b0821ff6ce0daddd9b3f" || ![lat, lon, r].every(Number.isFinite) || r > 1000) return fail(403, "data");
-    await setPlace({ lat, lon, r, until });
-    return json(200, { ok: true, until });
-  }
 
   const call = body.type === "call", { time } = tashkent(now);
   if (!newId(body.id)) return fail(400, "data");
