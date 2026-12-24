@@ -1013,16 +1013,27 @@ function teaBlock(ci, ii, it) {
   return `<div class="nutri"><ul class="ingr">${chipsHTML(base, list.map(n => ({ n })))}</ul><p class="note">${ui("tapIng")}</p></div>`;
 }
 function toggleIng(base, idx, el) {
+  const was = keyFor(base);
   const arr = EXCL[base] || [];
   const at = arr.indexOf(idx);
   if (at >= 0) arr.splice(at, 1); else arr.push(idx);
   EXCL[base] = arr;
   el.classList.toggle("off");
+  rekeyCart(was, keyFor(base));
   if (base[0] === "f") {
     const meta = el.closest(".nutri").querySelector(".meta");
     meta.innerHTML = metaHTML(base);
   }
 }
+// Блюдо уже в корзине: изменение состава относится и к нему
+function rekeyCart(from, to) {
+  if (!cart[from]) return;
+  const old = { ...cart };
+  for (const k in cart) delete cart[k];
+  for (const k in old) { const n = k === from ? to : k; cart[n] = (cart[n] || 0) + old[k]; }
+  cartChanged();
+}
+for (const k in cart) { const { base, ex } = splitKey(k); if (ex.length) EXCL[base] = ex; }   // после перезагрузки страницы
 let cleared = null;       // корзина до очистки, чтобы её можно было вернуть
 function cartChanged() { orderId = 0; save(); renderCart(); }
 function addItem(base) { const k = keyFor(base); cart[k] = (cart[k] || 0) + 1; cleared = null; cartChanged(); }
@@ -1089,6 +1100,7 @@ function afterSplash() {
 }
 function escHTML(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 // Текст заказа для персонала — всегда на русском
+const LANG_RU = { ru: "русский", en: "английский", uz: "узбекский", zh: "китайский", ja: "японский" };   // для персонала
 function buildOrder() {
   const prev = lang;
   lang = "ru";
@@ -1106,8 +1118,9 @@ function buildOrder() {
     `${head}  ·  ${hh}  ·  № ${orderNo()}`,
     `Имя: ${guest.name}`,
     `Телефон: ${guest.phone}`,
+    `Язык гостя: ${LANG_RU[lang]}`,
     "",
-    ...lines.map(l => `${l.qty} × ${l.name}${l.excl.length ? "\n    без: " + l.excl.join(", ") : ""}`),
+    ...lines.map(l => `${l.qty} × ${l.name}${l.excl.length ? "\n    ❗ БЕЗ: " + l.excl.join(", ") : ""}`),
     "",
     `ИТОГО: ${total.toLocaleString("ru-RU")} сум`,
     ...(tip ? [`Чаевые ${tipPct}%: ${tip.toLocaleString("ru-RU")} сум`, `К оплате: ${(total + tip).toLocaleString("ru-RU")} сум`] : [])
