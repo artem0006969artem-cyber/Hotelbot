@@ -23,6 +23,48 @@ function hostOf(url) {
   try { return new URL(url).host; } catch { return ""; }
 }
 
+// Убираем частые ошибки при вставке: пробелы, кавычки, лишнее слово bot перед токеном
+const clean = (v) => String(v || "").trim().replace(/^["']+|["']+$/g, "").trim();
+function config() {
+  return {
+    token: clean(process.env.BOT_TOKEN).replace(/^bot(?=\d)/i, ""),
+    ids: clean(process.env.CHAT_IDS || process.env.CHAT_ID).split(/[,;\s]+/).map(clean).filter(Boolean),
+  };
+}
+
+async function telegram(token, method, data) {
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data || {}),
+      signal: AbortSignal.timeout(4000),
+    });
+    return await r.json();
+  } catch (e) {
+    return { ok: false, description: "no connection: " + e.name };
+  }
+}
+
+// Отправка в один чат. Если группа стала супергруппой, Telegram сообщает новый номер, пробуем его
+async function send(token, chat_id, text) {
+  let r = await telegram(token, "sendMessage", { chat_id, text });
+  const moved = !r.ok && r.parameters && r.parameters.migrate_to_chat_id;
+  if (moved) r = await telegram(token, "sendMessage", { chat_id: moved, text });
+  if (!r.ok) console.error("telegram", r.description);   // причина видна в логах Netlify
+  return !!r.ok;
+}
+
+// Проверка настроек: /.netlify/functions/order?check=1. Ничего не отправляет, токен и номера не показывает
+async function check() {
+  const { token, ids } = config();
+  if (!token || !ids.length) return { BOT_TOKEN: token ? "set" : "missing", CHAT_IDS: ids.length ? "set" : "missing" };
+  const me = await telegram(token, "getMe");
+  if (!me.ok) return { BOT_TOKEN: me.description };
+  const chats = await Promise.all(ids.slice(0, 5).map((chat_id) => telegram(token, "getChat", { chat_id })));
+  return { BOT_TOKEN: "ok", CHAT_IDS: chats.map((c) => (c.ok ? "ok, " + c.result.type : c.description)) };
+}
+
 exports.handler = async (event) => {
   const headers = event.headers || {};
   const allowed = process.env.ALLOWED_ORIGIN || "";
@@ -38,6 +80,10 @@ exports.handler = async (event) => {
   });
 
   if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers: cors, body: "" };
+  if (event.httpMethod === "GET" && (event.queryStringParameters || {}).check) {
+    if (tooMany("check", 10, Date.now())) return json(429, { ok: false, error: "too many" });
+    return json(200, await check());
+  }
   if (event.httpMethod !== "POST") return json(405, { ok: false, error: "method" });
 
   // Заказ принимаем только со своего сайта (браузер всегда присылает Origin для POST)
@@ -69,22 +115,10 @@ exports.handler = async (event) => {
     return json(429, { ok: false, error: "too many" });
   }
 
-  const token = process.env.BOT_TOKEN;
-  const ids = (process.env.CHAT_IDS || process.env.CHAT_ID || "")
-    .split(",").map((s) => s.trim()).filter(Boolean);
+  const { token, ids } = config();
   if (!token || ids.length === 0) return json(500, { ok: false, error: "server not configured" });
 
-  const results = await Promise.all(ids.map((chat_id) =>
-    fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id, text: "🛎 Новый заказ\n\n" + text }),
-      signal: AbortSignal.timeout(8000),
-    }).then(async (r) => {
-      if (!r.ok) console.error("telegram", chat_id, r.status, await r.text());   // причина видна в логах Netlify
-      return r.ok;
-    }).catch((e) => { console.error("telegram", chat_id, e.name); return false; })
-  ));
+  const results = await Promise.all(ids.map((id) => send(token, id, "🛎 Новый заказ\n\n" + text)));
 
   const sent = results.filter(Boolean).length;
   return json(sent > 0 ? 200 : 502, { ok: sent > 0, sent, total: ids.length });
