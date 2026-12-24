@@ -88,10 +88,11 @@ export default async (req, context) => {
   if (req.method === "GET") {
     if (url.searchParams.has("check")) return tooMany("check", 10, now) ? fail(429, "too many") : json(200, await check());
     if (url.searchParams.has("state")) {   // стоп-лист и статусы заказов этого гостя
-      const wanted = url.searchParams.get("state").split(",").filter(newId).slice(0, 3);
+      const wanted = url.searchParams.get("state").split(",").filter(newId).slice(0, 12);
       const [stop, ...recs] = await Promise.all([safe(getStop, []), ...wanted.map((id) => safe(() => getRecord(id), null))]);
       return json(200, { ok: true, open: isOpen(), stop: [...ITEMS.values()].filter((i) => stop.includes(i.key)).map((i) => i.base),
-        st: Object.fromEntries(wanted.map((id, i) => [id, recs[i] ? recs[i].st : ""])) });
+        st: Object.fromEntries(wanted.map((id, i) => [id, recs[i] ? recs[i].st : ""])),
+        ago: Object.fromEntries(wanted.flatMap((id, i) => (recs[i] && recs[i].et ? [[id, now - recs[i].et]] : []))) });   // сколько прошло с нажатия кнопки
     }
   }
   if (req.method !== "POST") return fail(405, "method");

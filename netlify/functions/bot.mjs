@@ -22,7 +22,7 @@ async function orderButton(q, act, id) {
   if (!FROM[act]) return say("");
   const who = [q.from.first_name, q.from.last_name].filter(Boolean).join(" ").slice(0, 40) || "Персонал";
   const { rec, done } = await changeRecord(id, (r) => (FROM[act].includes(r.st) && (act === "going") === (r.type === "call")
-    ? { ...r, st: act, log: [...r.log, `${LOG[act]}: ${who}, ${tashkent().time}`] } : null));
+    ? { ...r, st: act, et: Date.now(), log: [...r.log, `${LOG[act]}: ${who}, ${tashkent().time}`] } : null));
   if (!rec) return say("Заказ слишком старый", true);
   if (!done) await say("Уже отмечено:\n" + rec.log.at(-1), true);
   // Обновляем сообщение во всех группах, даже если нажали второй раз: вдруг прошлое обновление не дошло
