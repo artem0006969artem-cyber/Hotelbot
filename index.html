@@ -137,7 +137,11 @@ summary::-webkit-details-marker{display:none}
 .forget{margin-top:10px;text-align:center}
 .forget .link-btn{color:var(--muted)}
 .forget .link-btn.sure{color:#ffb4a4}
-.geo-note{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.4}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-top:4px}
+.pay span{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.pay .tip{padding:8px 6px}
+.pay.bad .tip{border-color:#ffb4a4}
+.geo-note{margin:14px 0 0;color:var(--muted);font-size:12.5px;line-height:1.4}
 .wait-call{margin:16px 0 0;padding:14px 16px;border-radius:18px;border:1px solid var(--edge);background:rgba(227,178,98,.14);color:var(--ivory);font-weight:600;line-height:1.5}
 .wait-call b{color:var(--gold)}
 .done .draw{animation-duration:.6s}
@@ -176,11 +180,13 @@ svg.emblem{width:120px;height:120px;margin:0 auto 16px;fill:none;stroke:var(--go
 .room-input{width:100%;margin-top:12px;padding:13px 16px;border-radius:18px;border:1px solid var(--edge);background:rgba(10,16,34,.4);color:var(--ivory);font:600 16px Manrope,sans-serif}
 .room-input::placeholder{color:var(--muted);font-weight:400}
 .room-input.bad{border-color:#ffb4a4}
-.gate-langs{display:none;flex-wrap:wrap;gap:0 13px;margin:0 0 6px}
-.gate-langs button{border:0;background:none;padding:8px 0;color:var(--muted);font:600 13px Manrope,sans-serif;cursor:pointer}
-@media (max-height:640px){#guestSheet h2{font-size:26px;margin-bottom:2px}#guestSheet .room-input{margin-top:8px;padding:10px 16px}#guestSheet .tips{margin-top:8px!important}#guestSheet .pick-btn{margin-top:10px}}
-.gate-langs button.on{color:var(--gold)}
-.must .gate-langs{display:flex}.must .sheet-card{max-height:calc(100dvh - 28px)}.must .grab::before{opacity:0}
+.gate-langs{display:none;margin:0 0 14px}
+.gate-langs b{display:block;margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:600}
+.gate-langs>div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gate-langs button{min-height:40px;padding:4px 2px;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.1);color:var(--ivory);font:600 14px Manrope,sans-serif;cursor:pointer}
+@media (max-height:640px){.gate-langs{margin-bottom:8px}.gate-langs button{font-size:13px}.gate-langs b{margin-bottom:4px}.gate-langs button{min-height:34px}#guestSheet h2{font-size:26px;margin-bottom:2px}#guestSheet .room-input{margin-top:8px;padding:10px 16px}#guestSheet .tips{margin-top:8px!important}#guestSheet .pick-btn{margin-top:10px}}
+.gate-langs button.on{background:var(--gold);color:var(--indigo);border-color:transparent}
+.must .gate-langs{display:block}.must .sheet-card{max-height:calc(100dvh - 28px)}.must .grab::before{opacity:0}
 .room-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(227,178,98,.18)}
 .qr{background:#fff;padding:12px;border-radius:20px;width:fit-content;margin:14px auto}
 .qr svg{display:block;width:240px;height:240px}
@@ -363,6 +369,7 @@ footer b{color:var(--gold);font-weight:600}
   </button>
   <div class="glass lang-menu" role="menu">
     <button type="button" role="menuitem" data-lang="ru">Русский <span>RU</span></button>
+    <button type="button" role="menuitem" data-lang="uk">Українська <span>UA</span></button>
     <button type="button" role="menuitem" data-lang="en">English <span>EN</span></button>
     <button type="button" role="menuitem" data-lang="uz">O'zbekcha <span>UZ</span></button>
     <button type="button" role="menuitem" data-lang="zh">中文 <span>ZH</span></button>
@@ -458,8 +465,8 @@ footer b{color:var(--gold);font-weight:600}
 </nav>
 <div id="guestSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="guestTitle">
   <div class="sheet-card"><div class="grab"></div><div class="sheet-in">
+    <div class="gate-langs"><b>🌐 Til · Язык · Language</b><div id="gateLangs" role="group" aria-label="Language"></div></div>
     <h2 id="guestTitle"></h2>
-    <div class="gate-langs" id="gateLangs"></div>
     <p class="note" id="guestSub"></p>
     <input id="guestName" class="room-input" autocomplete="name" autocapitalize="words" maxlength="40" enterkeyhint="next">
     <input id="guestPhone" class="room-input" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" enterkeyhint="next">
@@ -486,11 +493,12 @@ footer b{color:var(--gold);font-weight:600}
 <script>
 // ---------- ТЕКСТЫ ИНТЕРФЕЙСА ----------
 const UI = {
-ru: { home:"Главная", search:"Найти блюдо или напиток", notFound:"Ничего не нашлось. Попробуйте другое слово.", addOrder:"В корзину", whereTo:"Указать ваши данные", specify:"указать", orQR:"Показать официанту", qrDone:"Официант принял заказ", undo:"Вернуть корзину", g:"г", sending:"Отправляем…", sentTitle:"Заказ отправлен", sentNote:"Номер заказа", tooMany:"Слишком много заказов подряд. Подождите минуту и попробуйте снова.", qrFail:"QR-код не загрузился. Покажите персоналу текст заказа.", orNoTable:"Укажите номер комнаты", grpAlc:"Алкоголь", grpSoft:"Безалкогольное", gStaff:"Персонал", gTitle:"Гость опаздывает на ужин", gHint:"Стрелки или свайп — смена ряда. Пробел или свайп вверх — прыжок (держите для высокого). Вниз — пригнуться. Не дайте персоналу себя догнать.", gScore:"Счёт", gBest:"Рекорд", gStart:"Нажмите, чтобы начать", gOver:"Вас догнали! Счёт", gUnlock:"Игра открыта!", ny:"С Новым годом!", sendOrder:"Сделать заказ", sendFail:"Не удалось отправить, попробуйте ещё раз", restNoNum:"Ресторан", optTable:"Номер стола необязательно", guestName:"Ваше имя", guestPhone:"Телефон", needName:"Укажите ваше имя", needPhone:"Укажите номер телефона полностью", waitCall:"Ожидайте звонка от персонала для подтверждения заказа", geoNote:"Перед отправкой сайт проверит по геолокации, что вы в отеле", geoCheck:"Проверяем…", geoDenied:"Без доступа к геолокации заказать нельзя. Разрешите его этому сайту в настройках браузера и попробуйте ещё раз.", geoFail:"Не удалось определить, где вы. Включите геолокацию на телефоне и попробуйте ещё раз.", geoFar:"Заказать можно только из отеля: Шота Руставели, 111.", noRoom:"Такой комнаты в отеле нет. Проверьте номер.", forget:"Забыть меня", forgetSure:"Точно? Нажмите ещё раз, всё сотрётся", guestTitle:"Ваши данные", guestSub:"Заполните, чтобы мы могли принять заказ. Телефон нужен только для его подтверждения.", pRoom:"В номере", pRest:"В ресторане", guestGo:"Продолжить", guestChange:"изменить", guestAsk:"Укажите ваши данные", inRoom:"Комната", inRest:"Стол", guestNumRoomPh:"Номер комнаты, например 305", guestNumRestPh:"Номер стола", backStep:"Назад", showWaiter:"Покажите этот код официанту или бармену", orderTooLong:"Заказ слишком большой для одного кода. Разделите его на два.", tapIng:"Нажмите на ингредиент, чтобы убрать его", without:"без", abv:"Крепость", hintTeapot:"Цена за чайник 0,5 л", perTeapot:"за чайник 0,5 л", out:"Выход", kcal:"Ккал", prot:"Белки", fat:"Жиры", carb:"Углеводы", approx:"Значения ориентировочные, не лабораторные.", clarify:"Рецептура уточняется. ", hintLiter:"Цена за 1 л", perLiter:"за 1 л", hint100:"Цена за 100 г", per100:"за 100 г", hintPiece:"Цена за штуку", perPiece:"за штуку", pickTitle:"Не можете выбрать?", pickSub:"Укажите количество персон, и по салату и второму блюду на каждого добавится в корзину. Веганские позиции отмечены по составу, уточняйте у персонала.", persons:"Персон", vegan:"Питание", regular:"Обычное", veganYes:"Веган", pickBtn:"Подобрать заказ", sub:"Выберите раздел меню", rest:"Ресторан", restDesc:"Блюда, состав, вес и калории", bar:"Бар", barDesc:"Пиво, виски, водка, ром и другое", contacts:"Контакты", cRest:"Ресторан", cBar:"Бар", cRecep:"Ресепшен", notePhone:"Набирайте номера с телефона, который стоит в вашем номере.", back:"← Назад", footer:"Цены указаны в сумах", cart:"Корзина", cartEmpty:"Корзина пуста. Нажмите + у позиции, чтобы добавить.", total:"К оплате", noTip:"Без чаевых", tips:"Чаевые", tipNote:"Чаевые округлены до 1 000 сум. Их можно отдать бармену или официанту наличными.", sum:"Сумма заказа", clear:"Очистить", close:"Закрыть", cur:"сум", tbd:"уточняется", hintBottle:"Цена за бутылку", hint50:"Цена за 50 г", hintPortion:"Цена за порцию", perBottle:"за бутылку", per50:"за 50 г", perPortion:"за порцию", noDesc:"Состав, вес и калорийность скоро добавим.", welcome:"Добро пожаловать" },
-en: { home:"Home", search:"Search food and drinks", notFound:"Nothing found. Try another word.", addOrder:"Add to cart", whereTo:"Enter your details", specify:"set", orQR:"Show to waiter", qrDone:"The waiter took my order", undo:"Restore cart", g:"g", sending:"Sending…", sentTitle:"Order sent", sentNote:"Order number", tooMany:"Too many orders in a row. Please wait a minute and try again.", qrFail:"The QR code did not load. Please show the order text to the staff.", orNoTable:"Enter your room number", grpAlc:"Alcohol", grpSoft:"Non-alcoholic", gStaff:"Staff", gTitle:"The guest is late for dinner", gHint:"Arrows or swipe to change lane. Space or swipe up to jump (hold for higher). Down to slide. Don't let the staff catch you.", gScore:"Score", gBest:"Best", gStart:"Tap to start", gOver:"Caught! Score", gUnlock:"Game unlocked!", ny:"Happy New Year!", sendOrder:"Place order", sendFail:"Could not send, please try again", restNoNum:"Restaurant", optTable:"Table number is optional", guestName:"Your name", guestPhone:"Phone number", needName:"Please enter your name", needPhone:"Please enter your full phone number", waitCall:"Please wait for a call from our staff to confirm your order", geoNote:"Before sending, the site checks your location to confirm you are at the hotel", geoCheck:"Checking…", geoDenied:"You can't order without location access. Allow it for this site in your browser settings and try again.", geoFail:"We couldn't find your location. Turn on location on your phone and try again.", geoFar:"You can only order from inside the hotel: 111 Shota Rustaveli Street.", noRoom:"There is no such room in the hotel. Please check the number.", forget:"Forget me", forgetSure:"Sure? Tap again to erase everything", guestTitle:"Your details", guestSub:"Please fill this in so we can take your order. Your phone is only used to confirm it.", pRoom:"In my room", pRest:"In the restaurant", guestGo:"Continue", guestChange:"change", guestAsk:"Enter your details", inRoom:"Room", inRest:"Table", guestNumRoomPh:"Room number, e.g. 305", guestNumRestPh:"Table number", backStep:"Back", showWaiter:"Show this code to the waiter or bartender", orderTooLong:"The order is too large for one code. Please split it in two.", tapIng:"Tap an ingredient to remove it", without:"without", abv:"ABV", hintTeapot:"Price per 0.5 L teapot", perTeapot:"per 0.5 L teapot", out:"Yield", kcal:"kcal", prot:"Protein", fat:"Fat", carb:"Carbs", approx:"Values are approximate, not lab-tested.", clarify:"Recipe to be confirmed. ", hintLiter:"Price per 1 L", perLiter:"per 1 L", hint100:"Price per 100 g", per100:"per 100 g", hintPiece:"Price per piece", perPiece:"per piece", pickTitle:"Can't decide?", pickSub:"Choose the number of guests and we'll add a salad and a main course for each person to your cart. Vegan dishes are based on ingredients; please check with staff.", persons:"Guests", vegan:"Diet", regular:"Regular", veganYes:"Vegan", pickBtn:"Pick my order", sub:"Choose a section", rest:"Restaurant", restDesc:"Dishes, ingredients, weight and calories", bar:"Bar", barDesc:"Beer, whisky, vodka, rum and more", contacts:"Contacts", cRest:"Restaurant", cBar:"Bar", cRecep:"Reception", notePhone:"Please dial the numbers from the phone in your room.", back:"← Back", footer:"Prices in UZS", cart:"Cart", cartEmpty:"Your cart is empty. Tap + on an item to add it.", total:"To pay", noTip:"No tip", tips:"Tip", tipNote:"Tips are rounded to the nearest 1,000 UZS. You can give them to the bartender or waiter in cash.", sum:"Order total", clear:"Clear", close:"Close", cur:"UZS", tbd:"TBA", hintBottle:"Price per bottle", hint50:"Price per 50 g", hintPortion:"Price per portion", perBottle:"per bottle", per50:"per 50 g", perPortion:"per portion", noDesc:"Ingredients, weight and calories coming soon.", welcome:"Welcome" },
-uz: { home:"Asosiy", search:"Taom yoki ichimlik qidirish", notFound:"Hech narsa topilmadi. Boshqa so'z yozing.", addOrder:"Savatga", whereTo:"Ma'lumotlarni kiritish", specify:"ko'rsatish", orQR:"Ofitsiantga ko'rsatish", qrDone:"Ofitsiant buyurtmani oldi", undo:"Savatni qaytarish", g:"g", sending:"Yuborilmoqda…", sentTitle:"Buyurtma yuborildi", sentNote:"Buyurtma raqami", tooMany:"Ketma-ket juda ko'p buyurtma. Bir daqiqa kutib, qayta urining.", qrFail:"QR kod yuklanmadi. Buyurtma matnini xodimga ko'rsating.", orNoTable:"Xona raqamini kiriting", grpAlc:"Alkogol", grpSoft:"Alkogolsiz", gStaff:"Xodimlar", gTitle:"Mehmon kechki ovqatga kechikmoqda", gHint:"Strelkalar yoki surish — qator. Probel yoki yuqoriga surish — sakrash (ushlab turing). Pastga — egilish. Xodimlar sizni ushlamasin.", gScore:"Ball", gBest:"Rekord", gStart:"Boshlash uchun bosing", gOver:"Sizni ushlashdi! Ball", gUnlock:"O'yin ochildi!", ny:"Yangi yil bilan!", sendOrder:"Buyurtma berish", sendFail:"Yuborib bo\'lmadi, qayta urining", restNoNum:"Restoran", optTable:"Stol raqami ixtiyoriy", guestName:"Ismingiz", guestPhone:"Telefon raqami", needName:"Ismingizni kiriting", needPhone:"Telefon raqamini to'liq kiriting", waitCall:"Buyurtmani tasdiqlash uchun xodimimiz qo'ng'irog'ini kuting", geoNote:"Yuborishdan oldin sayt geolokatsiya orqali mehmonxonada ekaningizni tekshiradi", geoCheck:"Tekshirilmoqda…", geoDenied:"Geolokatsiyaga ruxsatsiz buyurtma berib bo'lmaydi. Brauzer sozlamalarida ushbu saytga ruxsat bering va qayta urinib ko'ring.", geoFail:"Joylashuvingizni aniqlab bo'lmadi. Telefonda geolokatsiyani yoqing va qayta urinib ko'ring.", geoFar:"Faqat mehmonxonadan buyurtma berish mumkin: Shota Rustaveli, 111.", noRoom:"Mehmonxonada bunday xona yo'q. Raqamni tekshiring.", forget:"Meni unutish", forgetSure:"Aniqmi? Hammasini o'chirish uchun yana bosing", guestTitle:"Ma'lumotlaringiz", guestSub:"Buyurtmani qabul qilishimiz uchun to'ldiring. Telefon faqat buyurtmani tasdiqlash uchun kerak.", pRoom:"Xonada", pRest:"Restoranda", guestGo:"Davom etish", guestChange:"o'zgartirish", guestAsk:"Ma'lumotlaringizni kiriting", inRoom:"Xona", inRest:"Stol", guestNumRoomPh:"Xona raqami, masalan 305", guestNumRestPh:"Stol raqami", backStep:"Orqaga", showWaiter:"Ushbu kodni ofitsiant yoki barmenga ko'rsating", orderTooLong:"Buyurtma bitta kod uchun juda katta. Ikkitaga bo'ling.", tapIng:"Ingredientga bosing, olib tashlash uchun", without:"siz", abv:"Mustahkamlik", hintTeapot:"0,5 l choynak narxi", perTeapot:"0,5 l choynak", out:"Chiqish", kcal:"kkal", prot:"Oqsil", fat:"Yog'", carb:"Uglevod", approx:"Qiymatlar taxminiy, laboratoriya tekshiruvidan o'tmagan.", clarify:"Retsept aniqlanmoqda. ", hintLiter:"1 l uchun narx", perLiter:"1 l", hint100:"100 g uchun narx", per100:"100 g", hintPiece:"Bir dona narxi", perPiece:"dona", pickTitle:"Tanlay olmayapsizmi?", pickSub:"Kishilar sonini tanlang, har bir kishi uchun salat va asosiy taom savatga qo'shiladi. Vegan pozitsiyalar tarkibi bo'yicha belgilangan, xodimdan aniqlang.", persons:"Kishi", vegan:"Ovqatlanish", regular:"Oddiy", veganYes:"Vegan", pickBtn:"Buyurtmani tanlash", sub:"Bo'limni tanlang", rest:"Restoran", restDesc:"Taomlar, tarkibi, og'irligi va kaloriyasi", bar:"Bar", barDesc:"Pivo, viski, vodka, rom va boshqalar", contacts:"Kontaktlar", cRest:"Restoran", cBar:"Bar", cRecep:"Qabulxona", notePhone:"Raqamlarni xonangizdagi telefondan terib oling.", back:"← Orqaga", footer:"Narxlar so'mda", cart:"Savat", cartEmpty:"Savat bo'sh. Qo'shish uchun pozitsiya yonidagi + tugmasini bosing.", total:"To'lovga", noTip:"Choychaqasiz", tips:"Choychaqa", tipNote:"Choychaqa 1 000 so'mgacha yaxlitlanadi. Uni barmen yoki ofitsiantga naqd pulda berishingiz mumkin.", sum:"Buyurtma summasi", clear:"Tozalash", close:"Yopish", cur:"so'm", tbd:"aniqlanmoqda", hintBottle:"Bir shisha narxi", hint50:"50 g uchun narx", hintPortion:"Bir porsiya narxi", perBottle:"bir shisha", per50:"50 g", perPortion:"porsiya", noDesc:"Tarkibi, og'irligi va kaloriyasi tez orada qo'shiladi.", welcome:"Xush kelibsiz" },
-  zh: { home:"首页", search:"搜索菜品或饮品", notFound:"未找到，请换个词试试。", addOrder:"加入购物车", whereTo:"填写您的信息", specify:"填写", orQR:"出示给服务员", qrDone:"服务员已接单", undo:"恢复购物车", g:"克", sending:"正在发送…", sentTitle:"订单已发送", sentNote:"订单号", tooMany:"连续下单过多，请等一分钟后再试。", qrFail:"二维码未能加载，请向工作人员出示订单文字。", orNoTable:"请输入房间号", sendOrder:"下单", sendFail:"发送失败，请重试", backStep:"返回", grpAlc:"酒类", grpSoft:"无酒精", ny:"新年快乐！", guestName:"您的姓名", guestPhone:"电话号码", needName:"请填写您的姓名", needPhone:"请填写完整的电话号码", waitCall:"请等待工作人员来电确认订单", geoNote:"发送前，网站会通过定位确认您在酒店内", geoCheck:"正在确认…", geoDenied:"未开启定位权限无法下单。请在浏览器设置中允许本网站获取位置，然后重试。", geoFail:"无法确定您的位置。请打开手机定位后重试。", geoFar:"只能在酒店内下单：Shota Rustaveli 街 111 号。", noRoom:"酒店没有这个房间，请检查房间号。", forget:"清除我的信息", forgetSure:"确定吗？再点一次将全部清除", guestTitle:"您的信息", guestSub:"请填写以下信息以便我们接单。电话仅用于确认订单。", pRoom:"在房间", pRest:"在餐厅", guestGo:"继续", guestChange:"修改", guestAsk:"请填写您的信息", inRoom:"房间", inRest:"桌号", guestNumRoomPh:"房间号，例如 305", guestNumRestPh:"桌号", optTable:"桌号可不填", restNoNum:"餐厅", pickTitle:"拿不定主意？", pickSub:"选择人数，每位顾客会自动加入一份沙拉和一份主菜。素食菜品按配料标注，请向工作人员确认。", persons:"人数", vegan:"饮食", regular:"普通", veganYes:"素食", pickBtn:"自动选餐", sub:"请选择菜单类别", rest:"餐厅", restDesc:"菜品、配料、重量与热量", bar:"酒吧", barDesc:"啤酒、威士忌、伏特加、朗姆酒等", contacts:"联系方式", cRest:"餐厅", cBar:"酒吧", cRecep:"前台", notePhone:"请使用房间内的电话拨打以上号码。", back:"← 返回", footer:"价格单位：苏姆", cart:"购物车", cartEmpty:"购物车是空的。点击商品旁的 + 即可添加。", total:"应付金额", noTip:"不付小费", tips:"小费", tipNote:"小费按1000苏姆取整，可以现金支付给酒保或服务员。", sum:"订单金额", clear:"清空", close:"关闭", cur:"苏姆", tbd:"待定", hintBottle:"每瓶价格", hint50:"每50克价格", hintPortion:"每份价格", perBottle:"每瓶", per50:"每50克", perPortion:"每份", noDesc:"配料、重量和热量即将添加。", welcome:"欢迎光临", hintLiter:"每升价格", perLiter:"每升", hint100:"每100克价格", per100:"每100克", hintPiece:"每件价格", perPiece:"每件", abv:"酒精度", hintTeapot:"每0.5升茶壶价格", perTeapot:"每0.5升茶壶", tapIng:"点击配料即可移除", without:"不要", out:"份量", kcal:"热量", prot:"蛋白质", fat:"脂肪", carb:"碳水化合物", approx:"数值为估算，并非实验室检测。", clarify:"配方待确认。", showWaiter:"请将此二维码出示给服务员或酒保", orderTooLong:"订单太大，无法生成一个二维码，请分成两个订单。" },
-  ja: { home:"ホーム", search:"料理・飲み物を検索", notFound:"見つかりませんでした。別の言葉でお試しください。", addOrder:"カートに追加", whereTo:"お客様情報を入力", specify:"入力", orQR:"ウェイターに見せる", qrDone:"ウェイターが注文を受けました", undo:"カートを元に戻す", g:"g", sending:"送信中…", sentTitle:"注文を送信しました", sentNote:"注文番号", tooMany:"注文が続きすぎています。1分ほど待ってからもう一度お試しください。", qrFail:"QRコードを読み込めませんでした。注文内容をスタッフにお見せください。", orNoTable:"部屋番号を入力してください", sendOrder:"注文する", sendFail:"送信できませんでした。もう一度お試しください", backStep:"戻る", grpAlc:"お酒", grpSoft:"ノンアルコール", ny:"明けましておめでとうございます！", guestName:"お名前", guestPhone:"電話番号", needName:"お名前を入力してください", needPhone:"電話番号を正しく入力してください", waitCall:"ご注文確認のため、スタッフからのお電話をお待ちください", geoNote:"送信前に、位置情報でホテル内にいらっしゃることを確認します", geoCheck:"確認中…", geoDenied:"位置情報の許可がないと注文できません。ブラウザの設定でこのサイトに許可してから、もう一度お試しください。", geoFail:"現在地を確認できませんでした。スマートフォンの位置情報をオンにして、もう一度お試しください。", geoFar:"ご注文はホテル内からのみ可能です：Shota Rustaveli 111。", noRoom:"該当する客室がありません。部屋番号をご確認ください。", forget:"私の情報を消去", forgetSure:"よろしいですか？もう一度押すとすべて消去されます", guestTitle:"お客様情報", guestSub:"ご注文を承るためにご入力ください。電話番号はご注文の確認にのみ使用します。", pRoom:"客室にいます", pRest:"レストランにいます", guestGo:"次へ", guestChange:"変更", guestAsk:"お客様情報を入力してください", inRoom:"部屋", inRest:"テーブル", guestNumRoomPh:"部屋番号（例：305）", guestNumRestPh:"テーブル番号", optTable:"テーブル番号は任意です", restNoNum:"レストラン", pickTitle:"選べませんか？", pickSub:"人数を選ぶと、お一人ごとにサラダとメイン料理がカートに追加されます。ヴィーガン料理は材料をもとに表示しています。スタッフにご確認ください。", persons:"人数", vegan:"食事", regular:"通常", veganYes:"ヴィーガン", pickBtn:"おまかせで注文", sub:"メニューをお選びください", rest:"レストラン", restDesc:"料理・材料・重量・カロリー", bar:"バー", barDesc:"ビール、ウイスキー、ウォッカ、ラムなど", contacts:"連絡先", cRest:"レストラン", cBar:"バー", cRecep:"フロント", notePhone:"客室の電話から上記の番号におかけください。", back:"← 戻る", footer:"価格はスム建て", cart:"カート", cartEmpty:"カートは空です。商品の + を押して追加してください。", total:"お支払い額", noTip:"チップなし", tips:"チップ", tipNote:"チップは1,000スム単位で調整されます。バーテンダーやウェイターに現金でお渡しいただけます。", sum:"注文金額", clear:"クリア", close:"閉じる", cur:"スム", tbd:"未定", hintBottle:"1本あたりの価格", hint50:"50gあたりの価格", hintPortion:"1人前の価格", perBottle:"1本", per50:"50g", perPortion:"1人前", noDesc:"材料・重量・カロリーは近日追加予定です。", welcome:"ようこそ", hintLiter:"1リットルあたりの価格", perLiter:"1リットル", hint100:"100gあたりの価格", per100:"100g", hintPiece:"1個あたりの価格", perPiece:"1個", abv:"アルコール度数", hintTeapot:"0.5Lポットの価格", perTeapot:"0.5Lポット", tapIng:"材料をタップすると取り除けます", without:"抜き", out:"重量", kcal:"カロリー", prot:"タンパク質", fat:"脂質", carb:"炭水化物", approx:"数値は目安で、実験室での測定値ではありません。", clarify:"レシピは確認中です。", showWaiter:"このQRコードをウェイターまたはバーテンダーにお見せください", orderTooLong:"注文が1つのコードには大きすぎます。2つに分けてください。" }
+ru: { home:"Главная", search:"Найти блюдо или напиток", notFound:"Ничего не нашлось. Попробуйте другое слово.", addOrder:"В корзину", whereTo:"Указать ваши данные", specify:"указать", orQR:"Показать официанту", qrDone:"Официант принял заказ", undo:"Вернуть корзину", g:"г", sending:"Отправляем…", sentTitle:"Заказ отправлен", sentNote:"Номер заказа", tooMany:"Слишком много заказов подряд. Подождите минуту и попробуйте снова.", qrFail:"QR-код не загрузился. Покажите персоналу текст заказа.", orNoTable:"Укажите номер комнаты", grpAlc:"Алкоголь", grpSoft:"Безалкогольное", gStaff:"Персонал", gTitle:"Гость опаздывает на ужин", gHint:"Стрелки или свайп — смена ряда. Пробел или свайп вверх — прыжок (держите для высокого). Вниз — пригнуться. Не дайте персоналу себя догнать.", gScore:"Счёт", gBest:"Рекорд", gStart:"Нажмите, чтобы начать", gOver:"Вас догнали! Счёт", gUnlock:"Игра открыта!", ny:"С Новым годом!", sendOrder:"Сделать заказ", sendFail:"Не удалось отправить, попробуйте ещё раз", restNoNum:"Ресторан", optTable:"Номер стола необязательно", guestName:"Ваше имя", guestPhone:"Телефон", needName:"Укажите ваше имя", needPhone:"Укажите номер телефона полностью", waitCall:"Ожидайте звонка от персонала для подтверждения заказа", geoNote:"Перед отправкой сайт проверит по геолокации, что вы в отеле", geoCheck:"Проверяем…", geoDenied:"Без доступа к геолокации заказать нельзя. Разрешите его этому сайту в настройках браузера и попробуйте ещё раз.", geoFail:"Не удалось определить, где вы. Включите геолокацию на телефоне и попробуйте ещё раз.", geoFar:"Заказать можно только из отеля: Шота Руставели, 111.", noRoom:"Такой комнаты в отеле нет. Проверьте номер.", forget:"Забыть меня", forgetSure:"Точно? Нажмите ещё раз, всё сотрётся", payTitle:"Способ оплаты", payCash:"Наличными", payCard:"Картой", needPay:"Выберите, как будете платить: наличными или картой", guestTitle:"Ваши данные", guestSub:"Заполните, чтобы мы могли принять заказ. Телефон нужен только для его подтверждения.", pRoom:"В номере", pRest:"В ресторане", guestGo:"Продолжить", guestChange:"изменить", guestAsk:"Укажите ваши данные", inRoom:"Комната", inRest:"Стол", guestNumRoomPh:"Номер комнаты, например 305", guestNumRestPh:"Номер стола", backStep:"Назад", showWaiter:"Покажите этот код официанту или бармену", orderTooLong:"Заказ слишком большой для одного кода. Разделите его на два.", tapIng:"Нажмите на ингредиент, чтобы убрать его", without:"без", abv:"Крепость", hintTeapot:"Цена за чайник 0,5 л", perTeapot:"за чайник 0,5 л", out:"Выход", kcal:"Ккал", prot:"Белки", fat:"Жиры", carb:"Углеводы", approx:"Значения ориентировочные, не лабораторные.", clarify:"Рецептура уточняется. ", hintLiter:"Цена за 1 л", perLiter:"за 1 л", hint100:"Цена за 100 г", per100:"за 100 г", hintPiece:"Цена за штуку", perPiece:"за штуку", pickTitle:"Не можете выбрать?", pickSub:"Укажите количество персон, и по салату и второму блюду на каждого добавится в корзину. Веганские позиции отмечены по составу, уточняйте у персонала.", persons:"Персон", vegan:"Питание", regular:"Обычное", veganYes:"Веган", pickBtn:"Подобрать заказ", sub:"Выберите раздел меню", rest:"Ресторан", restDesc:"Блюда, состав, вес и калории", bar:"Бар", barDesc:"Пиво, виски, водка, ром и другое", contacts:"Контакты", cRest:"Ресторан", cBar:"Бар", cRecep:"Ресепшен", notePhone:"Набирайте номера с телефона, который стоит в вашем номере.", back:"← Назад", footer:"Цены указаны в сумах", cart:"Корзина", cartEmpty:"Корзина пуста. Нажмите + у позиции, чтобы добавить.", total:"К оплате", noTip:"Без чаевых", tips:"Чаевые", tipNote:"Чаевые округлены до 1 000 сум. Их можно отдать бармену или официанту наличными.", sum:"Сумма заказа", clear:"Очистить", close:"Закрыть", cur:"сум", tbd:"уточняется", hintBottle:"Цена за бутылку", hint50:"Цена за 50 г", hintPortion:"Цена за порцию", perBottle:"за бутылку", per50:"за 50 г", perPortion:"за порцию", noDesc:"Состав, вес и калорийность скоро добавим.", welcome:"Добро пожаловать" },
+uk: { home:"Головна", search:"Знайти страву або напій", notFound:"Нічого не знайдено. Спробуйте інше слово.", addOrder:"До кошика", whereTo:"Вказати ваші дані", specify:"вказати", orQR:"Показати офіціанту", qrDone:"Офіціант прийняв замовлення", undo:"Повернути кошик", g:"г", sending:"Надсилаємо…", sentTitle:"Замовлення надіслано", sentNote:"Номер замовлення", tooMany:"Забагато замовлень поспіль. Зачекайте хвилину та спробуйте знову.", qrFail:"QR-код не завантажився. Покажіть персоналу текст замовлення.", orNoTable:"Вкажіть номер кімнати", grpAlc:"Алкоголь", grpSoft:"Безалкогольне", gStaff:"Персонал", gTitle:"Гість запізнюється на вечерю", gHint:"Стрілки або свайп — зміна ряду. Пробіл або свайп угору — стрибок (утримуйте для високого). Вниз — пригнутися. Не дайте персоналу себе наздогнати.", gScore:"Рахунок", gBest:"Рекорд", gStart:"Натисніть, щоб почати", gOver:"Вас наздогнали! Рахунок", gUnlock:"Гру відкрито!", ny:"З Новим роком!", sendOrder:"Зробити замовлення", sendFail:"Не вдалося надіслати, спробуйте ще раз", restNoNum:"Ресторан", optTable:"Номер столу необов’язковий", guestName:"Ваше ім’я", guestPhone:"Телефон", needName:"Вкажіть ваше ім’я", needPhone:"Вкажіть номер телефону повністю", waitCall:"Очікуйте дзвінка від персоналу для підтвердження замовлення", geoNote:"Перед надсиланням сайт перевірить за геолокацією, що ви в готелі", geoCheck:"Перевіряємо…", geoDenied:"Без доступу до геолокації замовити не можна. Дозвольте його цьому сайту в налаштуваннях браузера та спробуйте ще раз.", geoFail:"Не вдалося визначити, де ви. Увімкніть геолокацію на телефоні та спробуйте ще раз.", geoFar:"Замовити можна лише з готелю: Шота Руставелі, 111.", noRoom:"Такої кімнати в готелі немає. Перевірте номер.", forget:"Забути мене", forgetSure:"Точно? Натисніть ще раз, усе зітреться", payTitle:"Спосіб оплати", payCash:"Готівкою", payCard:"Карткою", needPay:"Виберіть, як платитимете: готівкою чи карткою", guestTitle:"Ваші дані", guestSub:"Заповніть, щоб ми могли прийняти замовлення. Телефон потрібен лише для його підтвердження.", pRoom:"У номері", pRest:"У ресторані", guestGo:"Продовжити", guestChange:"змінити", guestAsk:"Вкажіть ваші дані", inRoom:"Кімната", inRest:"Стіл", guestNumRoomPh:"Номер кімнати, наприклад 305", guestNumRestPh:"Номер столу", backStep:"Назад", showWaiter:"Покажіть цей код офіціанту або бармену", orderTooLong:"Замовлення завелике для одного коду. Розділіть його на два.", tapIng:"Натисніть на інгредієнт, щоб прибрати його", without:"без", abv:"Міцність", hintTeapot:"Ціна за чайник 0,5 л", perTeapot:"за чайник 0,5 л", out:"Вихід", kcal:"Ккал", prot:"Білки", fat:"Жири", carb:"Вуглеводи", approx:"Значення орієнтовні, не лабораторні.", clarify:"Рецептура уточнюється. ", hintLiter:"Ціна за 1 л", perLiter:"за 1 л", hint100:"Ціна за 100 г", per100:"за 100 г", hintPiece:"Ціна за штуку", perPiece:"за штуку", pickTitle:"Не можете вибрати?", pickSub:"Вкажіть кількість осіб, і по салату та другій страві на кожного додасться до кошика. Веганські позиції позначено за складом, уточнюйте в персоналу.", persons:"Осіб", vegan:"Харчування", regular:"Звичайне", veganYes:"Веган", pickBtn:"Підібрати замовлення", sub:"Виберіть розділ меню", rest:"Ресторан", restDesc:"Страви, склад, вага та калорії", bar:"Бар", barDesc:"Пиво, віскі, горілка, ром та інше", contacts:"Контакти", cRest:"Ресторан", cBar:"Бар", cRecep:"Рецепція", notePhone:"Набирайте номери з телефону, який стоїть у вашому номері.", back:"← Назад", footer:"Ціни вказано в сумах", cart:"Кошик", cartEmpty:"Кошик порожній. Натисніть + біля позиції, щоб додати.", total:"До сплати", noTip:"Без чайових", tips:"Чайові", tipNote:"Чайові округлено до 1 000 сум. Їх можна віддати бармену або офіціанту готівкою.", sum:"Сума замовлення", clear:"Очистити", close:"Закрити", cur:"сум", tbd:"уточнюється", hintBottle:"Ціна за пляшку", hint50:"Ціна за 50 г", hintPortion:"Ціна за порцію", perBottle:"за пляшку", per50:"за 50 г", perPortion:"за порцію", noDesc:"Склад, вагу та калорійність скоро додамо.", welcome:"Ласкаво просимо" },
+en: { home:"Home", search:"Search food and drinks", notFound:"Nothing found. Try another word.", addOrder:"Add to cart", whereTo:"Enter your details", specify:"set", orQR:"Show to waiter", qrDone:"The waiter took my order", undo:"Restore cart", g:"g", sending:"Sending…", sentTitle:"Order sent", sentNote:"Order number", tooMany:"Too many orders in a row. Please wait a minute and try again.", qrFail:"The QR code did not load. Please show the order text to the staff.", orNoTable:"Enter your room number", grpAlc:"Alcohol", grpSoft:"Non-alcoholic", gStaff:"Staff", gTitle:"The guest is late for dinner", gHint:"Arrows or swipe to change lane. Space or swipe up to jump (hold for higher). Down to slide. Don't let the staff catch you.", gScore:"Score", gBest:"Best", gStart:"Tap to start", gOver:"Caught! Score", gUnlock:"Game unlocked!", ny:"Happy New Year!", sendOrder:"Place order", sendFail:"Could not send, please try again", restNoNum:"Restaurant", optTable:"Table number is optional", guestName:"Your name", guestPhone:"Phone number", needName:"Please enter your name", needPhone:"Please enter your full phone number", waitCall:"Please wait for a call from our staff to confirm your order", geoNote:"Before sending, the site checks your location to confirm you are at the hotel", geoCheck:"Checking…", geoDenied:"You can't order without location access. Allow it for this site in your browser settings and try again.", geoFail:"We couldn't find your location. Turn on location on your phone and try again.", geoFar:"You can only order from inside the hotel: 111 Shota Rustaveli Street.", noRoom:"There is no such room in the hotel. Please check the number.", forget:"Forget me", forgetSure:"Sure? Tap again to erase everything", payTitle:"Payment method", payCash:"Cash", payCard:"Card", needPay:"Please choose how you will pay: cash or card", guestTitle:"Your details", guestSub:"Please fill this in so we can take your order. Your phone is only used to confirm it.", pRoom:"In my room", pRest:"In the restaurant", guestGo:"Continue", guestChange:"change", guestAsk:"Enter your details", inRoom:"Room", inRest:"Table", guestNumRoomPh:"Room number, e.g. 305", guestNumRestPh:"Table number", backStep:"Back", showWaiter:"Show this code to the waiter or bartender", orderTooLong:"The order is too large for one code. Please split it in two.", tapIng:"Tap an ingredient to remove it", without:"without", abv:"ABV", hintTeapot:"Price per 0.5 L teapot", perTeapot:"per 0.5 L teapot", out:"Yield", kcal:"kcal", prot:"Protein", fat:"Fat", carb:"Carbs", approx:"Values are approximate, not lab-tested.", clarify:"Recipe to be confirmed. ", hintLiter:"Price per 1 L", perLiter:"per 1 L", hint100:"Price per 100 g", per100:"per 100 g", hintPiece:"Price per piece", perPiece:"per piece", pickTitle:"Can't decide?", pickSub:"Choose the number of guests and we'll add a salad and a main course for each person to your cart. Vegan dishes are based on ingredients; please check with staff.", persons:"Guests", vegan:"Diet", regular:"Regular", veganYes:"Vegan", pickBtn:"Pick my order", sub:"Choose a section", rest:"Restaurant", restDesc:"Dishes, ingredients, weight and calories", bar:"Bar", barDesc:"Beer, whisky, vodka, rum and more", contacts:"Contacts", cRest:"Restaurant", cBar:"Bar", cRecep:"Reception", notePhone:"Please dial the numbers from the phone in your room.", back:"← Back", footer:"Prices in UZS", cart:"Cart", cartEmpty:"Your cart is empty. Tap + on an item to add it.", total:"To pay", noTip:"No tip", tips:"Tip", tipNote:"Tips are rounded to the nearest 1,000 UZS. You can give them to the bartender or waiter in cash.", sum:"Order total", clear:"Clear", close:"Close", cur:"UZS", tbd:"TBA", hintBottle:"Price per bottle", hint50:"Price per 50 g", hintPortion:"Price per portion", perBottle:"per bottle", per50:"per 50 g", perPortion:"per portion", noDesc:"Ingredients, weight and calories coming soon.", welcome:"Welcome" },
+uz: { home:"Asosiy", search:"Taom yoki ichimlik qidirish", notFound:"Hech narsa topilmadi. Boshqa so'z yozing.", addOrder:"Savatga", whereTo:"Ma'lumotlarni kiritish", specify:"ko'rsatish", orQR:"Ofitsiantga ko'rsatish", qrDone:"Ofitsiant buyurtmani oldi", undo:"Savatni qaytarish", g:"g", sending:"Yuborilmoqda…", sentTitle:"Buyurtma yuborildi", sentNote:"Buyurtma raqami", tooMany:"Ketma-ket juda ko'p buyurtma. Bir daqiqa kutib, qayta urining.", qrFail:"QR kod yuklanmadi. Buyurtma matnini xodimga ko'rsating.", orNoTable:"Xona raqamini kiriting", grpAlc:"Alkogol", grpSoft:"Alkogolsiz", gStaff:"Xodimlar", gTitle:"Mehmon kechki ovqatga kechikmoqda", gHint:"Strelkalar yoki surish — qator. Probel yoki yuqoriga surish — sakrash (ushlab turing). Pastga — egilish. Xodimlar sizni ushlamasin.", gScore:"Ball", gBest:"Rekord", gStart:"Boshlash uchun bosing", gOver:"Sizni ushlashdi! Ball", gUnlock:"O'yin ochildi!", ny:"Yangi yil bilan!", sendOrder:"Buyurtma berish", sendFail:"Yuborib bo\'lmadi, qayta urining", restNoNum:"Restoran", optTable:"Stol raqami ixtiyoriy", guestName:"Ismingiz", guestPhone:"Telefon raqami", needName:"Ismingizni kiriting", needPhone:"Telefon raqamini to'liq kiriting", waitCall:"Buyurtmani tasdiqlash uchun xodimimiz qo'ng'irog'ini kuting", geoNote:"Yuborishdan oldin sayt geolokatsiya orqali mehmonxonada ekaningizni tekshiradi", geoCheck:"Tekshirilmoqda…", geoDenied:"Geolokatsiyaga ruxsatsiz buyurtma berib bo'lmaydi. Brauzer sozlamalarida ushbu saytga ruxsat bering va qayta urinib ko'ring.", geoFail:"Joylashuvingizni aniqlab bo'lmadi. Telefonda geolokatsiyani yoqing va qayta urinib ko'ring.", geoFar:"Faqat mehmonxonadan buyurtma berish mumkin: Shota Rustaveli, 111.", noRoom:"Mehmonxonada bunday xona yo'q. Raqamni tekshiring.", forget:"Meni unutish", forgetSure:"Aniqmi? Hammasini o'chirish uchun yana bosing", payTitle:"To'lov usuli", payCash:"Naqd", payCard:"Karta", needPay:"To'lov usulini tanlang: naqd yoki karta", guestTitle:"Ma'lumotlaringiz", guestSub:"Buyurtmani qabul qilishimiz uchun to'ldiring. Telefon faqat buyurtmani tasdiqlash uchun kerak.", pRoom:"Xonada", pRest:"Restoranda", guestGo:"Davom etish", guestChange:"o'zgartirish", guestAsk:"Ma'lumotlaringizni kiriting", inRoom:"Xona", inRest:"Stol", guestNumRoomPh:"Xona raqami, masalan 305", guestNumRestPh:"Stol raqami", backStep:"Orqaga", showWaiter:"Ushbu kodni ofitsiant yoki barmenga ko'rsating", orderTooLong:"Buyurtma bitta kod uchun juda katta. Ikkitaga bo'ling.", tapIng:"Ingredientga bosing, olib tashlash uchun", without:"siz", abv:"Mustahkamlik", hintTeapot:"0,5 l choynak narxi", perTeapot:"0,5 l choynak", out:"Chiqish", kcal:"kkal", prot:"Oqsil", fat:"Yog'", carb:"Uglevod", approx:"Qiymatlar taxminiy, laboratoriya tekshiruvidan o'tmagan.", clarify:"Retsept aniqlanmoqda. ", hintLiter:"1 l uchun narx", perLiter:"1 l", hint100:"100 g uchun narx", per100:"100 g", hintPiece:"Bir dona narxi", perPiece:"dona", pickTitle:"Tanlay olmayapsizmi?", pickSub:"Kishilar sonini tanlang, har bir kishi uchun salat va asosiy taom savatga qo'shiladi. Vegan pozitsiyalar tarkibi bo'yicha belgilangan, xodimdan aniqlang.", persons:"Kishi", vegan:"Ovqatlanish", regular:"Oddiy", veganYes:"Vegan", pickBtn:"Buyurtmani tanlash", sub:"Bo'limni tanlang", rest:"Restoran", restDesc:"Taomlar, tarkibi, og'irligi va kaloriyasi", bar:"Bar", barDesc:"Pivo, viski, vodka, rom va boshqalar", contacts:"Kontaktlar", cRest:"Restoran", cBar:"Bar", cRecep:"Qabulxona", notePhone:"Raqamlarni xonangizdagi telefondan terib oling.", back:"← Orqaga", footer:"Narxlar so'mda", cart:"Savat", cartEmpty:"Savat bo'sh. Qo'shish uchun pozitsiya yonidagi + tugmasini bosing.", total:"To'lovga", noTip:"Choychaqasiz", tips:"Choychaqa", tipNote:"Choychaqa 1 000 so'mgacha yaxlitlanadi. Uni barmen yoki ofitsiantga naqd pulda berishingiz mumkin.", sum:"Buyurtma summasi", clear:"Tozalash", close:"Yopish", cur:"so'm", tbd:"aniqlanmoqda", hintBottle:"Bir shisha narxi", hint50:"50 g uchun narx", hintPortion:"Bir porsiya narxi", perBottle:"bir shisha", per50:"50 g", perPortion:"porsiya", noDesc:"Tarkibi, og'irligi va kaloriyasi tez orada qo'shiladi.", welcome:"Xush kelibsiz" },
+  zh: { home:"首页", search:"搜索菜品或饮品", notFound:"未找到，请换个词试试。", addOrder:"加入购物车", whereTo:"填写您的信息", specify:"填写", orQR:"出示给服务员", qrDone:"服务员已接单", undo:"恢复购物车", g:"克", sending:"正在发送…", sentTitle:"订单已发送", sentNote:"订单号", tooMany:"连续下单过多，请等一分钟后再试。", qrFail:"二维码未能加载，请向工作人员出示订单文字。", orNoTable:"请输入房间号", sendOrder:"下单", sendFail:"发送失败，请重试", backStep:"返回", grpAlc:"酒类", grpSoft:"无酒精", ny:"新年快乐！", guestName:"您的姓名", guestPhone:"电话号码", needName:"请填写您的姓名", needPhone:"请填写完整的电话号码", waitCall:"请等待工作人员来电确认订单", geoNote:"发送前，网站会通过定位确认您在酒店内", geoCheck:"正在确认…", geoDenied:"未开启定位权限无法下单。请在浏览器设置中允许本网站获取位置，然后重试。", geoFail:"无法确定您的位置。请打开手机定位后重试。", geoFar:"只能在酒店内下单：Shota Rustaveli 街 111 号。", noRoom:"酒店没有这个房间，请检查房间号。", forget:"清除我的信息", forgetSure:"确定吗？再点一次将全部清除", payTitle:"付款方式", payCash:"现金", payCard:"刷卡", needPay:"请选择付款方式：现金或刷卡", guestTitle:"您的信息", guestSub:"请填写以下信息以便我们接单。电话仅用于确认订单。", pRoom:"在房间", pRest:"在餐厅", guestGo:"继续", guestChange:"修改", guestAsk:"请填写您的信息", inRoom:"房间", inRest:"桌号", guestNumRoomPh:"房间号，例如 305", guestNumRestPh:"桌号", optTable:"桌号可不填", restNoNum:"餐厅", pickTitle:"拿不定主意？", pickSub:"选择人数，每位顾客会自动加入一份沙拉和一份主菜。素食菜品按配料标注，请向工作人员确认。", persons:"人数", vegan:"饮食", regular:"普通", veganYes:"素食", pickBtn:"自动选餐", sub:"请选择菜单类别", rest:"餐厅", restDesc:"菜品、配料、重量与热量", bar:"酒吧", barDesc:"啤酒、威士忌、伏特加、朗姆酒等", contacts:"联系方式", cRest:"餐厅", cBar:"酒吧", cRecep:"前台", notePhone:"请使用房间内的电话拨打以上号码。", back:"← 返回", footer:"价格单位：苏姆", cart:"购物车", cartEmpty:"购物车是空的。点击商品旁的 + 即可添加。", total:"应付金额", noTip:"不付小费", tips:"小费", tipNote:"小费按1000苏姆取整，可以现金支付给酒保或服务员。", sum:"订单金额", clear:"清空", close:"关闭", cur:"苏姆", tbd:"待定", hintBottle:"每瓶价格", hint50:"每50克价格", hintPortion:"每份价格", perBottle:"每瓶", per50:"每50克", perPortion:"每份", noDesc:"配料、重量和热量即将添加。", welcome:"欢迎光临", hintLiter:"每升价格", perLiter:"每升", hint100:"每100克价格", per100:"每100克", hintPiece:"每件价格", perPiece:"每件", abv:"酒精度", hintTeapot:"每0.5升茶壶价格", perTeapot:"每0.5升茶壶", tapIng:"点击配料即可移除", without:"不要", out:"份量", kcal:"热量", prot:"蛋白质", fat:"脂肪", carb:"碳水化合物", approx:"数值为估算，并非实验室检测。", clarify:"配方待确认。", showWaiter:"请将此二维码出示给服务员或酒保", orderTooLong:"订单太大，无法生成一个二维码，请分成两个订单。" },
+  ja: { home:"ホーム", search:"料理・飲み物を検索", notFound:"見つかりませんでした。別の言葉でお試しください。", addOrder:"カートに追加", whereTo:"お客様情報を入力", specify:"入力", orQR:"ウェイターに見せる", qrDone:"ウェイターが注文を受けました", undo:"カートを元に戻す", g:"g", sending:"送信中…", sentTitle:"注文を送信しました", sentNote:"注文番号", tooMany:"注文が続きすぎています。1分ほど待ってからもう一度お試しください。", qrFail:"QRコードを読み込めませんでした。注文内容をスタッフにお見せください。", orNoTable:"部屋番号を入力してください", sendOrder:"注文する", sendFail:"送信できませんでした。もう一度お試しください", backStep:"戻る", grpAlc:"お酒", grpSoft:"ノンアルコール", ny:"明けましておめでとうございます！", guestName:"お名前", guestPhone:"電話番号", needName:"お名前を入力してください", needPhone:"電話番号を正しく入力してください", waitCall:"ご注文確認のため、スタッフからのお電話をお待ちください", geoNote:"送信前に、位置情報でホテル内にいらっしゃることを確認します", geoCheck:"確認中…", geoDenied:"位置情報の許可がないと注文できません。ブラウザの設定でこのサイトに許可してから、もう一度お試しください。", geoFail:"現在地を確認できませんでした。スマートフォンの位置情報をオンにして、もう一度お試しください。", geoFar:"ご注文はホテル内からのみ可能です：Shota Rustaveli 111。", noRoom:"該当する客室がありません。部屋番号をご確認ください。", forget:"私の情報を消去", forgetSure:"よろしいですか？もう一度押すとすべて消去されます", payTitle:"お支払い方法", payCash:"現金", payCard:"カード", needPay:"お支払い方法を選択してください：現金またはカード", guestTitle:"お客様情報", guestSub:"ご注文を承るためにご入力ください。電話番号はご注文の確認にのみ使用します。", pRoom:"客室にいます", pRest:"レストランにいます", guestGo:"次へ", guestChange:"変更", guestAsk:"お客様情報を入力してください", inRoom:"部屋", inRest:"テーブル", guestNumRoomPh:"部屋番号（例：305）", guestNumRestPh:"テーブル番号", optTable:"テーブル番号は任意です", restNoNum:"レストラン", pickTitle:"選べませんか？", pickSub:"人数を選ぶと、お一人ごとにサラダとメイン料理がカートに追加されます。ヴィーガン料理は材料をもとに表示しています。スタッフにご確認ください。", persons:"人数", vegan:"食事", regular:"通常", veganYes:"ヴィーガン", pickBtn:"おまかせで注文", sub:"メニューをお選びください", rest:"レストラン", restDesc:"料理・材料・重量・カロリー", bar:"バー", barDesc:"ビール、ウイスキー、ウォッカ、ラムなど", contacts:"連絡先", cRest:"レストラン", cBar:"バー", cRecep:"フロント", notePhone:"客室の電話から上記の番号におかけください。", back:"← 戻る", footer:"価格はスム建て", cart:"カート", cartEmpty:"カートは空です。商品の + を押して追加してください。", total:"お支払い額", noTip:"チップなし", tips:"チップ", tipNote:"チップは1,000スム単位で調整されます。バーテンダーやウェイターに現金でお渡しいただけます。", sum:"注文金額", clear:"クリア", close:"閉じる", cur:"スム", tbd:"未定", hintBottle:"1本あたりの価格", hint50:"50gあたりの価格", hintPortion:"1人前の価格", perBottle:"1本", per50:"50g", perPortion:"1人前", noDesc:"材料・重量・カロリーは近日追加予定です。", welcome:"ようこそ", hintLiter:"1リットルあたりの価格", perLiter:"1リットル", hint100:"100gあたりの価格", per100:"100g", hintPiece:"1個あたりの価格", perPiece:"1個", abv:"アルコール度数", hintTeapot:"0.5Lポットの価格", perTeapot:"0.5Lポット", tapIng:"材料をタップすると取り除けます", without:"抜き", out:"重量", kcal:"カロリー", prot:"タンパク質", fat:"脂質", carb:"炭水化物", approx:"数値は目安で、実験室での測定値ではありません。", clarify:"レシピは確認中です。", showWaiter:"このQRコードをウェイターまたはバーテンダーにお見せください", orderTooLong:"注文が1つのコードには大きすぎます。2つに分けてください。" }
 };
 
 // ---------- РЕСТОРАН: [ru, en, uz] ----------
@@ -650,6 +658,288 @@ const DRINKS = [
 ];
 
 // ---------- ТЕХНОЛОГИЧЕСКИЕ КАРТЫ (ориентировочно) ----------
+// Украинский перевод меню: русское название -> украинское
+const UK_T = {
+  "Салаты": "Салати",
+  "Ачучук": "Ачучук",
+  "Баклажаны в кисло-сладком соусе": "Баклажани в кисло-солодкому соусі",
+  "Рукола с говядиной": "Рукола з яловичиною",
+  "Греческий салат": "Грецький салат",
+  "Салат Олеве": "Салат Олів’є",
+  "Французский салат": "Французький салат",
+  "Царский салат с курицей": "Царський салат з куркою",
+  "Японский салат": "Японський салат",
+  "Цезарь с курицей": "Цезар з куркою",
+  "Чирокчи": "Чирокчі",
+  "Вторые блюда": "Другі страви",
+  "Альфредо": "Альфредо",
+  "Баранина с овощами": "Баранина з овочами",
+  "Бефстроганов с говядиной": "Бефстроганов з яловичиною",
+  "Болоньезе": "Болоньєзе",
+  "Говядина в сливочном соусе": "Яловичина у вершковому соусі",
+  "Говядина с овощами": "Яловичина з овочами",
+  "Картофель по-домашнему": "Картопля по-домашньому",
+  "Каре ягнёнка": "Каре ягняти",
+  "Курица с овощами": "Курка з овочами",
+  "Медальоны с грибным соусом": "Медальйони з грибним соусом",
+  "Медальоны с гранатовым соусом": "Медальйони з гранатовим соусом",
+  "Медальоны с соусом из гребешков": "Медальйони з соусом із гребінців",
+  "Форель на мангале": "Форель на мангалі",
+  "Супы": "Супи",
+  "Борщ": "Борщ",
+  "Чечевичный крем-суп": "Сочевичний крем-суп",
+  "Пельмени": "Пельмені",
+  "Мастава": "Мастава",
+  "Суп с фрикадельками": "Суп із фрикадельками",
+  "Грибной суп-пюре": "Грибний суп-пюре",
+  "Фастфуд": "Фастфуд",
+  "Гамбургер": "Гамбургер",
+  "Клаб-сэндвич": "Клаб-сендвіч",
+  "Пицца «Азия»": "Піца «Азія»",
+  "Пицца «Маргарита»": "Піца «Маргарита»",
+  "Пицца «Пепперони»": "Піца «Пепероні»",
+  "Пицца «Цезарь»": "Піца «Цезар»",
+  "Чизбургер": "Чизбургер",
+  "Картофель фри": "Картопля фрі",
+  "Пиво": "Пиво",
+  "Узбекистан · Ташкент": "Узбекистан · Ташкент",
+  "Дания · Копенгаген": "Данія · Копенгаген",
+  "Бельгия · Лёвен": "Бельгія · Левен",
+  "Мексика": "Мексика",
+  "Бельгия · Хугарден": "Бельгія · Гугарден",
+  "Чехия · Жатец": "Чехія · Жатець",
+  "Водка": "Горілка",
+  "Старая Казна": "Стара Казна",
+  "Россия · уточняется": "Росія · уточнюється",
+  "Столичная": "Столична",
+  "Россия · Москва": "Росія · Москва",
+  "Амбарная": "Амбарна",
+  "Тундра": "Тундра",
+  "Виски": "Віскі",
+  "США · Теннесси": "США · Теннессі",
+  "Шотландия": "Шотландія",
+  "Ирландия · Дублин": "Ірландія · Дублін",
+  "Ром": "Ром",
+  "Ямайка": "Ямайка",
+  "Текила": "Текіла",
+  "Мексика · Халиско": "Мексика · Халіско",
+  "Коньяк": "Коньяк",
+  "Безалкогольные напитки": "Безалкогольні напої",
+  "Напиток": "Напій",
+  "Энергетик": "Енергетик",
+  "Лимонады": "Лимонади",
+  "Махито": "Мохіто",
+  "Махито клубничный": "Мохіто полуничний",
+  "Тархун": "Тархун",
+  "Кофе": "Кава",
+  "Американо": "Американо",
+  "Латте": "Лате",
+  "Капучино": "Капучино",
+  "Эспрессо": "Еспресо",
+  "Чай": "Чай",
+  "Чёрный чай": "Чорний чай",
+  "Зелёный чай": "Зелений чай",
+  "Чай с лимоном": "Чай з лимоном",
+  "Холодный чай": "Холодний чай",
+  "Фруктовый чай": "Фруктовий чай",
+  "Чай с карцей и лимоном": "Чай з карцею та лимоном",
+  "Пакетик чая": "Пакетик чаю",
+  "Вино": "Вино",
+  "Вино Узбекистан": "Вино Узбекистан",
+  "Ликёры": "Лікери",
+  "Джин": "Джин",
+  "Дополнительно": "Додатково",
+  "Сахар входит в стоимость заказа": "Цукор входить у вартість замовлення",
+  "Лимон 100 г": "Лимон 100 г",
+  "Лёд": "Лід",
+  "Стаканчик для кофе или чая с собой": "Стаканчик для кави або чаю із собою",
+  "Шоколад Millennium на выбор": "Шоколад Millennium на вибір",
+  "Чипсы Pringles": "Чипси Pringles",
+  "Чипсы Lay's": "Чипси Lay's",
+  "Печенье Oreo": "Печиво Oreo",
+  "Помидор": "Помідор",
+  "Огурец": "Огірок",
+  "Болгарский перец": "Болгарський перець",
+  "Лук репчатый": "Цибуля ріпчаста",
+  "Зелень": "Зелень",
+  "Масло подсолнечное": "Олія соняшникова",
+  "Соль": "Сіль",
+  "Баклажан": "Баклажан",
+  "Томатная паста": "Томатна паста",
+  "Сахар": "Цукор",
+  "Уксус 9%": "Оцет 9%",
+  "Чеснок": "Часник",
+  "Говядина отварная": "Яловичина відварна",
+  "Рукола": "Рукола",
+  "Помидор черри": "Помідор чері",
+  "Пармезан": "Пармезан",
+  "Оливковое масло": "Оливкова олія",
+  "Бальзамик": "Бальзамік",
+  "Красный лук": "Червона цибуля",
+  "Сыр фета": "Сир фета",
+  "Оливки": "Оливки",
+  "Картофель": "Картопля",
+  "Морковь": "Морква",
+  "Яйцо": "Яйце",
+  "Огурец солёный": "Огірок солоний",
+  "Горошек": "Горошок",
+  "Майонез": "Майонез",
+  "Лук": "Цибуля",
+  "Курица отварная": "Курка відварна",
+  "Огурец свежий": "Огірок свіжий",
+  "Сыр": "Сир",
+  "Ананас": "Ананас",
+  "Грецкий орех": "Волоський горіх",
+  "Крабовые палочки": "Крабові палички",
+  "Авокадо": "Авокадо",
+  "Соевый соус": "Соєвий соус",
+  "Рисовый уксус": "Рисовий оцет",
+  "Масло": "Олія",
+  "Салат айсберг": "Салат айсберг",
+  "Курица гриль": "Курка гриль",
+  "Сухарики": "Сухарики",
+  "Соус цезарь": "Соус цезар",
+  "Лук маринованный": "Цибуля маринована",
+  "Масло растительное": "Олія рослинна",
+  "Специи": "Спеції",
+  "Паста сухая": "Паста суха",
+  "Сливки 33%": "Вершки 33%",
+  "Курица": "Курка",
+  "Сливочное масло": "Вершкове масло",
+  "Перец": "Перець",
+  "Баранина": "Баранина",
+  "Томат": "Томат",
+  "Говядина": "Яловичина",
+  "Сметана 20%": "Сметана 20%",
+  "Шампиньоны": "Печериці",
+  "Мука": "Борошно",
+  "Горчица": "Гірчиця",
+  "Фарш говяжий": "Фарш яловичий",
+  "Томаты": "Томати",
+  "Сливки 20%": "Вершки 20%",
+  "Масло сливочное": "Масло вершкове",
+  "Розмарин": "Розмарин",
+  "Овощи на гарнир": "Овочі на гарнір",
+  "Курица (филе)": "Курка (філе)",
+  "Говядина (медальон)": "Яловичина (медальйон)",
+  "Гранатовый сок": "Гранатовий сік",
+  "Мёд": "Мед",
+  "Бульон": "Бульйон",
+  "Крахмал": "Крохмаль",
+  "Гребешки": "Гребінці",
+  "Форель": "Форель",
+  "Лимон": "Лимон",
+  "Свёкла": "Буряк",
+  "Капуста": "Капуста",
+  "Чечевица красная (сухая)": "Сочевиця червона (суха)",
+  "Тесто": "Тісто",
+  "Фарш говяжье-свиной": "Фарш яловичо-свинячий",
+  "Рис (сухой)": "Рис (сухий)",
+  "Горох": "Горох",
+  "Фрикадельки из говядины": "Фрикадельки з яловичини",
+  "Вермишель (сухая)": "Вермішель (суха)",
+  "Булочка": "Булочка",
+  "Котлета говяжья": "Котлета яловича",
+  "Салат": "Салат",
+  "Кетчуп": "Кетчуп",
+  "Хлеб тостовый": "Хліб тостовий",
+  "Бекон": "Бекон",
+  "Моцарелла": "Моцарела",
+  "Томатный соус": "Томатний соус",
+  "Базилик": "Базилік",
+  "Пепперони": "Пепероні",
+  "Сыр чеддер": "Сир чедер",
+  "Масло для фритюра": "Олія для фритюру",
+  "Сушёные фрукты": "Сушені фрукти",
+  "Карца (уточняется)": "Карца (уточнюється)",
+  "Чай в пакетике": "Чай у пакетику",
+  "Классический светлый лагер, 4,2%. Варится на дрожжах Carlsberg и мягкой артезианской воде.": "Класичний світлий лагер, 4,2%. Вариться на дріжджах Carlsberg і м’якій артезіанській воді.",
+  "Более плотное и крепкое пиво, 5%. Даёт стабильную, густую пену.": "Щільніше та міцніше пиво, 5%. Дає стійку, густу піну.",
+  "Лёгкое низкоалкогольное пиво с мягким вкусом и чистым финишем.": "Легке низькоалкогольне пиво з м’яким смаком і чистим фінішем.",
+  "Датский светлый лагер с мягким хмельным вкусом и лёгкой свежестью.": "Данський світлий лагер з м’яким хмельовим смаком і легкою свіжістю.",
+  "Бельгийский светлый лагер с сухим и слегка горьковатым финишем.": "Бельгійський світлий лагер із сухим і злегка гіркуватим фінішем.",
+  "Мексиканский светлый лагер, лёгкий и освежающий, часто с лаймом.": "Мексиканський світлий лагер, легкий і освіжний, часто з лаймом.",
+  "Пшеничное пиво с нотами кориандра и апельсиновой цедры.": "Пшеничне пиво з нотами коріандру та апельсинової цедри.",
+  "Чешский светлый лагер, сваренный с местным жатецким хмелем.": "Чеський світлий лагер, зварений з місцевим жатецьким хмелем.",
+  "Классическая русская водка, чистый и мягкий вкус без резкости.": "Класична російська горілка, чистий і м’який смак без різкості.",
+  "Одна из самых известных водок в мире, производится на заводе «Кристалл» в Москве.": "Одна з найвідоміших горілок у світі, виробляється на заводі «Кристал» у Москві.",
+  "Водка с мягким, нейтральным вкусом, подходит для чистого употребления.": "Горілка з м’яким, нейтральним смаком, підходить для вживання в чистому вигляді.",
+  "Классическая водка с гладким вкусом и чистым финишем.": "Класична горілка з гладким смаком і чистим фінішем.",
+  "Теннессийский виски, фильтрован через уголь и выдержан в обожжённых дубовых бочках. Мягкий, с ванильными нотами.": "Теннессійський віскі, фільтрований через вугілля та витриманий в обпалених дубових бочках. М’який, з ванільними нотами.",
+  "Купажированный шотландский виски, лёгкий и мягкий, часто с содовой или в коктейлях.": "Купажований шотландський віскі, легкий і м’який, часто із содовою або в коктейлях.",
+  "Купажированный шотландский виски с мягким медовым и ванильным профилем.": "Купажований шотландський віскі з м’яким медовим і ванільним профілем.",
+  "Купаж выдержанных шотландских виски, мягкий, с фруктовыми и медовыми нотами.": "Купаж витриманих шотландських віскі, м’який, з фруктовими та медовими нотами.",
+  "Ирландский виски, трижды перегнанный. Лёгкий, мягкий и гладкий.": "Ірландський віскі потрійної дистиляції. Легкий, м’який і гладкий.",
+  "Пряный ром с нотами ванили, корицы и карамели. Хорош в коктейлях и с колой.": "Пряний ром з нотами ванілі, кориці та карамелі. Добрий у коктейлях і з колою.",
+  "Мексиканская текила из голубой агавы, с ярким агавовым вкусом и цитрусовыми нотами.": "Мексиканська текіла з блакитної агави, з яскравим агавовим смаком і цитрусовими нотами.",
+  "Сиера Голд": "Сієра Голд",
+  "Сиера Сильвер": "Сієра Сільвер",
+  "Хосе Куэрво Голд": "Хосе Куерво Голд",
+  "Хосе Куэрво Сильвер": "Хосе Куерво Сільвер",
+  "Гранд Рояль XO": "Гранд Рояль XO",
+  "Гранд Рояль VSOP": "Гранд Рояль VSOP",
+  "Сардашвили VSOP": "Сардашвілі VSOP",
+  "Грузия": "Грузія",
+  "Кола 1,5 л": "Кола 1,5 л",
+  "Газированный напиток Coca-Cola, 1,5 л.": "Газований напій Coca-Cola, 1,5 л.",
+  "Кола 0,5 л": "Кола 0,5 л",
+  "Газированный напиток Coca-Cola, 0,5 л.": "Газований напій Coca-Cola, 0,5 л.",
+  "Кола стекло 0,25 л с сахаром": "Кола скло 0,25 л з цукром",
+  "Coca-Cola в стеклянной бутылке 0,25 л, с сахаром.": "Coca-Cola у скляній пляшці 0,25 л, з цукром.",
+  "Кола стекло 0,25 л без сахара": "Кола скло 0,25 л без цукру",
+  "Coca-Cola в стеклянной бутылке 0,25 л, без сахара.": "Coca-Cola у скляній пляшці 0,25 л, без цукру.",
+  "Фанта 1,5 л": "Фанта 1,5 л",
+  "Газированный апельсиновый напиток Fanta, 1,5 л.": "Газований апельсиновий напій Fanta, 1,5 л.",
+  "Фанта 0,5 л": "Фанта 0,5 л",
+  "Газированный апельсиновый напиток Fanta, 0,5 л.": "Газований апельсиновий напій Fanta, 0,5 л.",
+  "Фанта стекло 0,25 л": "Фанта скло 0,25 л",
+  "Fanta в стеклянной бутылке 0,25 л.": "Fanta у скляній пляшці 0,25 л.",
+  "Спрайт 1,5 л": "Спрайт 1,5 л",
+  "Газированный лимонно-лаймовый напиток Sprite, 1,5 л.": "Газований лимонно-лаймовий напій Sprite, 1,5 л.",
+  "Спрайт стекло 0,25 л": "Спрайт скло 0,25 л",
+  "Sprite в стеклянной бутылке 0,25 л.": "Sprite у скляній пляшці 0,25 л.",
+  "Энергетический напиток.": "Енергетичний напій.",
+  "Сок Vico яблоко": "Сік Vico яблуко",
+  "Сок Vico ананас": "Сік Vico ананас",
+  "Сок Vico апельсин": "Сік Vico апельсин",
+  "Сок Vico мультифрукт": "Сік Vico мультифрукт",
+  "Сок Vico вишня": "Сік Vico вишня",
+  "Несквик 250 мл": "Несквік 250 мл",
+  "Освежающий лимонад с мятой и лаймом. Рецепт на 1 л (типовой): мята 10 г, лайм 2 шт (около 60 г), сахар 40 г, содовая 700 мл, лёд 150 г. Мяту растереть с сахаром и соком лайма, добавить лёд и содовую.": "Освіжний лимонад з м’ятою та лаймом. Рецепт на 1 л (типовий): м’ята 10 г, лайм 2 шт (близько 60 г), цукор 40 г, содова 700 мл, лід 150 г. М’яту розтерти з цукром і соком лайма, додати лід і содову.",
+  "Махито с клубникой. Рецепт на 1 л (типовой): клубника 100 г, мята 10 г, лайм 2 шт (около 60 г), сахар 40 г, содовая 650 мл, лёд 150 г. Клубнику и мяту растереть с сахаром и лаймом, добавить лёд и содовую.": "Мохіто з полуницею. Рецепт на 1 л (типовий): полуниця 100 г, м’ята 10 г, лайм 2 шт (близько 60 г), цукор 40 г, содова 650 мл, лід 150 г. Полуницю та м’яту розтерти з цукром і лаймом, додати лід і содову.",
+  "Лимонад на основе тархуна (эстрагона). Рецепт на 1 л (типовой): сироп тархуна 150 мл, лимонный сок 30 мл, сахар 30 г, содовая 800 мл, лёд 150 г. Смешать сироп и сок, добавить лёд и содовую.": "Лимонад на основі тархуну (естрагону). Рецепт на 1 л (типовий): сироп тархуну 150 мл, лимонний сік 30 мл, цукор 30 г, содова 800 мл, лід 150 г. Змішати сироп і сік, додати лід і содову.",
+  "Эспрессо с горячей водой. Одна порция эспрессо и около 150–200 мл воды.": "Еспресо з гарячою водою. Одна порція еспресо та близько 150–200 мл води.",
+  "Эспрессо с горячим молоком и тонким слоем пены. Около 30 мл эспрессо и 200 мл молока.": "Еспресо з гарячим молоком і тонким шаром піни. Близько 30 мл еспресо та 200 мл молока.",
+  "Эспрессо с горячим молоком и плотной пеной. Около 30 мл эспрессо, 60–80 мл молока и 60–80 мл пены.": "Еспресо з гарячим молоком і щільною піною. Близько 30 мл еспресо, 60–80 мл молока та 60–80 мл піни.",
+  "Крепкий кофе из одной порции, около 30 мл.": "Міцна кава з однієї порції, близько 30 мл.",
+  "Чайник 0,5 л. Чёрный листовой чай 6 г, вода 90 °C, настаивать 4–5 мин. Сахар по желанию (входит в стоимость заказа).": "Чайник 0,5 л. Чорний листовий чай 6 г, вода 90 °C, настоювати 4–5 хв. Цукор за бажанням (входить у вартість замовлення).",
+  "Чайник 0,5 л. Зелёный листовой чай 5 г, вода 80 °C, настаивать 2–3 мин.": "Чайник 0,5 л. Зелений листовий чай 5 г, вода 80 °C, настоювати 2–3 хв.",
+  "Чайник 0,5 л. Чёрный листовой чай 6 г, вода 90 °C, настаивать 4–5 мин, подача с 2–3 дольками лимона (около 20 г).": "Чайник 0,5 л. Чорний листовий чай 6 г, вода 90 °C, настоювати 4–5 хв, подається з 2–3 скибочками лимона (близько 20 г).",
+  "Стакан 0,5 л. Чёрный чай 6 г заварить в 500 мл воды, остудить, подавать со льдом 100 г.": "Склянка 0,5 л. Чорний чай 6 г заварити в 500 мл води, остудити, подавати з льодом 100 г.",
+  "Чайник 0,5 л. Фруктовый листовой чай 5 г, сушёные фрукты 10 г, вода 90 °C, настаивать 5 мин.": "Чайник 0,5 л. Фруктовий листовий чай 5 г, сушені фрукти 10 г, вода 90 °C, настоювати 5 хв.",
+  "Чайник 0,5 л. Чёрный чай 6 г, лимон 2–3 дольки (около 20 г). Состав карцы и рецептура уточняются.": "Чайник 0,5 л. Чорний чай 6 г, лимон 2–3 скибочки (близько 20 г). Склад карци та рецептура уточнюються.",
+  "Пакетик чая, заваривается отдельно.": "Пакетик чаю, заварюється окремо.",
+  "Вино узбекского производства. Тип и сорт уточняются.": "Вино узбецького виробництва. Тип і сорт уточнюються.",
+  "Апероль 1919": "Апероль 1919",
+  "Италия": "Італія",
+  "Кахлуа": "Калуа",
+  "Белис": "Бейліс",
+  "Ирландия": "Ірландія",
+  "Абсент 60%": "Абсент 60%",
+  "Тундра биттер": "Тундра бітер",
+  "Тундра биттер минт": "Тундра бітер мінт",
+  "Джин Баристер": "Джин Баристер",
+  "Свежий лимон, порция 100 г.": "Свіжий лимон, порція 100 г.",
+  "Порция льда.": "Порція льоду.",
+  "Стаканчик для кофе или чая с собой.": "Стаканчик для кави або чаю із собою.",
+  "Шоколад Millennium, вариант на выбор.": "Шоколад Millennium, варіант на вибір.",
+  "Картофельные чипсы Pringles.": "Картопляні чипси Pringles.",
+  "Картофельные чипсы Lay's.": "Картопляні чипси Lay's.",
+  "Печенье Oreo с кремовой начинкой.": "Печиво Oreo з кремовою начинкою.",
+  "Кипяток": "Окріп",
+  "Горячая вода.": "Гаряча вода.",
+  "Печенье Tuc": "Печиво Tuc",
+};
 const NUTR = [[{"ing": [["Помидор", 80], ["Огурец", 60], ["Болгарский перец", 40], ["Лук репчатый", 30], ["Зелень", 10], ["Масло подсолнечное", 10], ["Соль", 1]], "out": 220, "k": 125, "b": 2, "f": 9, "c": 9, "flag": true}, {"ing": [["Баклажан", 150], ["Масло подсолнечное", 25], ["Лук репчатый", 20], ["Томатная паста", 15], ["Сахар", 8], ["Уксус 9%", 5], ["Чеснок", 5], ["Зелень", 5], ["Соль", 1]], "out": 200, "k": 280, "b": 3, "f": 20, "c": 22, "flag": false}, {"ing": [["Говядина отварная", 80], ["Рукола", 40], ["Помидор черри", 50], ["Пармезан", 10], ["Оливковое масло", 15], ["Бальзамик", 10]], "out": 205, "k": 240, "b": 24, "f": 14, "c": 4, "flag": false}, {"ing": [["Помидор", 100], ["Огурец", 80], ["Болгарский перец", 40], ["Красный лук", 20], ["Сыр фета", 60], ["Оливки", 30], ["Оливковое масло", 15], ["Зелень", 5]], "out": 330, "k": 370, "b": 12, "f": 30, "c": 12, "flag": false}, {"ing": [["Картофель", 80], ["Морковь", 30], ["Яйцо", 50], ["Говядина отварная", 60], ["Огурец солёный", 40], ["Горошек", 30], ["Майонез", 40], ["Лук", 10]], "out": 290, "k": 370, "b": 12, "f": 27, "c": 20, "flag": false}, {"ing": [["Курица отварная", 70], ["Картофель", 60], ["Яйцо", 40], ["Огурец свежий", 40], ["Горошек", 20], ["Сыр", 20], ["Майонез", 30], ["Зелень", 5]], "out": 285, "k": 330, "b": 22, "f": 20, "c": 15, "flag": false}, {"ing": [["Курица отварная", 90], ["Ананас", 30], ["Сыр", 30], ["Яйцо", 30], ["Огурец", 40], ["Майонез", 40], ["Грецкий орех", 10]], "out": 270, "k": 450, "b": 26, "f": 33, "c": 12, "flag": false}, {"ing": [["Крабовые палочки", 80], ["Авокадо", 60], ["Огурец", 50], ["Соевый соус", 5], ["Рисовый уксус", 10], ["Масло", 10], ["Майонез", 15], ["Сахар", 3]], "out": 230, "k": 410, "b": 15, "f": 30, "c": 20, "flag": false}, {"ing": [["Салат айсберг", 80], ["Курица гриль", 100], ["Пармезан", 20], ["Сухарики", 20], ["Соус цезарь", 40]], "out": 260, "k": 440, "b": 30, "f": 28, "c": 18, "flag": false}, {"ing": [["Говядина отварная", 100], ["Лук маринованный", 30], ["Масло растительное", 10], ["Зелень", 5], ["Специи", 2]], "out": 170, "k": 180, "b": 20, "f": 10, "c": 3, "flag": true}], [{"ing": [["Паста сухая", 100], ["Сливки 33%", 60], ["Пармезан", 20], ["Курица", 60], ["Сливочное масло", 10], ["Соль", 1], ["Перец", 1]], "out": 300, "k": 700, "b": 28, "f": 30, "c": 80, "flag": false}, {"ing": [["Баранина", 150], ["Картофель", 100], ["Морковь", 50], ["Лук", 40], ["Болгарский перец", 40], ["Томат", 40], ["Масло растительное", 15]], "out": 435, "k": 560, "b": 32, "f": 35, "c": 30, "flag": false}, {"ing": [["Говядина", 120], ["Сметана 20%", 40], ["Лук", 30], ["Шампиньоны", 40], ["Масло", 10], ["Мука", 5], ["Горчица", 5]], "out": 250, "k": 350, "b": 25, "f": 24, "c": 8, "flag": false}, {"ing": [["Паста сухая", 100], ["Фарш говяжий", 100], ["Томаты", 80], ["Лук", 30], ["Морковь", 20], ["Томатная паста", 15], ["Пармезан", 15], ["Масло", 10]], "out": 350, "k": 750, "b": 30, "f": 35, "c": 80, "flag": false}, {"ing": [["Говядина", 150], ["Сливки 20%", 80], ["Лук", 30], ["Чеснок", 5], ["Мука", 5], ["Сливочное масло", 10]], "out": 280, "k": 490, "b": 33, "f": 35, "c": 10, "flag": false}, {"ing": [["Говядина", 150], ["Картофель", 100], ["Болгарский перец", 50], ["Лук", 40], ["Морковь", 40], ["Томат", 50], ["Масло растительное", 15]], "out": 445, "k": 470, "b": 33, "f": 24, "c": 30, "flag": false}, {"ing": [["Картофель", 250], ["Лук", 50], ["Масло сливочное", 20], ["Зелень", 5], ["Соль", 1]], "out": 300, "k": 410, "b": 6, "f": 21, "c": 48, "flag": false}, {"ing": [["Каре ягнёнка", 200], ["Масло сливочное", 10], ["Розмарин", 2], ["Овощи на гарнир", 100]], "out": 310, "k": 490, "b": 36, "f": 36, "c": 6, "flag": false}, {"ing": [["Курица (филе)", 150], ["Болгарский перец", 60], ["Лук", 40], ["Морковь", 40], ["Томат", 50], ["Масло растительное", 15]], "out": 355, "k": 350, "b": 35, "f": 17, "c": 14, "flag": false}, {"ing": [["Говядина (медальон)", 150], ["Сливки 33%", 60], ["Шампиньоны", 60], ["Лук", 20], ["Сливочное масло", 10]], "out": 300, "k": 530, "b": 36, "f": 40, "c": 6, "flag": false}, {"ing": [["Говядина (медальон)", 150], ["Гранатовый сок", 50], ["Мёд", 10], ["Бульон", 40], ["Крахмал", 3], ["Сливочное масло", 10]], "out": 263, "k": 390, "b": 33, "f": 20, "c": 20, "flag": false}, {"ing": [["Говядина (медальон)", 150], ["Гребешки", 60], ["Сливки 20%", 40], ["Сливочное масло", 10]], "out": 260, "k": 510, "b": 46, "f": 34, "c": 6, "flag": true}, {"ing": [["Форель", 200], ["Лимон", 20], ["Масло сливочное", 10], ["Специи", 2], ["Зелень", 10]], "out": 232, "k": 380, "b": 41, "f": 23, "c": 3, "flag": false}], [{"ing": [["Говядина", 100], ["Свёкла", 100], ["Капуста", 80], ["Картофель", 80], ["Морковь", 30], ["Лук", 30], ["Томатная паста", 15], ["Сметана 20%", 30], ["Масло", 10], ["Зелень", 5]], "out": 350, "k": 390, "b": 18, "f": 20, "c": 35, "flag": false}, {"ing": [["Чечевица красная (сухая)", 60], ["Лук", 30], ["Морковь", 30], ["Сливки 20%", 20], ["Масло", 10], ["Бульон", 200]], "out": 350, "k": 370, "b": 16, "f": 15, "c": 42, "flag": false}, {"ing": [["Тесто", 100], ["Фарш говяжье-свиной", 120], ["Лук", 15], ["Сметана 20%", 30], ["Сливочное масло", 5]], "out": 250, "k": 630, "b": 30, "f": 34, "c": 52, "flag": false}, {"ing": [["Рис (сухой)", 60], ["Говядина", 100], ["Горох", 40], ["Лук", 40], ["Морковь", 30], ["Томат", 30], ["Масло", 10], ["Зелень", 5]], "out": 350, "k": 450, "b": 24, "f": 14, "c": 56, "flag": false}, {"ing": [["Фрикадельки из говядины", 100], ["Бульон", 200], ["Картофель", 60], ["Морковь", 20], ["Лук", 20], ["Вермишель (сухая)", 20], ["Зелень", 5]], "out": 425, "k": 350, "b": 20, "f": 17, "c": 28, "flag": false}, {"ing": [["Шампиньоны", 150], ["Картофель", 60], ["Лук", 30], ["Сливки 20%", 60], ["Сливочное масло", 10], ["Бульон", 150]], "out": 460, "k": 310, "b": 7, "f": 23, "c": 19, "flag": false}], [{"ing": [["Булочка", 80], ["Котлета говяжья", 100], ["Салат", 15], ["Помидор", 30], ["Огурец солёный", 20], ["Лук", 10], ["Кетчуп", 15], ["Майонез", 15]], "out": 285, "k": 570, "b": 29, "f": 30, "c": 47, "flag": false}, {"ing": [["Хлеб тостовый", 120], ["Курица", 80], ["Бекон", 30], ["Сыр", 20], ["Помидор", 40], ["Салат", 15], ["Майонез", 25]], "out": 330, "k": 750, "b": 36, "f": 41, "c": 58, "flag": false}, {"ing": [["Тесто", 150], ["Моцарелла", 60], ["Курица", 60], ["Томатный соус", 40], ["Ананас", 40]], "out": 350, "k": 690, "b": 42, "f": 18, "c": 89, "flag": true}, {"ing": [["Тесто", 150], ["Моцарелла", 80], ["Томатный соус", 50], ["Базилик", 3]], "out": 283, "k": 650, "b": 33, "f": 20, "c": 85, "flag": false}, {"ing": [["Тесто", 150], ["Моцарелла", 70], ["Пепперони", 50], ["Томатный соус", 50]], "out": 320, "k": 830, "b": 38, "f": 38, "c": 85, "flag": false}, {"ing": [["Тесто", 150], ["Моцарелла", 60], ["Курица", 60], ["Соус цезарь", 40], ["Салат", 20], ["Пармезан", 10]], "out": 340, "k": 780, "b": 40, "f": 31, "c": 85, "flag": false}, {"ing": [["Булочка", 80], ["Котлета говяжья", 100], ["Сыр чеддер", 20], ["Салат", 15], ["Помидор", 30], ["Огурец солёный", 20], ["Лук", 10], ["Кетчуп", 15], ["Майонез", 15]], "out": 305, "k": 650, "b": 33, "f": 36, "c": 48, "flag": false}, {"ing": [["Картофель", 150], ["Масло для фритюра", 15]], "out": 165, "k": 280, "b": 4, "f": 15, "c": 32, "flag": false}]];
 
 const NUT = {"помидор": [20, 1.1, 0.2, 3.9], "огурец": [15, 0.8, 0.1, 3.6], "болгарский перец": [27, 1.3, 0.3, 6.0], "лук репчатый": [40, 1.1, 0.1, 8.2], "красный лук": [40, 1.1, 0.1, 8.2], "лук маринованный": [40, 1.1, 0.1, 8.2], "лук": [40, 1.1, 0.1, 8.2], "зелень": [23, 2.5, 0.4, 3.0], "масло подсолнечное": [884, 0, 100, 0], "масло растительное": [884, 0, 100, 0], "оливковое масло": [884, 0, 100, 0], "масло": [884, 0, 100, 0], "масло сливочное": [748, 0.5, 82.5, 0.8], "сливочное масло": [748, 0.5, 82.5, 0.8], "соль": [0, 0, 0, 0], "баклажан": [24, 1, 0.2, 5.9], "томатная паста": [82, 4.3, 0.5, 19], "сахар": [387, 0, 0, 100], "уксус 9%": [18, 0, 0, 0.04], "чеснок": [149, 6.4, 0.5, 33], "говядина отварная": [250, 26, 16, 0], "говядина": [190, 19, 13, 0], "рукола": [25, 2.6, 0.7, 3.7], "помидор черри": [18, 0.9, 0.2, 3.9], "пармезан": [431, 38, 29, 4], "бальзамик": [88, 0.5, 0, 17], "сыр фета": [264, 14, 21, 4], "оливки": [115, 0.8, 11, 6], "картофель": [77, 2, 0.1, 17], "морковь": [32, 1.3, 0.1, 7], "яйцо": [157, 13, 11, 0.7], "огурец солёный": [12, 0.6, 0.1, 2.5], "горошек": [81, 5.4, 0.4, 14], "майонез": [680, 1, 75, 3], "курица отварная": [165, 31, 3.6, 0], "курица": [165, 31, 3.6, 0], "курица (филе)": [165, 31, 3.6, 0], "курица гриль": [190, 29, 8, 0], "сыр": [350, 25, 27, 2], "ананас": [50, 0.5, 0.1, 13], "грецкий орех": [654, 15, 65, 14], "крабовые палочки": [90, 7, 1, 15], "авокадо": [160, 2, 15, 9], "соевый соус": [53, 8, 0.1, 5], "рисовый уксус": [18, 0, 0, 0.04], "салат айсберг": [14, 0.9, 0.1, 3], "салат": [14, 0.9, 0.1, 3], "сухарики": [400, 11, 15, 68], "соус цезарь": [480, 1, 50, 5], "специи": [0, 0, 0, 0], "паста сухая": [350, 12, 1.5, 72], "сливки 33%": [340, 2.2, 33, 2.8], "сливки 20%": [200, 2.5, 20, 3.5], "сметана 20%": [206, 2.8, 20, 3.2], "мука": [364, 10, 1, 76], "горчица": [66, 4.4, 4, 6], "шампиньоны": [22, 3.1, 0.3, 3.3], "фарш говяжий": [250, 17, 20, 0], "котлета говяжья": [250, 17, 20, 0], "фарш говяжье-свиной": [250, 18, 20, 0], "томаты": [18, 0.9, 0.2, 3.9], "баранина": [250, 17, 21, 0], "каре ягнёнка": [250, 17, 21, 0], "овощи на гарнир": [30, 1.5, 0.3, 6], "филе курицы": [165, 31, 3.6, 0], "гранатовый сок": [60, 0.4, 0.1, 14], "мёд": [304, 0.3, 0, 82], "бульон": [10, 1, 0.3, 0.5], "крахмал": [381, 0, 0.1, 91], "гребешки": [90, 17, 1, 3], "форель": [150, 20, 7, 0], "лимон": [29, 1.1, 0.3, 9.3], "кетчуп": [110, 1.2, 0.2, 26], "булочка": [290, 9, 3.5, 55], "хлеб тостовый": [265, 9, 3.2, 49], "бекон": [540, 37, 42, 1.4], "сыр чеддер": [402, 25, 33, 1.3], "моцарелла": [280, 28, 17, 3], "тесто": [265, 9, 3, 49], "томатный соус": [30, 1.4, 0.2, 6], "базилик": [23, 3.2, 0.6, 2.7], "пепперони": [490, 22, 44, 1], "масло для фритюра": [884, 0, 100, 0], "свёкла": [43, 1.6, 0.2, 9.6], "капуста": [27, 1.8, 0.1, 4.7], "чечевица красная (сухая)": [343, 25, 1, 60], "горох": [298, 21, 2, 53], "рис (сухой)": [344, 7, 0.6, 79], "фрикадельки из говядины": [230, 15, 18, 5], "вермишель (сухая)": [350, 12, 1.5, 72], "говядина (медальон)": [190, 19, 13, 0], "огурец свежий": [15, 0.8, 0.1, 3.6], "перец": [27, 1.3, 0.3, 6], "розмарин": [0, 0, 0, 0], "томат": [18, 0.9, 0.2, 3.9]};
@@ -657,7 +947,7 @@ const NUT = {"помидор": [20, 1.1, 0.2, 3.9], "огурец": [15, 0.8, 0.
 // ---------- ЛОГИКА ----------
 let lang = "ru";
 const LI = { ru:0, en:1, uz:2, zh:3, ja:4 };
-const tr = arr => arr[LI[lang]] ?? arr[1];
+const tr = arr => (lang === "uk" ? UK_T[arr[0]] : arr[LI[lang]]) ?? arr[1];
 const ui = key => UI[lang][key] ?? UI.en[key];
 const ORDER_URL = "/.netlify/functions/order";   // сервер заказов на том же сайте Netlify
 const $ = id => document.getElementById(id);
@@ -671,6 +961,7 @@ const MENU_ID = [...FOOD, ...DRINKS].map(c => c.items.map(i => i.n[0]).join()).j
   .split("").reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7);
 const cart = {};          // ключ: "ci-ii" (напитки) или "f ci-ii" (блюда)
 let tipPct = 0;
+let pay = "";              // cash | card: официант знает, брать ли терминал
 // Комнаты отеля. Такой же список есть в netlify/functions/order.js, меняйте оба
 const ROOMS = new Set((
   "100 101 102 103 104 105 106 107 108 109 110 111 112 114 115 " +
@@ -681,7 +972,7 @@ const ROOM_HELLO = { 204: "Алексей ака Салам алейкум" };  
 let guest = { place: "", num: "", name: "", phone: "" };   // place: room | rest
 let orderId = 0;          // номер заказа: тот же при повторной попытке, новый после изменения корзины
 function save() {
-  try { localStorage.setItem(STORE, JSON.stringify({ m: MENU_ID, t: Date.now(), cart, guest, tipPct })); } catch (e) {}
+  try { localStorage.setItem(STORE, JSON.stringify({ m: MENU_ID, t: Date.now(), cart, guest, tipPct, pay })); } catch (e) {}
 }
 // Телефон гостя: постоянный код, число заказов с него и последние имя и номер
 let device = { id: "", n: 0, name: "", phone: "" };
@@ -697,6 +988,7 @@ function saveDevice() { try { localStorage.setItem("asia-device", JSON.stringify
     const s = JSON.parse(localStorage.getItem(STORE));
     if (!s || Date.now() - s.t > STORE_MS) return;
     if (s.guest && (s.guest.place === "room" || s.guest.place === "rest")) guest = { place: s.guest.place, num: cleanNum(s.guest.num), name: cleanName(s.guest.name), phone: cleanPhone(s.guest.phone) };
+    if (s.pay === "cash" || s.pay === "card") pay = s.pay;
     if (s.m === MENU_ID) { Object.assign(cart, s.cart); tipPct = s.tipPct || 0; }
   } catch (e) {}
 })();
@@ -754,6 +1046,11 @@ function locate() {
 }
 async function sendOrder(btn) {
   if (sending) return;
+  if (!pay) {
+    $("paySeg").classList.add("bad");
+    $("sendErr").textContent = ui("needPay");
+    return;
+  }
   sending = true;
   btn.disabled = true;
   btn.textContent = ui("geoCheck");
@@ -974,12 +1271,12 @@ document.addEventListener("click", e => {
 const plain = s => s.toLowerCase().replace(/ё/g, "е").replace(/[ʻʼ’'`]/g, "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ");
 let searchIndex = null;
 // Ищем с начала слова («кола» не находит «рукола»); в китайском и японском пробелов нет — ищем где угодно
-const hasWord = (text, w) => /[a-zа-я0-9]/.test(w) ? (" " + text).includes(" " + w) : text.includes(w);
+const hasWord = (text, w) => /[a-zа-яіїєґ0-9]/.test(w) ? (" " + text).includes(" " + w) : text.includes(w);
 function buildIndex() {
   const out = [];
   [[FOOD, "f"], [DRINKS, ""]].forEach(([list, p]) => list.forEach((c, ci) => c.items.forEach((it, ii) => {
-    const ing = p ? NUTR[ci][ii].ing.flatMap(([n]) => [n, ...(ING_T[n] || [])]) : [];
-    out.push({ base: p + ci + "-" + ii, name: plain(it.n.join(" ")), all: plain([...it.n, ...c.t, ...ing].join(" ")) });
+    const ing = p ? NUTR[ci][ii].ing.flatMap(([n]) => [n, UK_T[n] || "", ...(ING_T[n] || [])]) : [];
+    out.push({ base: p + ci + "-" + ii, name: plain([...it.n, UK_T[it.n[0]]].join(" ")), all: plain([...it.n, UK_T[it.n[0]], ...c.t, UK_T[c.t[0]], ...ing].join(" ")) });
   })));
   return out;
 }
@@ -1045,6 +1342,7 @@ function bumpCart() {
 const EXCL = {};   // базовый ключ -> список убранных ингредиентов (индексы)
 const ING_T = {"Помидор": ["Tomato", "Pomidor", "番茄", "トマト"], "Огурец": ["Cucumber", "Bodring", "黄瓜", "きゅうり"], "Болгарский перец": ["Bell pepper", "Bulg'or qalampiri", "甜椒", "パプリカ"], "Лук репчатый": ["Onion", "Piyoz", "洋葱", "玉ねぎ"], "Зелень": ["Herbs", "Ko'katlar", "香草", "ハーブ"], "Масло подсолнечное": ["Sunflower oil", "Kungaboqar yog'i", "葵花籽油", "ひまわり油"], "Соль": ["Salt", "Tuz", "盐", "塩"], "Баклажан": ["Eggplant", "Baqlajon", "茄子", "なす"], "Томатная паста": ["Tomato paste", "Pomidor pastasi", "番茄酱", "トマトペースト"], "Сахар": ["Sugar", "Shakar", "糖", "砂糖"], "Уксус 9%": ["Vinegar 9%", "Sirka 9%", "醋 9%", "酢 9%"], "Чеснок": ["Garlic", "Sarimsoq", "大蒜", "にんにく"], "Говядина отварная": ["Boiled beef", "Qaynatilgan mol go'shti", "水煮牛肉", "茹で牛肉"], "Рукола": ["Arugula", "Rukola", "芝麻菜", "ルッコラ"], "Помидор черри": ["Cherry tomato", "Cherri pomidor", "樱桃番茄", "ミニトマト"], "Пармезан": ["Parmesan", "Parmezan", "帕尔马干酪", "パルメザン"], "Оливковое масло": ["Olive oil", "Zaytun yog'i", "橄榄油", "オリーブオイル"], "Бальзамик": ["Balsamic", "Balzam", "香脂醋", "バルサミコ"], "Красный лук": ["Red onion", "Qizil piyoz", "红洋葱", "赤玉ねぎ"], "Сыр фета": ["Feta cheese", "Feta pishloq", "菲达奶酪", "フェタチーズ"], "Оливки": ["Olives", "Zaytun", "橄榄", "オリーブ"], "Картофель": ["Potato", "Kartoshka", "土豆", "じゃがいも"], "Морковь": ["Carrot", "Sabzi", "胡萝卜", "にんじん"], "Яйцо": ["Egg", "Tuxum", "鸡蛋", "卵"], "Огурец солёный": ["Pickled cucumber", "Tuzlangan bodring", "腌黄瓜", "漬けきゅうり"], "Горошек": ["Green peas", "No'xat", "青豆", "グリーンピース"], "Майонез": ["Mayonnaise", "Mayonez", "蛋黄酱", "マヨネーズ"], "Лук": ["Onion", "Piyoz", "洋葱", "玉ねぎ"], "Курица отварная": ["Boiled chicken", "Qaynatilgan tovuq", "水煮鸡肉", "茹でた鶏肉"], "Огурец свежий": ["Fresh cucumber", "Yangi bodring", "新鲜黄瓜", "生きゅうり"], "Сыр": ["Cheese", "Pishloq", "奶酪", "チーズ"], "Ананас": ["Pineapple", "Ananas", "菠萝", "パイナップル"], "Грецкий орех": ["Walnut", "Yong'oq", "核桃", "くるみ"], "Крабовые палочки": ["Crab sticks", "Krab tayoqchalari", "蟹棒", "カニカマ"], "Авокадо": ["Avocado", "Avokado", "牛油果", "アボカド"], "Соевый соус": ["Soy sauce", "Soya sousi", "酱油", "醤油"], "Рисовый уксус": ["Rice vinegar", "Guruch sirkasi", "米醋", "米酢"], "Масло": ["Oil", "Yog'", "油", "油"], "Салат айсберг": ["Iceberg lettuce", "Aysberg salat", "冰山生菜", "レタス"], "Курица гриль": ["Grilled chicken", "Grill tovuq", "烤鸡", "グリルチキン"], "Сухарики": ["Croutons", "Kroutonlar", "面包丁", "クルトン"], "Соус цезарь": ["Caesar dressing", "Sezar sousi", "凯撒酱", "シーザードレッシング"], "Лук маринованный": ["Pickled onion", "Marinadlangan piyoz", "腌洋葱", "玉ねぎのマリネ"], "Масло растительное": ["Vegetable oil", "O'simlik yog'i", "植物油", "植物油"], "Специи": ["Spices", "Ziravorlar", "香料", "スパイス"], "Паста сухая": ["Dry pasta", "Quruq makaron", "干意面", "乾燥パスタ"], "Сливки 33%": ["Cream 33%", "Qaymoq 33%", "奶油 33%", "生クリーム 33%"], "Курица": ["Chicken", "Tovuq", "鸡肉", "鶏肉"], "Сливочное масло": ["Butter", "Sariyog'", "黄油", "バター"], "Перец": ["Pepper", "Qalampir", "胡椒", "こしょう"], "Баранина": ["Lamb", "Qo'y go'shti", "羊肉", "ラム肉"], "Томат": ["Tomato", "Pomidor", "番茄", "トマト"], "Говядина": ["Beef", "Mol go'shti", "牛肉", "牛肉"], "Сметана 20%": ["Sour cream 20%", "Smetana 20%", "酸奶油 20%", "サワークリーム 20%"], "Шампиньоны": ["Champignons", "Shampinyonlar", "蘑菇", "マッシュルーム"], "Мука": ["Flour", "Un", "面粉", "小麦粉"], "Горчица": ["Mustard", "Horchitsa", "芥末", "マスタード"], "Фарш говяжий": ["Minced beef", "Mol go'shti farshi", "牛肉馅", "牛ひき肉"], "Томаты": ["Tomatoes", "Pomidorlar", "番茄", "トマト"], "Сливки 20%": ["Cream 20%", "Qaymoq 20%", "奶油 20%", "生クリーム 20%"], "Масло сливочное": ["Butter", "Sariyog'", "黄油", "バター"], "Каре ягнёнка": ["Lamb rack", "Qo'zi qovurg'asi", "羊排", "ラムロース"], "Розмарин": ["Rosemary", "Rozmarin", "迷迭香", "ローズマリー"], "Овощи на гарнир": ["Side vegetables", "Garnir sabzavotlari", "配菜蔬菜", "付け合わせの野菜"], "Курица (филе)": ["Chicken fillet", "Tovuq filesi", "鸡胸肉", "鶏ささみ"], "Говядина (медальон)": ["Beef medallion", "Mol medalyoni", "牛里脊", "牛肉のメダイヨン"], "Гранатовый сок": ["Pomegranate juice", "Anor sharbati", "石榴汁", "ザクロジュース"], "Мёд": ["Honey", "Asal", "蜂蜜", "はちみつ"], "Бульон": ["Broth", "Bulyon", "高汤", "ブイヨン"], "Крахмал": ["Starch", "Kraxmal", "淀粉", "でんぷん"], "Гребешки": ["Scallops", "Dengiz tarog'i", "扇贝", "ホタテ"], "Форель": ["Trout", "Forel", "鳟鱼", "マス"], "Лимон": ["Lemon", "Limon", "柠檬", "レモン"], "Свёкла": ["Beetroot", "Lavlagi", "甜菜根", "ビーツ"], "Капуста": ["Cabbage", "Karam", "卷心菜", "キャベツ"], "Чечевица красная (сухая)": ["Red lentils (dry)", "Qizil yasmiq (quruq)", "红扁豆（干）", "赤レンズ豆（乾燥）"], "Тесто": ["Dough", "Xamir", "面团", "生地"], "Фарш говяжье-свиной": ["Beef and pork mince", "Mol-cho'chqa go'shti farshi", "牛猪混合肉馅", "合挽き肉"], "Рис (сухой)": ["Rice (dry)", "Guruch (quruq)", "大米（干）", "米（乾燥）"], "Горох": ["Peas", "No'xat", "豌豆", "えんどう豆"], "Фрикадельки из говядины": ["Beef meatballs", "Mol go'shtli kotletalar", "牛肉丸", "牛肉のミートボール"], "Вермишель (сухая)": ["Vermicelli (dry)", "Vermishel (quruq)", "细面（干）", "細麺（乾燥）"], "Булочка": ["Bun", "Bulochka", "面包卷", "バンズ"], "Котлета говяжья": ["Beef patty", "Mol go'shti kotleti", "牛肉饼", "ビーフパティ"], "Салат": ["Lettuce", "Salat", "生菜", "レタス"], "Кетчуп": ["Ketchup", "Ketchup", "番茄酱", "ケチャップ"], "Хлеб тостовый": ["Toast bread", "Tost noni", "吐司面包", "食パン"], "Бекон": ["Bacon", "Bekon", "培根", "ベーコン"], "Моцарелла": ["Mozzarella", "Motsarella", "马苏里拉", "モッツァレラ"], "Томатный соус": ["Tomato sauce", "Pomidor sousi", "番茄酱", "トマトソース"], "Базилик": ["Basil", "Reyhon", "罗勒", "バジル"], "Пепперони": ["Pepperoni", "Pepperoni", "意式辣香肠", "ペパロニ"], "Сыр чеддер": ["Cheddar cheese", "Cheddar pishloq", "切达奶酪", "チェダーチーズ"], "Масло для фритюра": ["Frying oil", "Qovurish yog'i", "煎炸油", "揚げ油"], "Чёрный чай": ["Black tea", "Qora choy", "红茶", "紅茶"], "Зелёный чай": ["Green tea", "Yashil choy", "绿茶", "緑茶"], "Фруктовый чай": ["Fruit tea", "Mevali choy", "果茶", "フルーツティー"], "Сушёные фрукты": ["Dried fruit", "Quritilgan meva", "果干", "ドライフルーツ"], "Лёд": ["Ice", "Muz", "冰", "氷"], "Карца (уточняется)": ["Kartsa (to be confirmed)", "Karsa (aniqlanmoqda)", "卡尔察（待确认）", "カルツァ（確認中）"], "Чай в пакетике": ["Tea bag", "Choy paketi", "茶包", "ティーバッグ"]};
 function ingName(n) {
+  if (lang === "uk") return UK_T[n] ?? n;
   const t = ING_T[n];
   if (!t) return n;
   return [n, ...t][LI[lang]] ?? n;
@@ -1113,6 +1411,7 @@ function changeQty(k, d) { cart[k] = (cart[k] || 0) + d; if (cart[k] <= 0) delet
 function clearCart() { cleared = { ...cart }; for (const k in cart) delete cart[k]; cartChanged(); }
 function undoClear() { Object.assign(cart, cleared); cleared = null; cartChanged(); }
 function setTip(p) { tipPct = p; cartChanged(); }
+function setPay(p) { if (sending) return; pay = p; cartChanged(); }
 let pickedPlace = "room";
 function guestLabel() {
   if (guest.place !== "room" && !guest.num) return ui("restNoNum");
@@ -1179,7 +1478,7 @@ function afterSplash() {
 }
 function escHTML(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 // Текст заказа для персонала — всегда на русском
-const LANG_RU = { ru: "русский", en: "английский", uz: "узбекский", zh: "китайский", ja: "японский" };   // для персонала
+const LANG_RU = { ru: "русский", en: "английский", uz: "узбекский", uk: "украинский", zh: "китайский", ja: "японский" };   // для персонала
 function buildOrder() {
   const prev = lang;
   lang = "ru";
@@ -1202,7 +1501,8 @@ function buildOrder() {
     ...lines.map(l => `${l.qty} × ${l.name}${l.excl.length ? "\n    ❗ БЕЗ: " + l.excl.join(", ") : ""}`),
     "",
     `ИТОГО: ${total.toLocaleString("ru-RU")} сум`,
-    ...(tip ? [`Чаевые ${tipPct}%: ${tip.toLocaleString("ru-RU")} сум`, `К оплате: ${(total + tip).toLocaleString("ru-RU")} сум`] : [])
+    ...(tip ? [`Чаевые ${tipPct}%: ${tip.toLocaleString("ru-RU")} сум`, `К оплате: ${(total + tip).toLocaleString("ru-RU")} сум`] : []),
+    ...(pay ? [pay === "card" ? "💳 Оплата: КАРТОЙ, возьмите терминал" : "💵 Оплата: НАЛИЧНЫМИ"] : [])
   ].join("\n");
   return { text, lines, total, tip, count: lines.reduce((a, l) => a + l.qty, 0) };
 }
@@ -1341,9 +1641,10 @@ function renderCart() {
       <div class="tips">${[0, 5, 10, 20].map(p => `<button class="tip ${p === tipPct ? "on" : ""}" aria-pressed="${p === tipPct}" onclick="setTip(${p})">${p === 0 ? ui("noTip") : p + "%"}</button>`).join("")}</div>
       ${tipPct ? `<p class="note">${ui("tipNote")}</p>` : ""}
     </div>
-    ${tip ? `<div class="sum-row"><span>${ui("sum")}</span><span>${fmt(total)}</span></div><div class="sum-row"><span>${ui("tips")} ${tipPct}%</span><span>${fmt(tip)}</span></div>` : ""}`;
+    ${tip ? `<div class="sum-row"><span>${ui("sum")}</span><span>${fmt(total)}</span></div><div class="sum-row"><span>${ui("tips")} ${tipPct}%</span><span>${fmt(tip)}</span></div>` : ""}
+    <p class="geo-note">${ui("geoNote")}</p>`;
   foot.innerHTML = `<div class="total"><span>${ui("total")}</span><b>${fmt(total + tip)}</b></div>
-    ${guestOk() ? `<p class="geo-note">${ui("geoNote")}</p>` : ""}
+    ${guestOk() ? `<div class="pay" id="paySeg" role="group" aria-label="${ui("payTitle")}"><span>${ui("payTitle")}</span>${[["cash", "💵", "payCash"], ["card", "💳", "payCard"]].map(([p, i, k]) => `<button class="tip ${p === pay ? "on" : ""}" aria-pressed="${p === pay}" onclick="setPay('${p}')">${i} ${ui(k)}</button>`).join("")}</div>` : ""}
     <p class="err" id="sendErr" role="alert"></p>
     ${guestOk() ? `<div class="sheet-actions two"><button class="primary" onclick="sendOrder(this)">${ui("sendOrder")}</button><button onclick="goStep('qr')">${ui("orQR")}</button></div>`
       : `<button class="pick-btn" onclick="openGuest()">${ui("whereTo")}</button>`}`;
@@ -1369,8 +1670,8 @@ function applyStatic() {
   $("guestName").placeholder = ui("guestName"); $("guestPhone").placeholder = ui("guestPhone") + ": +998 90 123 45 67";
   for (const f of ["guestName", "guestPhone"]) $(f).setAttribute("aria-label", ui(f));
   $("guestNum").setAttribute("aria-label", ui("orNoTable"));
-  $("gateLangs").innerHTML = [["ru", "Русский"], ["en", "English"], ["uz", "O'zbek"], ["zh", "中文"], ["ja", "日本語"]]
-    .map(([l, n]) => `<button type="button" lang="${l}" class="${l === lang ? "on" : ""}" onclick="setLang('${l}')">${n}</button>`).join("");
+  $("gateLangs").innerHTML = [["uz", "O'zbekcha"], ["ru", "Русский"], ["uk", "Українська"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"]]
+    .map(([l, n]) => `<button type="button" lang="${l}" class="${l === lang ? "on" : ""}" aria-pressed="${l === lang}" onclick="setLang('${l}')">${n}</button>`).join("");
   guestError();
   setPlace(pickedPlace); updateChip();
   set("nyText", ui("ny"));
@@ -1379,7 +1680,7 @@ function applyStatic() {
   set("pickVegLabel", ui("vegan")); set("vegNo", ui("regular")); set("vegYes", ui("veganYes")); set("pickBtn", ui("pickBtn"));
   set("tabHome", ui("home")); set("tabRest", ui("rest")); set("tabBar", ui("bar"));
   document.querySelectorAll(".search input").forEach(i => { i.placeholder = ui("search"); i.setAttribute("aria-label", ui("search")); });
-  document.getElementById("langLabel").textContent = "🌐 " + lang.toUpperCase();
+  document.getElementById("langLabel").textContent = "🌐 " + (lang === "uk" ? "UA" : lang.toUpperCase());
   document.querySelectorAll(".lang-menu button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
 }
 
