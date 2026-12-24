@@ -39,9 +39,9 @@ export function tashkent(t = Date.now()) {
   const d = new Date(t + 5 * 3600 * 1000).toISOString();
   return { day: d.slice(0, 10), time: d.slice(11, 16), hour: Number(d.slice(11, 13)) };
 }
-export function isOpen(t) {
+export function isOpen(t = Date.now()) {
   const { hour } = tashkent(t);
-  return hour >= RULES.open && hour < RULES.close;
+  return (hour >= RULES.open && hour < RULES.close) || t < Date.parse(RULES.openUntil);
 }
 export const sum = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " сум";
 
