@@ -23,12 +23,15 @@ function hostOf(url) {
   try { return new URL(url).host; } catch { return ""; }
 }
 
+// Группа для заказов, если в Netlify не задана переменная CHAT_IDS
+const DEFAULT_CHAT = "-1003998904186";
+
 // Убираем частые ошибки при вставке: пробелы, кавычки, лишнее слово bot перед токеном
 const clean = (v) => String(v || "").trim().replace(/^["']+|["']+$/g, "").trim();
 function config() {
   return {
     token: clean(process.env.BOT_TOKEN).replace(/^bot(?=\d)/i, ""),
-    ids: clean(process.env.CHAT_IDS || process.env.CHAT_ID).split(/[,;\s]+/).map(clean).filter(Boolean),
+    ids: clean(process.env.CHAT_IDS || process.env.CHAT_ID || DEFAULT_CHAT).split(/[,;\s]+/).map(clean).filter(Boolean),
   };
 }
 
