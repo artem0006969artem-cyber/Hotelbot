@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#101a33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Asia Tashkent Hotel — Menu</title>
+<meta name="claude:search" content="Menu of Asia Tashkent Hotel in Tashkent: restaurant dishes with prices, bar drinks with origin, cart with tips, contacts. Available in Russian, English, Uzbek, Chinese and Japanese. Liquid glass style.">
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(/assets/fonts/manrope-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(/assets/fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(/assets/fonts/cormorant-garamond-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--indigo:#101a33;--turq:#2fb3a8;--turq-text:#5fd3c8;--terracotta:#c2623a;--gold:#e3b262;--ivory:#f6ecd8;--muted:rgba(246,236,216,.74);--edge:rgba(246,236,216,.22);
+--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.3,1.35,.45,1);
+/* Стекло: блики и преломление нарисованы тенями и градиентами, без размытия фона, поэтому прокрутка лёгкая */
+--glass:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.22),transparent 52%),radial-gradient(90% 70% at 100% 100%,rgba(140,220,255,.13),transparent 60%),linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.035) 55%,rgba(255,255,255,.08));
+--glass-in:inset 0 1px 1px rgba(255,255,255,.5),inset 1px 0 1px rgba(255,255,255,.16),inset 0 -1px 1px rgba(255,255,255,.18),inset 0 14px 22px -16px rgba(255,255,255,.55),inset 0 -16px 26px -18px rgba(150,225,255,.45);
+--shadow:0 14px 34px rgba(4,8,20,.38);color-scheme:dark}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 19.4%,1.067 23%,1.077 26.8%,1.063 31%,1.012 42%,.997 51%,1)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#0b1224}
+body{margin:0;min-height:100vh;color:var(--ivory);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+button,a,summary{touch-action:manipulation}
+.glass{position:relative;background:var(--glass);border:0;box-shadow:var(--glass-in),var(--shadow);border-radius:28px}
+/* Светящаяся кромка: свет падает слева сверху и выходит справа снизу */
+.glass::after,.sheet-card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 28%,rgba(255,255,255,.04) 50%,rgba(170,230,255,.16) 72%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* Настоящее стекло с размытием — только у плавающих элементов, их на экране два-три */
+.float{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(20,30,60,.24) 60%,rgba(255,255,255,.1));-webkit-backdrop-filter:blur(12px) saturate(180%);backdrop-filter:blur(12px) saturate(180%)}
+/* ---------- СТРАНИЦЫ ----------
+   Главная, Ресторан и Бар всегда готовы и лежат рядом, как карты в колоде.
+   Переход — это сдвиг двух готовых непрозрачных страниц: ничего не создаётся и не перерисовывается. */
+html,body{height:100%;overflow:hidden}
+.view{position:fixed;inset:0;z-index:0;transform:translate3d(100%,0,0);will-change:transform;contain:layout style;background:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 2 L62 32 L32 62 L2 32Z' fill='none' stroke='%23e3b262' stroke-opacity='.05' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='none' stroke='%232fb3a8' stroke-opacity='.07'/%3E%3C/svg%3E"),
+radial-gradient(260px 260px at 60px 70px,rgba(47,179,168,.5),transparent),radial-gradient(300px 300px at calc(100% - 60px) calc(100% - 60px),rgba(194,98,58,.38),transparent),
+radial-gradient(70vmax 70vmax at 0% 0%,#1f5c63 0%,transparent 60%),radial-gradient(60vmax 60vmax at 100% 40%,#6b2f22 0%,transparent 62%),radial-gradient(70vmax 70vmax at 50% 110%,#2a2f6b 0%,transparent 65%),linear-gradient(180deg,var(--indigo),#0b1224)}
+.view.before{transform:translate3d(-28%,0,0)}
+.view.active{transform:none;z-index:2}
+.view.slide{transition:transform .44s cubic-bezier(.32,.72,0,1)}
+.view.leaving{z-index:1}
+.view.leaving:not(.before){z-index:3}
+/* Мягкая тень на краю верхней страницы */
+.view::before{content:"";position:absolute;top:0;bottom:0;left:-28px;width:28px;background:linear-gradient(90deg,transparent,rgba(3,6,16,.55));pointer-events:none}
+.view::after{content:"";position:absolute;inset:0;pointer-events:none}
+#restaurant::after{background:radial-gradient(90vmax 60vmax at 80% 0%,rgba(214,112,58,.42),transparent 70%),radial-gradient(70vmax 50vmax at 0% 100%,rgba(227,178,98,.2),transparent 70%)}
+#bar::after{background:radial-gradient(90vmax 60vmax at 20% 0%,rgba(38,170,190,.36),transparent 70%),radial-gradient(70vmax 60vmax at 100% 100%,rgba(104,84,214,.36),transparent 70%)}
+.scroll{position:absolute;inset:0;z-index:1;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+h1{font-size:clamp(36px,6vw,54px);letter-spacing:.01em}
+.sub{color:var(--muted);margin:10px 0 0}
+.brand .est{display:inline-block;font-size:13px;color:var(--gold);letter-spacing:.2em;padding:6px 14px;border:1px solid rgba(227,178,98,.45);border-radius:999px;margin-bottom:18px}
+.brand h1{font-size:clamp(44px,8vw,76px)}
+.brand h1 .ltr{display:inline-block;cursor:pointer;transition:color .18s ease;white-space:pre}
+.brand h1 .ltr.hop{animation:hop .4s cubic-bezier(.3,.7,.4,1)}
+.rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:24px auto 0;color:var(--gold)}
+.rule::before,.rule::after{content:"";width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule::after{transform:scaleX(-1)}
+.ny{margin:12px 0 0;text-align:center;color:var(--gold);font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:22px;letter-spacing:.04em}
+.garland span{position:absolute;inset:0 10px;display:flex;justify-content:space-between;animation:twinkle 1.8s ease-in-out infinite}
+.garland span+span{animation-delay:-.9s}
+.view:not(.active) .garland span{animation-play-state:paused}
+.garland::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:rgba(246,236,216,.25);border-radius:2px}
+.bulb{width:10px;height:10px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.bulb.no{visibility:hidden}
+.guest-row{display:flex;justify-content:center;margin:6px 0 4px}
+.guest-chip{color:var(--ivory);font:600 14px Manrope,sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer}
+.card:nth-child(2){animation-delay:.08s}
+.card.restaurant .ico{background:rgba(194,98,58,.24);border-color:rgba(194,98,58,.5)}
+.card.bar .ico{background:rgba(47,179,168,.22);border-color:rgba(47,179,168,.45)}
+.contacts{margin-top:22px;padding:20px 22px;animation:fadeUp .45s var(--ease) .16s backwards}
+.contacts h3{font-size:21px;margin-bottom:2px;color:var(--gold)}
+.contact-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid rgba(246,236,216,.14)}
+.contact-row:first-of-type{border-top:0}
+.contact-row a{color:var(--ivory);font-weight:700;text-decoration:none;font-size:15px;padding:6px 14px;border-radius:999px;background:rgba(227,178,98,.14);border:1px solid rgba(227,178,98,.35)}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.address{margin:4px 0 0;color:var(--muted);font-size:13px}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 18px;border-radius:22px;color:var(--ivory);text-decoration:none;font:700 16px Manrope,sans-serif;background:var(--glass);box-shadow:var(--glass-in)}
+.social-btn svg{width:22px;height:22px;flex-shrink:0}
+.social-btn.tg svg{color:#5ec8f2}
+.social-btn.ig svg{color:#e96a8a}
+summary{list-style:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+summary::-webkit-details-marker{display:none}
+.origin{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:var(--turq-text);font-weight:600}
+.price{white-space:nowrap;font-weight:700;color:var(--gold)}
+.desc{margin:0 0 12px 48px;font-size:14px;color:var(--muted);line-height:1.5}
+.item-body>.nutri{margin:0 0 12px 48px}
+.add{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid rgba(227,178,98,.5);background:rgba(227,178,98,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.4);color:var(--gold);font:700 22px/1 Manrope,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.add::before{content:"";position:absolute;inset:-5px}
+.add:disabled{opacity:.35;cursor:not-allowed}
+.fly{position:fixed;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;z-index:25;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff3d6,var(--gold) 60%)}
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom));visibility:hidden;background:rgba(4,8,20,0);overscroll-behavior:contain;transition:background-color .28s ease,visibility 0s .28s}
+.sheet.open{visibility:visible;background:rgba(4,8,20,.5);transition:background-color .28s ease,visibility 0s}
+#guestSheet{z-index:35}
+.sheet-card{position:relative;width:100%;max-width:520px;max-height:85vh;display:flex;flex-direction:column;border-radius:34px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(18,28,58,.62) 30%,rgba(18,28,58,.7));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:var(--glass-in),0 24px 60px rgba(4,8,20,.6);transform:translateY(calc(100% + 30px));transition:transform .28s cubic-bezier(.4,0,.8,.4)}
+.sheet.open .sheet-card{transform:none;transition:transform .55s var(--spring)}
+.grab{flex:none;height:28px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.grab::before{content:"";width:40px;height:5px;border-radius:5px;background:rgba(246,236,216,.4)}
+.sheet-card h2{font-size:34px;margin-bottom:8px}
+.sheet-card .step-title{font-size:30px;margin:0 0 6px;color:var(--gold)}
+.line{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid rgba(246,236,216,.12)}
+.line-name{font-weight:600}
+.line-sub{font-size:13px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:12px;margin-top:8px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.1);box-shadow:inset 0 1px 1px rgba(255,255,255,.35);color:var(--ivory);font:700 16px Manrope,sans-serif;cursor:pointer;padding:0}
+.empty{color:var(--muted);margin:8px 0}
+.tips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tip.on{background:var(--gold);color:var(--indigo);border-color:transparent}
+.sum-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:var(--muted);font-size:15px}
+.sum-row span:last-child{white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600;padding-top:14px;border-top:1px solid rgba(246,236,216,.2);margin-top:6px}
+.total b{color:var(--gold);font-size:22px;white-space:nowrap}
+.sheet-actions{display:flex;gap:10px;margin-top:16px}
+.sheet-actions button{flex:1;padding:14px 12px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.1);box-shadow:inset 0 1px 1px rgba(255,255,255,.35);color:var(--ivory);font:600 15px Manrope,sans-serif;cursor:pointer}
+.sheet-actions button:disabled{opacity:.6;cursor:default}
+.sheet-actions .primary,.pick-btn{background:linear-gradient(180deg,#f3cc88,var(--gold) 55%,#d9a552);color:var(--indigo);border-color:transparent;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 8px 20px rgba(227,178,98,.22)}
+.err{color:#ffb4a4;font-size:14px;margin:12px 0 0}
+.done{text-align:center;padding:16px 0 4px}
+.done svg{width:84px;height:84px;fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.done .draw{animation-duration:.6s}
+.lang button{border:0;background:transparent;color:var(--ivory);cursor:pointer}
+.lang-main{display:flex;align-items:center;gap:8px;font:700 14px Manrope,sans-serif;padding:12px 18px;border-radius:999px}
+.lang-main .arr{font-size:12px;opacity:.8;transition:transform .3s var(--spring)}
+.lang.open .arr{transform:rotate(180deg)}
+.lang-menu button{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;font:600 15px Manrope,sans-serif;padding:11px 14px;border-radius:18px;text-align:left}
+.lang-menu button span{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.lang-menu button.on,.lang-menu button.on span{color:var(--gold)}
+.scrim{position:fixed;inset:0;z-index:28;background:rgba(4,8,20,.5);opacity:0;pointer-events:none;transition:opacity .2s ease}
+body.lang-open .scrim{opacity:1;pointer-events:auto}
+.splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;align-content:center;background:radial-gradient(60vmax 60vmax at 50% 40%,#1f5c63 0%,transparent 65%),#0b1224;transition:opacity .4s ease,transform .5s var(--ease),visibility 0s .5s;cursor:pointer}
+.splash.hide{opacity:0;transform:scale(1.06);visibility:hidden}
+.logo{text-align:center;animation:rise .5s var(--ease) both}
+svg.emblem{width:120px;height:120px;margin:0 auto 16px;fill:none;stroke:var(--gold);stroke-width:2;overflow:visible}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s ease forwards}
+.d2{animation-delay:.12s}
+.d3{animation-delay:.24s}
+.logo-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:58px;font-weight:600;letter-spacing:.06em;line-height:1}
+.logo-sub{font-size:12px;letter-spacing:.38em;color:var(--gold);margin-top:8px}
+.welcome{margin:30px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:30px;text-align:center;animation:fadeUp .4s ease .3s backwards}
+.welcome2{margin:6px 0 0;font-size:14px;letter-spacing:.12em;color:var(--muted);text-align:center;animation:fadeUp .4s ease .4s backwards}
+.pick-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(246,236,216,.14);flex-wrap:wrap}
+.pick-row:first-of-type{margin-top:14px}
+.pick-row .tips{margin:0}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(227,178,98,.5);background:rgba(227,178,98,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.4);color:var(--gold);font:700 20px Manrope,sans-serif;cursor:pointer;padding:0}
+.stepper span{min-width:24px;text-align:center;font-weight:700;font-size:18px}
+.pick-btn{width:100%;margin-top:14px;padding:15px;border-radius:999px;border:0;font:700 16px Manrope,sans-serif;cursor:pointer}
+.nutri .ingr{margin:0 0 12px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.nutri .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.nutri .pill{padding:5px 11px;border-radius:999px;background:rgba(246,236,216,.1);border:1px solid rgba(246,236,216,.2);font-size:13px;font-weight:600}
+.nutri .pill b{color:var(--gold)}
+.nutri .note{margin:0 0 10px}
+.room-input{width:100%;margin-top:12px;padding:13px 16px;border-radius:18px;border:1px solid var(--edge);background:rgba(10,16,34,.4);color:var(--ivory);font:600 16px Manrope,sans-serif}
+.room-input::placeholder{color:var(--muted);font-weight:400}
+.room-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(227,178,98,.18)}
+.qr{background:#fff;padding:12px;border-radius:20px;width:fit-content;margin:14px auto}
+.qr svg{display:block;width:240px;height:240px}
+.order-text{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:rgba(10,16,34,.4);border:1px solid var(--edge);border-radius:18px;padding:12px;margin:12px 0 6px;color:var(--ivory)}
+/* Переключатель бара: золотая капля перетекает между кнопками */
+.seg{position:relative;display:flex;padding:6px;margin:0 0 20px;border-radius:999px;width:max-content;max-width:100%}
+.seg .drop{position:absolute;left:0;top:6px;bottom:6px;width:var(--w,0);transform:translateX(var(--x,6px));border-radius:999px;background:linear-gradient(180deg,#f3cc88,var(--gold) 55%,#d9a552);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 8px 20px rgba(227,178,98,.3);transition:transform .5s var(--spring),width .5s var(--spring)}
+.seg button{position:relative;border:0;background:none;color:var(--ivory);font:700 16px Manrope,sans-serif;padding:12px 24px;border-radius:999px;cursor:pointer}
+.seg button.on{color:var(--indigo)}
+#drinks.show-alc .cat[data-g="soft"],#drinks.show-soft .cat[data-g="alc"]{display:none}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:44px;line-height:1.7}
+footer b{color:var(--gold);font-weight:600}
+[hidden]{display:none!important}
+/* Нажатие: быстро сжимается, пружинит обратно */
+.card,.guest-chip,.social-btn,.contact-row a,.back,.add,.cart-btn,.tip,.pick-btn,.stepper button,.qty button,.sheet-actions button,.fs-btn,.ingr li,.lang-main,.lang-menu button,.seg button,.link-btn,.room-input{transition:transform .4s var(--spring),background-color .2s ease,color .2s ease,opacity .2s ease,border-color .2s ease}
+.card:active,.social-btn:active,.pick-btn:active{transform:scale(.97);transition-duration:.1s}
+.guest-chip:active,.back:active,.cart-btn:active,.tip:active,.sheet-actions button:active,.contact-row a:active,.seg button:active,.ingr li:active,.lang-main:active{transform:scale(.94);transition-duration:.1s}
+.add:active:not(:disabled),.stepper button:active,.qty button:active,.fs-btn:active{transform:scale(.84);transition-duration:.1s}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (hover:hover){
+.card:hover{transform:translateY(-4px)}.guest-chip:hover,.social-btn:hover,.pick-btn:hover,.cart-btn:hover,.contact-row a:hover{transform:translateY(-2px)}
+.card:active,.social-btn:active,.pick-btn:active{transform:scale(.97)}.guest-chip:active,.cart-btn:active,.contact-row a:active{transform:scale(.94)}
+.add:hover:not(:disabled),.stepper button:hover{background-color:rgba(227,178,98,.32)}.tip:not(.on):hover,.qty button:hover,.sheet-actions button:not(.primary):hover,.back:hover,.lang-menu button:hover{background-color:rgba(255,255,255,.2)}
+.brand h1 .ltr:hover{color:var(--gold)}.item summary:hover{background:rgba(255,255,255,.05)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes hop{0%{transform:translateY(0)}30%{transform:translateY(-18px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}80%{transform:translateY(-4px) rotate(0)}100%{transform:none}}
+.game-card{max-width:620px;padding:16px}
+.game-card canvas{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--edge);touch-action:none;cursor:pointer;background:#101a33}
+.game-card .note{margin:10px 0 0;text-align:center}
+.game-screen{position:fixed;inset:0;z-index:60;display:none;background:#0b1224;touch-action:none;user-select:none;-webkit-user-select:none}
+.game-screen.open{display:block}
+.game-screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.game-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:flex-end;align-items:center;padding:12px 18px;pointer-events:none}
+.game-top h2{display:none}
+.game-x{pointer-events:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.12);color:var(--ivory);font-size:16px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.game-hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;margin:0;color:var(--muted);font-size:13px;pointer-events:none}
+/* ---------- Нижняя панель: всё главное под большим пальцем ---------- */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:20;width:min(calc(100% - 24px),460px);display:flex;gap:2px;padding:6px;border-radius:999px}
+.dock button{border:0;background:none;color:var(--muted);cursor:pointer;font:600 12px Manrope,sans-serif;border-radius:999px;transition:transform .4s var(--spring),background-color .2s ease,color .2s ease}
+.dock button:active{transform:scale(.94);transition-duration:.1s}
+.tab{flex:none;min-width:68px;height:54px;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tab svg,.cart-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dock .tab{position:relative}
+.dock .tab.on{color:var(--gold)}
+.tab.on svg{animation:pop .45s var(--spring)}
+.tab-drop{position:absolute;left:0;top:6px;height:54px;border-radius:999px;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -8px 12px -8px rgba(150,225,255,.5);transition:transform .5s var(--spring)}
+.dock .cart-btn{flex:1;min-width:0;height:54px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 14px Manrope,sans-serif;color:var(--ivory);white-space:nowrap}
+.cart-btn .count{display:none;background:var(--indigo);color:var(--gold);border-radius:999px;min-width:22px;padding:1px 6px;font-size:13px;text-align:center}
+.dock .cart-btn.full{background:linear-gradient(180deg,#f3cc88,var(--gold) 55%,#d9a552);color:var(--indigo);box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}
+.cart-btn.full .count{display:block}.cart-btn.full svg,.cart-btn.full #cartLabel{display:none}
+/* ---------- Верх страницы ---------- */
+.lang{width:max-content;z-index:29;border-radius:999px;position:absolute;left:auto;right:20px;top:max(12px,env(safe-area-inset-top));transform:none}
+.lang .lang-menu{position:absolute;top:calc(100% + 8px);min-width:200px;padding:6px;border-radius:24px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(160deg,rgba(74,96,120,.97),rgba(27,40,74,.97));visibility:hidden;opacity:0;transition:opacity .16s ease,transform .16s ease,visibility 0s .16s;left:auto;right:0;transform:translateY(-8px) scale(.94);transform-origin:100% 0}
+.lang.open .lang-menu{visibility:visible;opacity:1;transition:opacity .16s ease,transform .4s var(--spring),visibility 0s;transform:none}
+.fs-btn{z-index:20;width:46px;height:46px;border-radius:50%;color:var(--ivory);font-size:18px;cursor:pointer;position:absolute;left:20px;top:max(12px,env(safe-area-inset-top));bottom:auto}
+.garland{position:relative;height:10px;max-width:560px;margin:0 auto 6px;margin-top:58px}
+.brand{text-align:center;padding:22px 0 16px}
+.rule{margin-top:14px}.ny{margin-top:6px}
+.top{min-height:46px;margin:0 130px 14px 0;display:flex;align-items:center}
+.top h1{font-size:36px;line-height:1.15}
+/* Карточки разделов — строкой, обе видны на первом экране */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{display:flex;color:inherit;text-decoration:none;animation:fadeUp .45s var(--ease) backwards;min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:22px 20px}
+.card .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;border:1px solid;font-size:26px;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -8px 12px -8px rgba(255,255,255,.3);margin:0;flex:none}
+.card h2{font-size:32px;margin-bottom:2px}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+.card .go{margin-left:auto;color:var(--gold);font-size:24px}
+/* ---------- Меню ---------- */
+.search{position:relative;margin:0 0 12px}
+.search input{width:100%;margin:0;padding-left:46px;padding-right:48px;border-radius:999px}
+.search input::-webkit-search-cancel-button{display:none}
+.search svg{position:absolute;left:17px;top:50%;width:19px;height:19px;margin-top:-10px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.search button{position:absolute;right:4px;top:50%;width:42px;height:42px;margin-top:-21px;border:0;background:none;color:var(--ivory);font-size:16px;cursor:pointer}
+.search input:placeholder-shown+button{display:none}
+.searching .chips,.searching .seg,.searching .picker,.searching #dishes,.searching #drinks{display:none!important}
+.chips{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:15;display:flex;gap:4px;margin:0 0 14px;padding:5px;border-radius:999px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.chips::-webkit-scrollbar{display:none}
+.chips::after{display:none}
+.chips button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ivory);font:600 14px Manrope,sans-serif;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.chips button.on{background:var(--gold);color:var(--indigo)}
+.cat h2{font-size:32px;margin-bottom:8px}
+.cat .note{margin:0 0 10px}
+.item{border-top:1px solid rgba(246,236,216,.12);animation:none}
+.item summary{grid-template-columns:36px 1fr auto;border-radius:14px;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0}
+.info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;white-space:normal}
+.info .name{font-weight:600;line-height:1.3;text-overflow:ellipsis;font-size:16px;overflow:visible}
+.name .chev{display:inline-block;margin-left:7px;font-style:normal;font-size:12px;color:var(--gold);transition:transform .35s var(--spring)}
+.on>summary .chev{transform:rotate(180deg)}
+.sub-line{display:flex;align-items:baseline;min-width:0;font-size:13px;flex-wrap:wrap;gap:2px 8px}
+.sub-line .price{font-size:15px}
+.unit{color:var(--muted);font-size:13px}
+.step{flex:none;display:flex;align-items:center;border-radius:999px;transition:background-color .2s ease}
+.step span{display:none;min-width:26px;text-align:center;font-weight:700}
+.step button{width:42px;height:42px}
+.step [data-sub]{display:none;border:0;background:none;color:var(--ivory);font:700 22px/1 Manrope,sans-serif;cursor:pointer;padding:0}
+.step.has{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}
+.step.has span,.step.has [data-sub]{display:block}
+.step.has .add{background:var(--gold);color:var(--indigo);border-color:transparent}
+.item-body{padding:0 0 16px}
+.desc,.item-body>.nutri{margin:0 0 10px}
+.desc:empty{display:none}
+.facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 6px;font-size:14px}
+.facts b{color:var(--gold)}.facts .origin{font-size:14px;white-space:normal}
+.item-body .pick-btn{margin-top:4px}
+.ingr li{font-size:13px;border-radius:12px;background:rgba(10,16,34,.4);color:var(--muted);cursor:pointer;user-select:none;-webkit-user-select:none;padding:9px 12px}
+.ingr li::after{content:"×";margin-left:7px;color:var(--gold);font-weight:700}
+.ingr li.off::after{content:"+";display:inline-block}
+.ingr li.off{text-decoration:line-through;opacity:.6}
+.picker{margin:0 0 22px;animation:fadeUp .4s var(--ease) backwards;padding:0 20px;margin-bottom:12px;border-radius:26px}
+.picker summary{display:flex;align-items:center;justify-content:space-between;min-height:56px}
+.picker h3{color:var(--gold);font-size:23px;margin:0}
+.picker .chev{color:var(--gold);transition:transform .35s var(--spring)}
+.picker .in{padding-bottom:18px}
+.stepper button,.qty button{width:44px;height:44px}
+.tip{padding:10px 16px;border-radius:999px;border:1px solid var(--edge);background:rgba(255,255,255,.1);box-shadow:inset 0 1px 1px rgba(255,255,255,.35);color:var(--ivory);font:600 14px Manrope,sans-serif;cursor:pointer;min-height:44px}
+/* ---------- Корзина на одном экране, кнопка отправки всегда видна ---------- */
+.sheet-in{overflow:auto;overscroll-behavior:contain;padding:0 22px 22px;flex:1;min-height:0}
+.sheet-foot{flex:none;padding:0 22px 18px;border-top:1px solid rgba(246,236,216,.16)}
+.sheet-foot .total{border:0;margin:0;padding-top:12px}
+.sheet-foot .pick-btn{margin-top:10px}
+.sheet-foot .err{margin:4px 0 0}
+.link-btn{background:none;border:0;color:var(--gold);font:600 13px Manrope,sans-serif;cursor:pointer;text-decoration:underline;padding:6px 0;min-height:44px;min-width:44px;font-size:14px}
+/* Две кнопки заказа всегда одного размера */
+.sheet-actions.two{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+.sheet-actions.two button{min-height:56px;min-width:0;padding:8px 10px;line-height:1.25}
+.place{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;margin:4px 0 8px;padding:8px 16px;border-radius:20px;border:1px solid var(--edge);background:rgba(255,255,255,.1);color:var(--ivory);font:600 15px Manrope,sans-serif;text-align:left;cursor:pointer}
+.place b{color:var(--gold)}
+.place.need{border-color:var(--gold);background:rgba(227,178,98,.16)}
+.line:first-of-type{border-top:0}
+.tip-box{border-top:1px solid rgba(246,236,216,.12);padding:12px 0}
+.tip-box .tip{padding:8px 14px}
+@media (max-width:360px){.tab{min-width:52px;padding:0 2px}.dock .tab{font-size:11px}.dock .cart-btn{padding:0 8px;font-size:12px;gap:5px}.sheet-in,.sheet-foot{padding-left:16px;padding-right:16px}}
+.dock,.chips{background:linear-gradient(145deg,rgba(120,140,175,.45),rgba(20,30,62,.8) 45%,rgba(40,54,96,.78))}
+.results .item:first-child{border-top:0}.results .cat{padding-top:8px}
+.wrap{margin:0 auto;padding:max(56px,env(safe-area-inset-top)) 20px max(104px,calc(env(safe-area-inset-bottom) + 90px));padding-top:max(16px,env(safe-area-inset-top));padding-bottom:calc(max(12px,env(safe-area-inset-bottom)) + 96px);max-width:760px}
+/* Высокие панели меню: кромка обычной линией вместо маски, её намного легче рисовать при прокрутке */
+.cat::after{display:none}
+/* ---------- Переходы между Главной, Рестораном и Баром ---------- */
+/* Высокие панели меню: ровное стекло без размытых внутренних теней, телефон рисует их один раз и быстро */
+.cat{margin-bottom:16px;animation:none;padding:20px 22px 8px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.075) 90px,rgba(255,255,255,.075));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.5)}
+/* Кнопка языка уходит вверх, когда меню прокручено */
+.lang,.fs-btn{transition:transform .3s var(--ease),opacity .2s ease}
+.scrolled .lang{transform:translateY(-80px);opacity:0;pointer-events:none}
+/* На телефонах плавающее стекло без пересчёта фона: живое размытие и было самой тяжёлой частью */
+@media (hover:none),(pointer:coarse){
+.float,.sheet-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.dock,.chips{background:radial-gradient(120% 120% at 0% 0%,rgba(255,255,255,.3),transparent 50%),linear-gradient(145deg,rgba(74,92,138,.96),rgba(27,38,76,.97) 45%,rgba(52,66,112,.96))}
+.sheet-card{background:radial-gradient(110% 60% at 0% 0%,rgba(160,200,225,.32),transparent 60%),linear-gradient(160deg,#33426f,#17213f 40%,#1b2649)}}
+@keyframes pop{0%{transform:scale(.8)}}
+.lang{right:max(20px,calc(50% - 360px))}.fs-btn{left:max(20px,calc(50% - 360px))}
+@media (max-width:520px){.social{gap:12px}.social-btn{padding:14px 12px}}
+@media (max-width:360px){.seg button{padding:12px 14px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.draw{stroke-dashoffset:0}}
+@media (prefers-reduced-transparency:reduce){.float,.sheet-card{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#1d2a50}}
+</style>
+</head>
+<body>
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="logo">
+    <svg class="emblem" viewBox="0 0 120 120">
+      <path class="draw" pathLength="1" d="M60 6 L114 60 L60 114 L6 60 Z"/>
+      <circle class="draw d2" pathLength="1" cx="60" cy="60" r="34"/>
+      <path class="draw d3" pathLength="1" d="M60 36 L72 60 L60 84 L48 60 Z"/>
+    </svg>
+    <div class="logo-name">Asia</div>
+    <div class="logo-sub">TASHKENT HOTEL</div>
+  </div>
+  <p class="welcome" id="welcome">Добро пожаловать</p>
+  <p class="welcome2">Welcome · Xush kelibsiz</p>
+</div>
+
+<div class="scrim" aria-hidden="true"></div>
+
+<nav class="glass lang" aria-label="Language">
+  <button id="langBtn" class="lang-main" type="button" onclick="toggleLangMenu()" aria-haspopup="true" aria-expanded="false">
+    <span id="langLabel">🌐 UZ</span><span class="arr" aria-hidden="true">▾</span>
+  </button>
+  <div class="glass lang-menu" role="menu">
+    <button type="button" role="menuitem" data-lang="ru">Русский <span>RU</span></button>
+    <button type="button" role="menuitem" data-lang="en">English <span>EN</span></button>
+    <button type="button" role="menuitem" data-lang="uz">O'zbekcha <span>UZ</span></button>
+    <button type="button" role="menuitem" data-lang="zh">中文 <span>ZH</span></button>
+    <button type="button" role="menuitem" data-lang="ja">日本語 <span>JA</span></button>
+  </div>
+</nav>
+
+<main>
+  <section id="home" class="view active"><div class="scroll"><div class="wrap">
+    <button id="fsBtn" class="glass fs-btn" type="button" onclick="goFullscreen()" aria-label="Full screen">⛶</button>
+    <div class="garland" id="garland"></div>
+    <header class="brand">
+      <span class="est">ASIA HOTELS · TASHKENT</span>
+      <h1>Asia Tashkent</h1>
+      <div class="rule"><span>✦</span></div>
+      <p class="sub" id="homeSub"></p>
+      <p class="ny" id="nyText"></p>
+    </header>
+    <div class="guest-row"><button id="guestChip" class="glass guest-chip" onclick="openGuest()"></button></div>
+    <div class="cards">
+      <a class="glass card restaurant" href="#restaurant"><span class="ico" aria-hidden="true">🍽️</span><div><h2 id="cardRestTitle"></h2><p id="cardRestDesc"></p></div><span class="go" aria-hidden="true">›</span></a>
+      <a class="glass card bar" href="#bar"><span class="ico" aria-hidden="true">🍸</span><div><h2 id="cardBarTitle"></h2><p id="cardBarDesc"></p></div><span class="go" aria-hidden="true">›</span></a>
+    </div>
+    <div class="glass contacts">
+      <h3 id="contactsTitle"></h3>
+      <div class="contact-row"><span id="rowRest"></span><a href="tel:256">256</a></div>
+      <div class="contact-row"><span id="rowBar"></span><a href="tel:259">259</a></div>
+      <div class="contact-row"><span id="rowRecep"></span><a href="tel:0">0</a></div>
+      <p class="note" id="notePhone"></p>
+      <p class="address">Shota Rustaveli, 111 · Tashkent · Yakkasaray</p>
+    </div>
+
+    <div class="social">
+      <a class="social-btn tg" href="https://t.me/AsiaTas" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.5 2.6 11.8c-.9.4-.9 1 0 1.3l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.6-2.5 5 3.7c.9.5 1.6.2 1.8-.9l3.2-15.2c.3-1.3-.5-1.9-1.9-1.3zM9.6 13.4l8.6-5.4c.3-.2.6.2.3.4l-7.1 6.4-.3 3.4-1.5-4.8z"/></svg>
+        <span>Telegram</span>
+      </a>
+      <a class="social-btn ig" href="https://www.instagram.com/hotel_asia_tashkent/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>
+        <span>Instagram</span>
+      </a>
+    </div>
+    <footer><b>Asia Tashkent Hotel</b><br><span class="foot-note"></span></footer>
+  </div></div></section>
+
+  <section id="restaurant" class="view"><div class="scroll"><div class="wrap">
+    <div class="top"><h1 id="restTitle"></h1></div>
+    <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input class="room-input" type="search" placeholder=" " autocomplete="off" enterkeyhint="search"><button type="button" aria-label="×">✕</button></div>
+    <details class="glass picker"><summary><h3 id="pickTitle"></h3><span class="chev" aria-hidden="true">▾</span></summary><div class="in">
+      <p class="note" id="pickSub"></p>
+      <div class="pick-row">
+        <span id="pickPersons"></span>
+        <div class="stepper">
+          <button onclick="changePersons(-1)" aria-label="−">−</button>
+          <span id="persNum">2</span>
+          <button onclick="changePersons(1)" aria-label="+">+</button>
+        </div>
+      </div>
+      <div class="pick-row">
+        <span id="pickVegLabel"></span>
+        <div class="tips">
+          <button class="tip on" id="vegNo" onclick="setVeg(false)"></button>
+          <button class="tip" id="vegYes" onclick="setVeg(true)"></button>
+        </div>
+      </div>
+      <button class="pick-btn" id="pickBtn" onclick="pickRandom()"></button>
+    </div></details>
+    <nav class="glass float chips"></nav>
+    <div class="results"></div>
+    <div id="dishes"></div>
+    <footer><b>Asia Tashkent Hotel</b><br><span class="foot-note"></span></footer>
+  </div></div></section>
+
+  <section id="bar" class="view"><div class="scroll"><div class="wrap">
+    <div class="top"><h1 id="barTitle"></h1></div>
+    <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><input class="room-input" type="search" placeholder=" " autocomplete="off" enterkeyhint="search"><button type="button" aria-label="×">✕</button></div>
+    <div class="glass seg" id="barSeg"><span class="drop" aria-hidden="true"></span><button class="on" data-g="alc" id="segAlc"></button><button data-g="soft" id="segSoft"></button></div>
+    <nav class="glass float chips"></nav>
+    <div class="results"></div>
+    <div id="drinks" class="show-alc"></div>
+    <footer><b>Asia Tashkent Hotel</b><br><span class="foot-note"></span></footer>
+  </div></div></section>
+
+</main>
+
+<nav class="glass float dock" data-lens>
+  <i class="tab-drop" aria-hidden="true"></i>
+  <button class="tab" data-tab="home" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span id="tabHome"></span></button>
+  <button class="tab" data-tab="restaurant" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 4.500-3.500 9H17"/></svg><span id="tabRest"></span></button>
+  <button class="tab" data-tab="bar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l-8 9zM12 13v7M8 20h8"/></svg><span id="tabBar"></span></button>
+  <button id="cartBtn" class="cart-btn" type="button" onclick="toggleCart(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span id="cartLabel"></span><span class="count" id="cartCount">0</span><span class="sum" id="cartTotalBtn"></span></button>
+</nav>
+<div id="guestSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="guestTitle">
+  <div class="sheet-card"><div class="grab"></div><div class="sheet-in">
+    <h2 id="guestTitle"></h2>
+    <p class="note" id="guestSub"></p>
+    <div class="tips" style="margin-top:14px">
+      <button class="tip on" id="pRoom" onclick="setPlace('room')"></button>
+      <button class="tip" id="pRest" onclick="setPlace('rest')"></button>
+    </div>
+    <input id="guestNum" class="room-input" inputmode="numeric" autocomplete="off" maxlength="8" enterkeyhint="done">
+    <p class="note" id="restNote"></p>
+    <button class="pick-btn" id="guestGo" onclick="confirmGuest()"></button>
+  </div></div>
+</div>
+<div id="gameSheet" class="game-screen">
+  <canvas id="gameCanvas"></canvas>
+  <div class="game-top"><h2 id="gameTitle"></h2><button class="game-x" id="gameClose" onclick="closeGame()" aria-label="×">✕</button></div>
+  <p class="game-hint" id="gameHint"></p>
+</div>
+<div id="cartSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="sheet-card"><div class="grab"></div><div class="sheet-in"><h2 id="cartTitle"></h2><div id="cartBody"></div></div><div class="sheet-foot" id="cartFoot"></div></div>
+</div>
+
+<script>
+// ---------- ТЕКСТЫ ИНТЕРФЕЙСА ----------
+const UI = {
+ru: { home:"Главная", search:"Найти блюдо или напиток", notFound:"Ничего не нашлось. Попробуйте другое слово.", addOrder:"В корзину", whereTo:"Указать, куда принести", specify:"указать", orQR:"Показать официанту", qrDone:"Официант принял заказ", undo:"Вернуть корзину", g:"г", sending:"Отправляем…", sentTitle:"Заказ отправлен", sentNote:"Номер заказа", tooMany:"Слишком много заказов подряд. Подождите минуту и попробуйте снова.", qrFail:"QR-код не загрузился. Покажите персоналу текст заказа.", orNoTable:"Укажите номер комнаты", grpAlc:"Алкоголь", grpSoft:"Безалкогольное", gStaff:"Персонал", gTitle:"Гость опаздывает на ужин", gHint:"Стрелки или свайп — смена ряда. Пробел или свайп вверх — прыжок (держите для высокого). Вниз — пригнуться. Не дайте персоналу себя догнать.", gScore:"Счёт", gBest:"Рекорд", gStart:"Нажмите, чтобы начать", gOver:"Вас догнали! Счёт", gUnlock:"Игра открыта!", ny:"С Новым годом!", sendOrder:"Сделать заказ", sendFail:"Не удалось отправить, попробуйте ещё раз", restNoNum:"Ресторан", optTable:"Номер стола необязательно", guestTitle:"Где вы?", guestSub:"Укажите номер комнаты или стола, чтобы официант знал, куда принести заказ.", pRoom:"В номере", pRest:"В ресторане", guestGo:"Продолжить", guestChange:"изменить", guestAsk:"Укажите, где вы", inRoom:"Комната", inRest:"Стол", guestNumRoomPh:"Номер комнаты, например 305", guestNumRestPh:"Номер стола", backStep:"Назад", showWaiter:"Покажите этот код официанту или бармену", orderTooLong:"Заказ слишком большой для одного кода. Разделите его на два.", tapIng:"Нажмите на ингредиент, чтобы убрать его", without:"без", abv:"Крепость", hintTeapot:"Цена за чайник 0,5 л", perTeapot:"за чайник 0,5 л", out:"Выход", kcal:"Ккал", prot:"Белки", fat:"Жиры", carb:"Углеводы", approx:"Значения ориентировочные, не лабораторные.", clarify:"Рецептура уточняется. ", hintLiter:"Цена за 1 л", perLiter:"за 1 л", hint100:"Цена за 100 г", per100:"за 100 г", hintPiece:"Цена за штуку", perPiece:"за штуку", pickTitle:"Не можете выбрать?", pickSub:"Укажите количество персон, и по салату и второму блюду на каждого добавится в корзину. Веганские позиции отмечены по составу, уточняйте у персонала.", persons:"Персон", vegan:"Питание", regular:"Обычное", veganYes:"Веган", pickBtn:"Подобрать заказ", sub:"Выберите раздел меню", rest:"Ресторан", restDesc:"Блюда, состав, вес и калории", bar:"Бар", barDesc:"Пиво, виски, водка, ром и другое", contacts:"Контакты", cRest:"Ресторан", cBar:"Бар", cRecep:"Ресепшен", notePhone:"Набирайте номера с телефона, который стоит в вашем номере.", back:"← Назад", footer:"Цены указаны в сумах", cart:"Корзина", cartEmpty:"Корзина пуста. Нажмите + у позиции, чтобы добавить.", total:"К оплате", noTip:"Без чаевых", tips:"Чаевые", tipNote:"Чаевые округлены до 1 000 сум. Их можно отдать бармену или официанту наличными.", sum:"Сумма заказа", clear:"Очистить", close:"Закрыть", cur:"сум", tbd:"уточняется", hintBottle:"Цена за бутылку", hint50:"Цена за 50 г", hintPortion:"Цена за порцию", perBottle:"за бутылку", per50:"за 50 г", perPortion:"за порцию", noDesc:"Состав, вес и калорийность скоро добавим.", welcome:"Добро пожаловать" },
+en: { home:"Home", search:"Search food and drinks", notFound:"Nothing found. Try another word.", addOrder:"Add to cart", whereTo:"Choose where to deliver", specify:"set", orQR:"Show to waiter", qrDone:"The waiter took my order", undo:"Restore cart", g:"g", sending:"Sending…", sentTitle:"Order sent", sentNote:"Order number", tooMany:"Too many orders in a row. Please wait a minute and try again.", qrFail:"The QR code did not load. Please show the order text to the staff.", orNoTable:"Enter your room number", grpAlc:"Alcohol", grpSoft:"Non-alcoholic", gStaff:"Staff", gTitle:"The guest is late for dinner", gHint:"Arrows or swipe to change lane. Space or swipe up to jump (hold for higher). Down to slide. Don't let the staff catch you.", gScore:"Score", gBest:"Best", gStart:"Tap to start", gOver:"Caught! Score", gUnlock:"Game unlocked!", ny:"Happy New Year!", sendOrder:"Place order", sendFail:"Could not send, please try again", restNoNum:"Restaurant", optTable:"Table number is optional", guestTitle:"Where are you?", guestSub:"Enter your room or table number so the waiter knows where to bring the order.", pRoom:"In my room", pRest:"In the restaurant", guestGo:"Continue", guestChange:"change", guestAsk:"Tell us where you are", inRoom:"Room", inRest:"Table", guestNumRoomPh:"Room number, e.g. 305", guestNumRestPh:"Table number", backStep:"Back", showWaiter:"Show this code to the waiter or bartender", orderTooLong:"The order is too large for one code. Please split it in two.", tapIng:"Tap an ingredient to remove it", without:"without", abv:"ABV", hintTeapot:"Price per 0.5 L teapot", perTeapot:"per 0.5 L teapot", out:"Yield", kcal:"kcal", prot:"Protein", fat:"Fat", carb:"Carbs", approx:"Values are approximate, not lab-tested.", clarify:"Recipe to be confirmed. ", hintLiter:"Price per 1 L", perLiter:"per 1 L", hint100:"Price per 100 g", per100:"per 100 g", hintPiece:"Price per piece", perPiece:"per piece", pickTitle:"Can't decide?", pickSub:"Choose the number of guests and we'll add a salad and a main course for each person to your cart. Vegan dishes are based on ingredients; please check with staff.", persons:"Guests", vegan:"Diet", regular:"Regular", veganYes:"Vegan", pickBtn:"Pick my order", sub:"Choose a section", rest:"Restaurant", restDesc:"Dishes, ingredients, weight and calories", bar:"Bar", barDesc:"Beer, whisky, vodka, rum and more", contacts:"Contacts", cRest:"Restaurant", cBar:"Bar", cRecep:"Reception", notePhone:"Please dial the numbers from the phone in your room.", back:"← Back", footer:"Prices in UZS", cart:"Cart", cartEmpty:"Your cart is empty. Tap + on an item to add it.", total:"To pay", noTip:"No tip", tips:"Tip", tipNote:"Tips are rounded to the nearest 1,000 UZS. You can give them to the bartender or waiter in cash.", sum:"Order total", clear:"Clear", close:"Close", cur:"UZS", tbd:"TBA", hintBottle:"Price per bottle", hint50:"Price per 50 g", hintPortion:"Price per portion", perBottle:"per bottle", per50:"per 50 g", perPortion:"per portion", noDesc:"Ingredients, weight and calories coming soon.", welcome:"Welcome" },
+uz: { home:"Asosiy", search:"Taom yoki ichimlik qidirish", notFound:"Hech narsa topilmadi. Boshqa so'z yozing.", addOrder:"Savatga", whereTo:"Qayerga olib kelishni ko'rsatish", specify:"ko'rsatish", orQR:"Ofitsiantga ko'rsatish", qrDone:"Ofitsiant buyurtmani oldi", undo:"Savatni qaytarish", g:"g", sending:"Yuborilmoqda…", sentTitle:"Buyurtma yuborildi", sentNote:"Buyurtma raqami", tooMany:"Ketma-ket juda ko'p buyurtma. Bir daqiqa kutib, qayta urining.", qrFail:"QR kod yuklanmadi. Buyurtma matnini xodimga ko'rsating.", orNoTable:"Xona raqamini kiriting", grpAlc:"Alkogol", grpSoft:"Alkogolsiz", gStaff:"Xodimlar", gTitle:"Mehmon kechki ovqatga kechikmoqda", gHint:"Strelkalar yoki surish — qator. Probel yoki yuqoriga surish — sakrash (ushlab turing). Pastga — egilish. Xodimlar sizni ushlamasin.", gScore:"Ball", gBest:"Rekord", gStart:"Boshlash uchun bosing", gOver:"Sizni ushlashdi! Ball", gUnlock:"O'yin ochildi!", ny:"Yangi yil bilan!", sendOrder:"Buyurtma berish", sendFail:"Yuborib bo\'lmadi, qayta urining", restNoNum:"Restoran", optTable:"Stol raqami ixtiyoriy", guestTitle:"Qayerdasiz?", guestSub:"Buyurtmani qayerga olib kelishni bilishi uchun xona yoki stol raqamini kiriting.", pRoom:"Xonada", pRest:"Restoranda", guestGo:"Davom etish", guestChange:"o'zgartirish", guestAsk:"Qayerdaligingizni ko'rsating", inRoom:"Xona", inRest:"Stol", guestNumRoomPh:"Xona raqami, masalan 305", guestNumRestPh:"Stol raqami", backStep:"Orqaga", showWaiter:"Ushbu kodni ofitsiant yoki barmenga ko'rsating", orderTooLong:"Buyurtma bitta kod uchun juda katta. Ikkitaga bo'ling.", tapIng:"Ingredientga bosing, olib tashlash uchun", without:"siz", abv:"Mustahkamlik", hintTeapot:"0,5 l choynak narxi", perTeapot:"0,5 l choynak", out:"Chiqish", kcal:"kkal", prot:"Oqsil", fat:"Yog'", carb:"Uglevod", approx:"Qiymatlar taxminiy, laboratoriya tekshiruvidan o'tmagan.", clarify:"Retsept aniqlanmoqda. ", hintLiter:"1 l uchun narx", perLiter:"1 l", hint100:"100 g uchun narx", per100:"100 g", hintPiece:"Bir dona narxi", perPiece:"dona", pickTitle:"Tanlay olmayapsizmi?", pickSub:"Kishilar sonini tanlang, har bir kishi uchun salat va asosiy taom savatga qo'shiladi. Vegan pozitsiyalar tarkibi bo'yicha belgilangan, xodimdan aniqlang.", persons:"Kishi", vegan:"Ovqatlanish", regular:"Oddiy", veganYes:"Vegan", pickBtn:"Buyurtmani tanlash", sub:"Bo'limni tanlang", rest:"Restoran", restDesc:"Taomlar, tarkibi, og'irligi va kaloriyasi", bar:"Bar", barDesc:"Pivo, viski, vodka, rom va boshqalar", contacts:"Kontaktlar", cRest:"Restoran", cBar:"Bar", cRecep:"Qabulxona", notePhone:"Raqamlarni xonangizdagi telefondan terib oling.", back:"← Orqaga", footer:"Narxlar so'mda", cart:"Savat", cartEmpty:"Savat bo'sh. Qo'shish uchun pozitsiya yonidagi + tugmasini bosing.", total:"To'lovga", noTip:"Choychaqasiz", tips:"Choychaqa", tipNote:"Choychaqa 1 000 so'mgacha yaxlitlanadi. Uni barmen yoki ofitsiantga naqd pulda berishingiz mumkin.", sum:"Buyurtma summasi", clear:"Tozalash", close:"Yopish", cur:"so'm", tbd:"aniqlanmoqda", hintBottle:"Bir shisha narxi", hint50:"50 g uchun narx", hintPortion:"Bir porsiya narxi", perBottle:"bir shisha", per50:"50 g", perPortion:"porsiya", noDesc:"Tarkibi, og'irligi va kaloriyasi tez orada qo'shiladi.", welcome:"Xush kelibsiz" },
+  zh: { home:"首页", search:"搜索菜品或饮品", notFound:"未找到，请换个词试试。", addOrder:"加入购物车", whereTo:"填写送餐位置", specify:"填写", orQR:"出示给服务员", qrDone:"服务员已接单", undo:"恢复购物车", g:"克", sending:"正在发送…", sentTitle:"订单已发送", sentNote:"订单号", tooMany:"连续下单过多，请等一分钟后再试。", qrFail:"二维码未能加载，请向工作人员出示订单文字。", orNoTable:"请输入房间号", sendOrder:"下单", sendFail:"发送失败，请重试", backStep:"返回", grpAlc:"酒类", grpSoft:"无酒精", ny:"新年快乐！", guestTitle:"您在哪里？", guestSub:"请填写房间号或桌号，以便服务员知道把订单送到哪里。", pRoom:"在房间", pRest:"在餐厅", guestGo:"继续", guestChange:"修改", guestAsk:"请选择您的位置", inRoom:"房间", inRest:"桌号", guestNumRoomPh:"房间号，例如 305", guestNumRestPh:"桌号", optTable:"桌号可不填", restNoNum:"餐厅", pickTitle:"拿不定主意？", pickSub:"选择人数，每位顾客会自动加入一份沙拉和一份主菜。素食菜品按配料标注，请向工作人员确认。", persons:"人数", vegan:"饮食", regular:"普通", veganYes:"素食", pickBtn:"自动选餐", sub:"请选择菜单类别", rest:"餐厅", restDesc:"菜品、配料、重量与热量", bar:"酒吧", barDesc:"啤酒、威士忌、伏特加、朗姆酒等", contacts:"联系方式", cRest:"餐厅", cBar:"酒吧", cRecep:"前台", notePhone:"请使用房间内的电话拨打以上号码。", back:"← 返回", footer:"价格单位：苏姆", cart:"购物车", cartEmpty:"购物车是空的。点击商品旁的 + 即可添加。", total:"应付金额", noTip:"不付小费", tips:"小费", tipNote:"小费按1000苏姆取整，可以现金支付给酒保或服务员。", sum:"订单金额", clear:"清空", close:"关闭", cur:"苏姆", tbd:"待定", hintBottle:"每瓶价格", hint50:"每50克价格", hintPortion:"每份价格", perBottle:"每瓶", per50:"每50克", perPortion:"每份", noDesc:"配料、重量和热量即将添加。", welcome:"欢迎光临", hintLiter:"每升价格", perLiter:"每升", hint100:"每100克价格", per100:"每100克", hintPiece:"每件价格", perPiece:"每件", abv:"酒精度", hintTeapot:"每0.5升茶壶价格", perTeapot:"每0.5升茶壶", tapIng:"点击配料即可移除", without:"不要", out:"份量", kcal:"热量", prot:"蛋白质", fat:"脂肪", carb:"碳水化合物", approx:"数值为估算，并非实验室检测。", clarify:"配方待确认。", showWaiter:"请将此二维码出示给服务员或酒保", orderTooLong:"订单太大，无法生成一个二维码，请分成两个订单。" },
+  ja: { home:"ホーム", search:"料理・飲み物を検索", notFound:"見つかりませんでした。別の言葉でお試しください。", addOrder:"カートに追加", whereTo:"お届け先を入力", specify:"入力", orQR:"ウェイターに見せる", qrDone:"ウェイターが注文を受けました", undo:"カートを元に戻す", g:"g", sending:"送信中…", sentTitle:"注文を送信しました", sentNote:"注文番号", tooMany:"注文が続きすぎています。1分ほど待ってからもう一度お試しください。", qrFail:"QRコードを読み込めませんでした。注文内容をスタッフにお見せください。", orNoTable:"部屋番号を入力してください", sendOrder:"注文する", sendFail:"送信できませんでした。もう一度お試しください", backStep:"戻る", grpAlc:"お酒", grpSoft:"ノンアルコール", ny:"明けましておめでとうございます！", guestTitle:"どちらにいらっしゃいますか？", guestSub:"お部屋番号またはテーブル番号を入力してください。ウェイターがご注文の届け先を確認できます。", pRoom:"客室にいます", pRest:"レストランにいます", guestGo:"次へ", guestChange:"変更", guestAsk:"現在地を選択してください", inRoom:"部屋", inRest:"テーブル", guestNumRoomPh:"部屋番号（例：305）", guestNumRestPh:"テーブル番号", optTable:"テーブル番号は任意です", restNoNum:"レストラン", pickTitle:"選べませんか？", pickSub:"人数を選ぶと、お一人ごとにサラダとメイン料理がカートに追加されます。ヴィーガン料理は材料をもとに表示しています。スタッフにご確認ください。", persons:"人数", vegan:"食事", regular:"通常", veganYes:"ヴィーガン", pickBtn:"おまかせで注文", sub:"メニューをお選びください", rest:"レストラン", restDesc:"料理・材料・重量・カロリー", bar:"バー", barDesc:"ビール、ウイスキー、ウォッカ、ラムなど", contacts:"連絡先", cRest:"レストラン", cBar:"バー", cRecep:"フロント", notePhone:"客室の電話から上記の番号におかけください。", back:"← 戻る", footer:"価格はスム建て", cart:"カート", cartEmpty:"カートは空です。商品の + を押して追加してください。", total:"お支払い額", noTip:"チップなし", tips:"チップ", tipNote:"チップは1,000スム単位で調整されます。バーテンダーやウェイターに現金でお渡しいただけます。", sum:"注文金額", clear:"クリア", close:"閉じる", cur:"スム", tbd:"未定", hintBottle:"1本あたりの価格", hint50:"50gあたりの価格", hintPortion:"1人前の価格", perBottle:"1本", per50:"50g", perPortion:"1人前", noDesc:"材料・重量・カロリーは近日追加予定です。", welcome:"ようこそ", hintLiter:"1リットルあたりの価格", perLiter:"1リットル", hint100:"100gあたりの価格", per100:"100g", hintPiece:"1個あたりの価格", perPiece:"1個", abv:"アルコール度数", hintTeapot:"0.5Lポットの価格", perTeapot:"0.5Lポット", tapIng:"材料をタップすると取り除けます", without:"抜き", out:"重量", kcal:"カロリー", prot:"タンパク質", fat:"脂質", carb:"炭水化物", approx:"数値は目安で、実験室での測定値ではありません。", clarify:"レシピは確認中です。", showWaiter:"このQRコードをウェイターまたはバーテンダーにお見せください", orderTooLong:"注文が1つのコードには大きすぎます。2つに分けてください。" }
+};
+
+// ---------- РЕСТОРАН: [ru, en, uz] ----------
+// p — цена
+const FOOD = [
+  { t:["Салаты", "Salads", "Salatlar", "沙拉", "サラダ"], items:[
+    { n:["Ачучук", "Achuchuk", "Achuchuk", "阿楚楚克沙拉", "アチュチュク"], p:"35 000" },
+    { n:["Баклажаны в кисло-сладком соусе", "Eggplant in sweet and sour sauce", "Qizil-shirin sousda baqlajon", "糖醋茄子", "甘酢なす"], p:"60 000" },
+    { n:["Рукола с говядиной", "Arugula with beef", "Rukola va mol go'shti", "芝麻菜牛肉沙拉", "ルッコラと牛肉のサラダ"], p:"60 000" },
+    { n:["Греческий салат", "Greek salad", "Yunon salati", "希腊沙拉", "ギリシャサラダ"], p:"60 000" },
+    { n:["Салат Олеве", "Olivier salad", "Olive salati", "奥利维耶沙拉", "オリヴィエサラダ"], p:"50 000" },
+    { n:["Французский салат", "French salad", "Fransuz salati", "法式沙拉", "フレンチサラダ"], p:"50 000" },
+    { n:["Царский салат с курицей", "Tsar salad with chicken", "Tovuqli shoh salat", "皇家鸡肉沙拉", "ロイヤルチキンサラダ"], p:"60 000" },
+    { n:["Японский салат", "Japanese salad", "Yapon salati", "日式沙拉", "和風サラダ"], p:"70 000" },
+    { n:["Цезарь с курицей", "Caesar with chicken", "Tovuqli Sezar", "鸡肉凯撒沙拉", "チキンシーザーサラダ"], p:"60 000" },
+    { n:["Чирокчи", "Chirokchi", "Chirokchi", "切罗克奇", "チロクチ"], p:"35 000" }
+  ]},
+  { t:["Вторые блюда", "Main courses", "Asosiy taomlar", "主菜", "メイン料理"], items:[
+    { n:["Альфредо", "Alfredo", "Alfredo", "阿尔弗雷多意面", "アルフレード"], p:"80 000" },
+    { n:["Баранина с овощами", "Lamb with vegetables", "Sabzavotli qo'y go'shti", "蔬菜羊肉", "羊肉と野菜"], p:"85 000" },
+    { n:["Бефстроганов с говядиной", "Beef stroganoff", "Mol go'shtli befstroganov", "牛肉斯特罗加诺夫", "牛肉のストロガノフ"], p:"60 000" },
+    { n:["Болоньезе", "Bolognese", "Bolonez", "肉酱意面", "ボロネーゼ"], p:"80 000" },
+    { n:["Говядина в сливочном соусе", "Beef in cream sauce", "Qaymoqli sousda mol go'shti", "奶油牛肉", "牛肉のクリーム煮"], p:"65 000" },
+    { n:["Говядина с овощами", "Beef with vegetables", "Sabzavotli mol go'shti", "蔬菜牛肉", "牛肉と野菜"], p:"75 000" },
+    { n:["Картофель по-домашнему", "Homestyle potatoes", "Uy uslubidagi kartoshka", "家常土豆", "家庭風ポテト"], p:"60 000" },
+    { n:["Каре ягнёнка", "Lamb rack", "Qo'zi qovurg'asi", "羊排", "ラムのロース"], p:"85 000" },
+    { n:["Курица с овощами", "Chicken with vegetables", "Sabzavotli tovuq", "蔬菜鸡肉", "鶏肉と野菜"], p:"60 000" },
+    { n:["Медальоны с грибным соусом", "Medallions with mushroom sauce", "Qo'ziqorinli sousda medalonlar", "蘑菇酱牛排", "きのこソースのメダイヨン"], p:"85 000" },
+    { n:["Медальоны с гранатовым соусом", "Medallions with pomegranate sauce", "Anorli sousda medalonlar", "石榴酱牛排", "ザクロソースのメダイヨン"], p:"85 000" },
+    { n:["Медальоны с соусом из гребешков", "Medallions with scallop sauce", "Dengiz tarog'i sousidagi medalonlar", "扇贝酱牛排", "ホタテソースのメダイヨン"], p:"90 000" },
+    { n:["Форель на мангале", "Grilled trout", "Mangalda forel", "炭烤鳟鱼", "炭火焼きマス"], p:"80 000" }
+  ]},
+  { t:["Супы", "Soups", "Sho'rvalar", "汤", "スープ"], items:[
+    { n:["Борщ", "Borscht", "Borsh", "罗宋汤", "ボルシチ"], p:"40 000" },
+    { n:["Чечевичный крем-суп", "Lentil cream soup", "Yasmiq krem-sho'rva", "扁豆奶油汤", "レンズ豆のクリームスープ"], p:"35 000" },
+    { n:["Пельмени", "Dumplings", "Pelmeni", "饺子", "ペリメニ"], p:"45 000" },
+    { n:["Мастава", "Mastava", "Mastava", "马斯塔瓦汤", "マスタバ"], p:"40 000" },
+    { n:["Суп с фрикадельками", "Meatball soup", "Go'shtbo'lali sho'rva", "肉丸汤", "ミートボールスープ"], p:"40 000" },
+    { n:["Грибной суп-пюре", "Mushroom cream soup", "Qo'ziqorinli sho'rva", "蘑菇浓汤", "きのこのポタージュ"], p:"40 000" }
+  ]},
+  { t:["Фастфуд", "Fast food", "Fastfud", "快餐", "ファストフード"], items:[
+    { n:["Гамбургер", "Hamburger", "Gamburger", "汉堡", "ハンバーガー"], p:"35 000" },
+    { n:["Клаб-сэндвич", "Club sandwich", "Klub-sendvich", "总汇三明治", "クラブサンドイッチ"], p:"45 000" },
+    { n:["Пицца «Азия»", "Pizza “Asia”", "“Osiyo” pitsasi", "亚洲披萨", "アジア風ピザ"], p:"80 000" },
+    { n:["Пицца «Маргарита»", "Pizza Margherita", "Margarita pitsasi", "玛格丽特披萨", "マルゲリータピザ"], p:"55 000" },
+    { n:["Пицца «Пепперони»", "Pepperoni pizza", "Pepperoni pitsasi", "意式辣香肠披萨", "ペパロニピザ"], p:"70 000" },
+    { n:["Пицца «Цезарь»", "Caesar pizza", "Sezar pitsasi", "凯撒披萨", "シーザーピザ"], p:"65 000" },
+    { n:["Чизбургер", "Cheeseburger", "Chizburger", "芝士汉堡", "チーズバーガー"], p:"40 000" },
+    { n:["Картофель фри", "French fries", "Kartoshka fri", "薯条", "フライドポテト"], p:"25 000" }
+  ]}
+];
+
+// ---------- БАР: [ru, en, uz] ----------
+// h — тип цены: "bottle" или "50g"
+const DRINKS = [
+  { t:["Пиво", "Beer", "Pivo", "啤酒", "ビール"], h:"bottle", items:[
+    { n:["Sarbast Original","Sarbast Original","Sarbast Original"], a:"≈4,2%", p:"25 000", o:["Узбекистан · Ташкент", "Uzbekistan · Tashkent", "O'zbekiston · Toshkent", "乌兹别克斯坦 · 塔什干", "ウズベキスタン · タシケント"], d:["Классический светлый лагер, 4,2%. Варится на дрожжах Carlsberg и мягкой артезианской воде.","Classic light lager, 4.2%. Brewed with Carlsberg yeast and soft artesian water.","Klassik yengil lager, 4,2%. Carlsberg xamirturushi va yumshoq artezian suvida tayyorlangan."] },
+    { n:["Sarbast Special","Sarbast Special","Sarbast Special"], a:"≈5%", p:"25 000", o:["Узбекистан · Ташкент", "Uzbekistan · Tashkent", "O'zbekiston · Toshkent", "乌兹别克斯坦 · 塔什干", "ウズベキスタン · タシケント"], d:["Более плотное и крепкое пиво, 5%. Даёт стабильную, густую пену.","Fuller and stronger beer, 5%, with a stable, thick foam.","Quyuqroq va kuchliroq pivo, 5%, barqaror qalin ko'pik bilan."] },
+    { n:["Sarbast Lite","Sarbast Lite","Sarbast Lite"], a:"≈3,5%", p:"25 000", o:["Узбекистан · Ташкент", "Uzbekistan · Tashkent", "O'zbekiston · Toshkent", "乌兹别克斯坦 · 塔什干", "ウズベキスタン · タシケント"], d:["Лёгкое низкоалкогольное пиво с мягким вкусом и чистым финишем.","Light low-alcohol beer with a mild taste and clean finish.","Engil, kam alkogolli pivo, yumshoq ta'm va toza tugashi bilan."] },
+    { n:["Tuborg","Tuborg","Tuborg"], a:"≈4,6%", p:"30 000", o:["Дания · Копенгаген", "Denmark · Copenhagen", "Daniya · Kopengagen", "丹麦 · 哥本哈根", "デンマーク · コペンハーゲン"], d:["Датский светлый лагер с мягким хмельным вкусом и лёгкой свежестью.","Danish light lager with a soft hoppy taste and fresh finish.","Daniya yengil lageri, yumshoq xmel ta'mi va tiniq tugashi bilan."] },
+    { n:["Stella Artois","Stella Artois","Stella Artois"], a:"≈5%", p:"70 000", o:["Бельгия · Лёвен", "Belgium · Leuven", "Belgiya · Lyoven", "比利时 · 鲁汶", "ベルギー · ルーヴェン"], d:["Бельгийский светлый лагер с сухим и слегка горьковатым финишем.","Belgian light lager with a dry, slightly bitter finish.","Belgiya yengil lageri, quruq va biroz achchiq tugashi bilan."] },
+    { n:["Corona","Corona","Corona"], a:"≈4,5%", p:"90 000", o:["Мексика", "Mexico", "Meksika", "墨西哥", "メキシコ"], d:["Мексиканский светлый лагер, лёгкий и освежающий, часто с лаймом.","Mexican light lager, light and refreshing, often served with lime.","Meksika yengil lageri, engil va tetiklashtiruvchi, ko'pincha laym bilan."] },
+    { n:["Hoegaarden","Hoegaarden","Hoegaarden"], a:"≈4,9%", p:"60 000", o:["Бельгия · Хугарден", "Belgium · Hoegaarden", "Belgiya · Xugarden", "比利时 · 胡加登", "ベルギー · フーガルデン"], d:["Пшеничное пиво с нотами кориандра и апельсиновой цедры.","Wheat beer with notes of coriander and orange peel.","Kashnich va apelsin po'stlog'i hidli bug'doy pivosi."] },
+    { n:["Žatecký Gus","Žatecký Gus","Žatecký Gus"], a:"≈4,6%", p:"25 000", o:["Чехия · Жатец", "Czech Republic · Žatec", "Chexiya · Jatec", "捷克 · 日阿捷茨", "チェコ · ジャテツ"], d:["Чешский светлый лагер, сваренный с местным жатецким хмелем.","Czech light lager brewed with local Žatec hops.","Mahalliy Jatec xmeli bilan tayyorlangan chex yengil lageri."] }
+  ]},
+  { t:["Водка", "Vodka", "Vodka", "伏特加", "ウォッカ"], h:"50g", items:[
+    { n:["Старая Казна", "Staraya Kazna", "Staraya Kazna", "老卡兹纳", "スタラヤ・カズナ"], a:"40%", p:"20 000", o:["Россия · уточняется", "Russia · to be confirmed", "Rossiya · aniqlanmoqda", "俄罗斯 · 待确认", "ロシア · 確認中"], d:["Классическая русская водка, чистый и мягкий вкус без резкости.","Classic Russian vodka with a clean, smooth taste.","Klassik rus vodkasi, toza va yumshoq ta'mli."] },
+    { n:["Столичная", "Stolichnaya", "Stolichnaya", "首都伏特加", "ストリチナヤ"], a:"40%", p:"30 000", o:["Россия · Москва", "Russia · Moscow", "Rossiya · Moskva", "俄罗斯 · 莫斯科", "ロシア · モスクワ"], d:["Одна из самых известных водок в мире, производится на заводе «Кристалл» в Москве.","One of the best-known vodkas in the world, made at the Kristall plant in Moscow.","Dunyodagi eng mashhur vodkalardan biri, Moskvadagi «Kristall» zavodida ishlab chiqariladi."] },
+    { n:["Амбарная", "Ambarnaya", "Ambarnaya", "仓库伏特加", "アンバルナヤ"], a:"40%", p:"30 000", o:["Россия · уточняется", "Russia · to be confirmed", "Rossiya · aniqlanmoqda", "俄罗斯 · 待确认", "ロシア · 確認中"], d:["Водка с мягким, нейтральным вкусом, подходит для чистого употребления.","Vodka with a soft, neutral taste, good for drinking neat.","Yumshoq, neytral ta'mli vodka, sof holda ichish uchun mos."] },
+    { n:["Тундра", "Tundra", "Tundra", "冻原伏特加", "ツンドラ"], a:"40%", p:"30 000", o:["Россия · уточняется", "Russia · to be confirmed", "Rossiya · aniqlanmoqda", "俄罗斯 · 待确认", "ロシア · 確認中"], d:["Классическая водка с гладким вкусом и чистым финишем.","Classic vodka with a smooth taste and clean finish.","Silliq ta'mli va toza tugashi bilan klassik vodka."] }
+  ]},
+  { t:["Виски", "Whisky", "Viski", "威士忌", "ウイスキー"], h:"50g", items:[
+    { n:["Jack Daniel's","Jack Daniel's","Jack Daniel's"], a:"40%", p:"100 000", o:["США · Теннесси", "USA · Tennessee", "AQSh · Tennessi", "美国 · 田纳西", "アメリカ · テネシー"], d:["Теннессийский виски, фильтрован через уголь и выдержан в обожжённых дубовых бочках. Мягкий, с ванильными нотами.","Tennessee whiskey, charcoal-filtered and aged in charred oak barrels. Smooth, with vanilla notes.","Tennessi viskisi, ko'mir bilan filtrlangan va yonib qolgan eman bochkalarida saqlangan. Yumshoq, vanil ta'mli."] },
+    { n:["Johnnie Walker Red Label","Johnnie Walker Red Label","Johnnie Walker Red Label"], a:"40%", p:"60 000", o:["Шотландия", "Scotland", "Shotlandiya", "苏格兰", "スコットランド"], d:["Купажированный шотландский виски, лёгкий и мягкий, часто с содовой или в коктейлях.","Blended Scotch whisky, light and smooth, often with soda or in cocktails.","Aralash shotland viskisi, yengil va yumshoq, ko'pincha soda bilan yoki kokteyllarda."] },
+    { n:["Ballantine's","Ballantine's","Ballantine's"], a:"40%", p:"60 000", o:["Шотландия", "Scotland", "Shotlandiya", "苏格兰", "スコットランド"], d:["Купажированный шотландский виски с мягким медовым и ванильным профилем.","Blended Scotch whisky with a soft honey and vanilla profile.","Asalli va vanilli yumshoq profilli aralash shotland viskisi."] },
+    { n:["Chivas Regal","Chivas Regal","Chivas Regal"], a:"40%", p:"100 000", o:["Шотландия", "Scotland", "Shotlandiya", "苏格兰", "スコットランド"], d:["Купаж выдержанных шотландских виски, мягкий, с фруктовыми и медовыми нотами.","Blend of aged Scotch whiskies, smooth with fruity and honey notes.","Yoshi katta shotland viskilari aralashmasi, yumshoq, mevali va asalli ta'mli."] },
+    { n:["Jameson","Jameson","Jameson"], a:"40%", p:"100 000", o:["Ирландия · Дублин", "Ireland · Dublin", "Irlandiya · Dublin", "爱尔兰 · 都柏林", "アイルランド · ダブリン"], d:["Ирландский виски, трижды перегнанный. Лёгкий, мягкий и гладкий.","Irish whiskey, triple distilled. Light, soft and smooth.","Irlandiya viskisi, uch marta haydalgan. Yengil, yumshoq va silliq."] }
+  ]},
+  { t:["Ром", "Rum", "Rom", "朗姆酒", "ラム"], h:"50g", items:[
+    { n:["Captain Morgan","Captain Morgan","Captain Morgan"], a:"35%", p:"50 000", o:["Ямайка", "Jamaica", "Yamayka", "牙买加", "ジャマイカ"], d:["Пряный ром с нотами ванили, корицы и карамели. Хорош в коктейлях и с колой.","Spiced rum with notes of vanilla, cinnamon and caramel. Great in cocktails or with cola.","Vanil, dolchin va karamel hidli ziravorli rom. Kokteyllar yoki kola bilan yaxshi."] }
+  ]},
+  { t:["Текила", "Tequila", "Tekila", "龙舌兰", "テキーラ"], h:"50g", items:[
+    { n:["Sierra","Sierra","Sierra"], a:"38%", p:"", o:["Мексика · Халиско", "Mexico · Jalisco", "Meksika · Xalisko", "墨西哥 · 哈利斯科", "メキシコ · ハリスコ"], d:["Мексиканская текила из голубой агавы, с ярким агавовым вкусом и цитрусовыми нотами.","Mexican tequila made from blue agave, with bright agave and citrus notes.","Ko'k agavadan tayyorlangan meksika tekilasi, yorqin agave va sitrus ta'mli."] },
+    { n:["Сиера Голд","Sierra Gold","Sierra Gold"], p:"70 000", o:["Мексика","Mexico","Meksika"], a:"38%" },
+    { n:["Сиера Сильвер","Sierra Silver","Sierra Silver"], p:"70 000", o:["Мексика","Mexico","Meksika"], a:"38%" },
+    { n:["Хосе Куэрво Голд","Jose Cuervo Gold","Jose Cuervo Gold"], p:"50 000", o:["Мексика","Mexico","Meksika"], a:"38%" },
+    { n:["Хосе Куэрво Сильвер","Jose Cuervo Silver","Jose Cuervo Silver"], p:"50 000", o:["Мексика","Mexico","Meksika"], a:"38%" }
+  ]},
+  { t:["Коньяк", "Cognac", "Konyak", "白兰地", "コニャック"], h:"50g", items:[
+    { n:["Гранд Рояль XO","Grand Royal XO","Grand Royal XO"], p:"30 000", a:"40%" },
+    { n:["Гранд Рояль VSOP","Grand Royal VSOP","Grand Royal VSOP"], p:"30 000", a:"40%" },
+    { n:["Сардашвили VSOP","Sardashvili VSOP","Sardashvili VSOP"], p:"70 000", o:["Грузия","Georgia","Gruziya"], a:"40%" }
+  ] },
+  { t:["Безалкогольные напитки", "Soft drinks", "Alkogolsiz ichimliklar", "无酒精饮料", "ソフトドリンク"], h:"bottle", items:[
+    { n:["Кола 1,5 л","Coca-Cola 1.5 L","Kola 1,5 l"], d:["Газированный напиток Coca-Cola, 1,5 л.", "Coca-Cola carbonated drink, 1.5 L.", "Coca-Cola gazlangan ichimlik, 1,5 l."], p:"25 000", o:["Напиток", "Soft drink", "Ichimlik", "饮料", "ドリンク"] },
+    { n:["Кола 0,5 л","Coca-Cola 0.5 L","Kola 0,5 l"], d:["Газированный напиток Coca-Cola, 0,5 л.", "Coca-Cola carbonated drink, 0.5 L.", "Coca-Cola gazlangan ichimlik, 0,5 l."], p:"15 000", o:["Напиток", "Soft drink", "Ichimlik", "饮料", "ドリンク"] },
+    { n:["Кола стекло 0,25 л с сахаром","Coca-Cola glass 0.25 L with sugar","Kola shisha 0,25 l shakar bilan"], d:["Coca-Cola в стеклянной бутылке 0,25 л, с сахаром.", "Coca-Cola in a 0.25 L glass bottle, with sugar.", "Coca-Cola 0,25 l shisha idishda, shakar bilan."], p:"15 000", o:["Напиток", "Soft drink", "Ichimlik", "饮料", "ドリンク"] },
+    { n:["Кола стекло 0,25 л без сахара","Coca-Cola glass 0.25 L sugar-free","Kola shisha 0,25 l shakarsiz"], d:["Coca-Cola в стеклянной бутылке 0,25 л, без сахара.", "Coca-Cola in a 0.25 L glass bottle, sugar-free.", "Coca-Cola 0,25 l shisha idishda, shakarsiz."], p:"15 000", o:["Напиток", "Soft drink", "Ichimlik", "饮料", "ドリンク"] },
+    { n:["Фанта 1,5 л","Fanta 1.5 L","Fanta 1,5 l"], d:["Газированный апельсиновый напиток Fanta, 1,5 л.", "Fanta orange carbonated drink, 1.5 L.", "Fanta apelsinli gazlangan ichimlik, 1,5 l."], p:"25 000", o:["Напиток", "Soft drink", "Ichimlik", "饮料", "ドリンク"] },
+    { n:["Фанта 0,5 л","Fanta 0.5 L","Fanta 0,5 l"], d:["Газированный апельсиновый напиток Fanta, 0,5 л.", "Fanta orange carbonated drink, 0.5 L.", "Fanta apelsinli gazlangan ichimlik, 0,5 l."], p:"15 000", o:["Напиток", "Soft drink", "Ichimlik", "饮料", "ドリンク"] },
+    { n:["Фанта стекло 0,25 л","Fanta glass 0.25 L","Fanta shisha 0,25 l"], d:["Fanta в стеклянной бутылке 0,25 л.", "Fanta in a 0.25 L glass bottle.", "Fanta 0,25 l shisha idishda."], p:"15 000", o:["Напиток", "Soft drink", "Ichimlik", "饮料", "ドリンク"] },
+    { n:["Спрайт 1,5 л","Sprite 1.5 L","Sprite 1,5 l"], d:["Газированный лимонно-лаймовый напиток Sprite, 1,5 л.", "Sprite lemon-lime carbonated drink, 1.5 L.", "Sprite limon-laym gazlangan ichimlik, 1,5 l."], p:"25 000", o:["Напиток", "Soft drink", "Ichimlik", "饮料", "ドリンク"] },
+    { n:["Спрайт стекло 0,25 л","Sprite glass 0.25 L","Sprite shisha 0,25 l"], d:["Sprite в стеклянной бутылке 0,25 л.", "Sprite in a 0.25 L glass bottle.", "Sprite 0,25 l shisha idishda."], p:"15 000", o:["Напиток", "Soft drink", "Ichimlik", "饮料", "ドリンク"] },
+    { n:["Red Bull","Red Bull","Red Bull"], d:["Энергетический напиток.", "Energy drink.", "Energetik ichimlik."], p:"40 000", o:["Энергетик", "Energy drink", "Energetik", "能量饮料", "エナジードリンク"] },
+    { n:["Сок Vico яблоко","Vico apple juice","Vico apple juice"], p:"30 000", o:["Напиток","Soft drink","Ichimlik"] },
+    { n:["Сок Vico ананас","Vico pineapple juice","Vico pineapple juice"], p:"30 000", o:["Напиток","Soft drink","Ichimlik"] },
+    { n:["Сок Vico апельсин","Vico orange juice","Vico orange juice"], p:"30 000", o:["Напиток","Soft drink","Ichimlik"] },
+    { n:["Сок Vico мультифрукт","Vico multifruit juice","Vico multifruit juice"], p:"30 000", o:["Напиток","Soft drink","Ichimlik"] },
+    { n:["Сок Vico вишня","Vico cherry juice","Vico cherry juice"], p:"30 000", o:["Напиток","Soft drink","Ichimlik"] },
+    { n:["Несквик 250 мл","Nesquik 250 ml","Nesquik 250 ml"], p:"20 000", o:["Напиток","Soft drink","Ichimlik"], h:"piece" }
+  ]},
+  { t:["Лимонады", "Lemonades", "Limonadlar", "柠檬水", "レモネード"], h:"liter", items:[
+    { n:["Махито", "Mojito", "Mojito", "薄荷莫吉托", "モヒート"], d:["Освежающий лимонад с мятой и лаймом. Рецепт на 1 л (типовой): мята 10 г, лайм 2 шт (около 60 г), сахар 40 г, содовая 700 мл, лёд 150 г. Мяту растереть с сахаром и соком лайма, добавить лёд и содовую.", "Refreshing lemonade with mint and lime. Recipe for 1 L (typical): mint 10 g, 2 limes (about 60 g), sugar 40 g, soda 700 ml, ice 150 g. Lightly muddle mint with sugar and lime juice, add ice and soda.", "Yalpiz va laym bilan tetiklashtiruvchi limonad. Retsept 1 l uchun (odatiy): yalpiz 10 g, laym 2 dona (taxminan 60 g), shakar 40 g, soda 700 ml, muz 150 g. Yalpiz va shakarni laym sharbati bilan yengil ezing, muz va soda qo'shing."], p:"45 000" },
+    { n:["Махито клубничный", "Strawberry mojito", "Qulupnayli mojito", "草莓莫吉托", "いちごモヒート"], d:["Махито с клубникой. Рецепт на 1 л (типовой): клубника 100 г, мята 10 г, лайм 2 шт (около 60 г), сахар 40 г, содовая 650 мл, лёд 150 г. Клубнику и мяту растереть с сахаром и лаймом, добавить лёд и содовую.", "Mojito with strawberries. Recipe for 1 L (typical): strawberries 100 g, mint 10 g, 2 limes (about 60 g), sugar 40 g, soda 650 ml, ice 150 g. Muddle strawberries and mint with sugar and lime, add ice and soda.", "Qulupnayli mojito. Retsept 1 l uchun (odatiy): qulupnay 100 g, yalpiz 10 g, laym 2 dona (taxminan 60 g), shakar 40 g, soda 650 ml, muz 150 g. Qulupnay va yalpizni shakar va laym bilan ezing, muz va soda qo'shing."], p:"45 000" },
+    { n:["Тархун", "Tarragon drink", "Estragon ichimligi", "龙蒿饮", "タラフン"], d:["Лимонад на основе тархуна (эстрагона). Рецепт на 1 л (типовой): сироп тархуна 150 мл, лимонный сок 30 мл, сахар 30 г, содовая 800 мл, лёд 150 г. Смешать сироп и сок, добавить лёд и содовую.", "Tarragon lemonade. Recipe for 1 L (typical): tarragon syrup 150 ml, lemon juice 30 ml, sugar 30 g, soda 800 ml, ice 150 g. Mix syrup and juice, add ice and soda.", "Estragon asosidagi limonad. Retsept 1 l uchun (odatiy): estragon sharbati 150 ml, limon sharbati 30 ml, shakar 30 g, soda 800 ml, muz 150 g. Sharbat va sharbatni aralashtiring, muz va soda qo'shing."], p:"45 000" }
+  ]},
+  { t:["Кофе", "Coffee", "Kofe", "咖啡", "コーヒー"], h:"portion", items:[
+    { n:["Американо", "Americano", "Amerikano", "美式咖啡", "アメリカーノ"], d:["Эспрессо с горячей водой. Одна порция эспрессо и около 150–200 мл воды.", "Espresso with hot water. One shot of espresso and about 150–200 ml of water.", "Issiq suv bilan espresso. Bir porsiya espresso va taxminan 150–200 ml suv."], p:"25 000" },
+    { n:["Латте", "Latte", "Latte", "拿铁", "ラテ"], d:["Эспрессо с горячим молоком и тонким слоем пены. Около 30 мл эспрессо и 200 мл молока.", "Espresso with hot milk and a thin layer of foam. About 30 ml espresso and 200 ml milk.", "Issiq sut va yupqa ko'pik bilan espresso. Taxminan 30 ml espresso va 200 ml sut."], p:"35 000" },
+    { n:["Капучино", "Cappuccino", "Kapuchino", "卡布奇诺", "カプチーノ"], d:["Эспрессо с горячим молоком и плотной пеной. Около 30 мл эспрессо, 60–80 мл молока и 60–80 мл пены.", "Espresso with hot milk and thick foam. About 30 ml espresso, 60–80 ml milk and 60–80 ml foam.", "Issiq sut va qalin ko'pik bilan espresso. Taxminan 30 ml espresso, 60–80 ml sut va 60–80 ml ko'pik."], p:"30 000" },
+    { n:["Эспрессо", "Espresso", "Espresso", "浓缩咖啡", "エスプレッソ"], d:["Крепкий кофе из одной порции, около 30 мл.", "Strong coffee from one shot, about 30 ml.", "Bir porsiyadan kuchli kofe, taxminan 30 ml."], p:"20 000" }
+  ]},
+  { t:["Чай", "Tea", "Choy", "茶", "ティー"], h:"teapot", items:[
+    { n:["Чёрный чай", "Black tea", "Qora choy", "红茶", "紅茶"], d:["Чайник 0,5 л. Чёрный листовой чай 6 г, вода 90 °C, настаивать 4–5 мин. Сахар по желанию (входит в стоимость заказа).", "Teapot 0.5 L. Loose black tea 6 g, water 90 °C, steep 4–5 min. Sugar on request (included in the order price).", "Choynak 0,5 l. Barg qora choy 6 g, suv 90 °C, 4–5 daqiqa damlang. Shakar so'rov bo'yicha (buyurtma narxiga kiritilgan)."], p:"20 000" },
+    { n:["Зелёный чай", "Green tea", "Yashil choy", "绿茶", "緑茶"], d:["Чайник 0,5 л. Зелёный листовой чай 5 г, вода 80 °C, настаивать 2–3 мин.", "Teapot 0.5 L. Loose green tea 5 g, water 80 °C, steep 2–3 min.", "Choynak 0,5 l. Barg yashil choy 5 g, suv 80 °C, 2–3 daqiqa damlang."], p:"20 000" },
+    { n:["Чай с лимоном", "Tea with lemon", "Limonli choy", "柠檬茶", "レモンティー"], d:["Чайник 0,5 л. Чёрный листовой чай 6 г, вода 90 °C, настаивать 4–5 мин, подача с 2–3 дольками лимона (около 20 г).", "Teapot 0.5 L. Loose black tea 6 g, water 90 °C, steep 4–5 min, served with 2–3 lemon wedges (about 20 g).", "Choynak 0,5 l. Barg qora choy 6 g, suv 90 °C, 4–5 daqiqa damlang, 2–3 bo'lak limon (taxminan 20 g) bilan bering."], p:"30 000" },
+    { n:["Холодный чай", "Iced tea", "Sovuq choy", "冰茶", "アイスティー"], h:"portion", d:["Стакан 0,5 л. Чёрный чай 6 г заварить в 500 мл воды, остудить, подавать со льдом 100 г.", "Glass 0.5 L. Brew black tea 6 g in 500 ml water, cool, serve with 100 g ice.", "Stakan 0,5 l. Qora choy 6 g ni 500 ml suvda damlang, sovutib, 100 g muz bilan bering."], p:"40 000" },
+    { n:["Фруктовый чай", "Fruit tea", "Mevali choy", "果茶", "フルーツティー"], d:["Чайник 0,5 л. Фруктовый листовой чай 5 г, сушёные фрукты 10 г, вода 90 °C, настаивать 5 мин.", "Teapot 0.5 L. Loose fruit tea 5 g, dried fruit 10 g, water 90 °C, steep 5 min.", "Choynak 0,5 l. Mevali barg choy 5 g, quritilgan meva 10 g, suv 90 °C, 5 daqiqa damlang."], p:"45 000" },
+    { n:["Чай с карцей и лимоном", "Tea with kartsa and lemon", "Karsali limonli choy", "卡尔察柠檬茶", "カルツァ・レモンティー"], d:["Чайник 0,5 л. Чёрный чай 6 г, лимон 2–3 дольки (около 20 г). Состав карцы и рецептура уточняются.", "Teapot 0.5 L. Black tea 6 g, 2–3 lemon wedges (about 20 g). Kartsa ingredients and recipe to be confirmed.", "Choynak 0,5 l. Qora choy 6 g, 2–3 bo'lak limon (taxminan 20 g). Karsa tarkibi va retsepti aniqlanmoqda."], p:"35 000" },
+    { n:["Пакетик чая", "Tea bag", "Choy paketi", "茶包", "ティーバッグ"], d:["Пакетик чая, заваривается отдельно.", "Tea bag, brewed separately.", "Choy paketi, alohida damlanadi."], p:"5 000", h:"piece" }
+  ]},
+  { t:["Вино", "Wine", "Vino", "葡萄酒", "ワイン"], h:"bottle", items:[
+    { n:["Вино Узбекистан", "Uzbek wine", "O'zbek vinosi", "乌兹别克斯坦葡萄酒", "ウズベキスタン産ワイン"], d:["Вино узбекского производства. Тип и сорт уточняются.", "Uzbek wine. Type and variety to be confirmed.", "O'zbek vinosi. Turi va navi aniqlanmoqda."], a:"≈12%", p:"150 000" }
+  ]},
+  { t:["Ликёры","Liqueurs","Likyorlar","利口酒","リキュール"], h:"50g", items:[
+    { n:["Апероль 1919","Aperol 1919","Aperol 1919"], p:"50 000", o:["Италия","Italy","Italiya"], a:"≈11%" },
+    { n:["Кахлуа","Kahlúa","Kahlúa"], p:"50 000", o:["Мексика","Mexico","Meksika"], a:"≈16%" },
+    { n:["Белис","Baileys","Baileys"], p:"50 000", o:["Ирландия","Ireland","Irlandiya"], a:"≈17%" },
+    { n:["Абсент 60%","Absinthe 60%","Absinthe 60%"], p:"25 000", a:"60%" },
+    { n:["Тундра биттер","Tundra bitter","Tundra bitter"], p:"30 000" },
+    { n:["Тундра биттер минт","Tundra bitter mint","Tundra bitter mint"], p:"30 000" }
+  ]},
+  { t:["Джин","Gin","Jin","金酒","ジン"], h:"50g", items:[
+    { n:["Джин Баристер","Gin Barister","Gin Barister"], p:"40 000", a:"40%" }
+  ]},
+  { t:["Дополнительно", "Extras", "Qo'shimchalar", "其他", "その他"], h:"portion", note:["Сахар входит в стоимость заказа", "Sugar is included in the order price", "Shakar buyurtma narxiga kiritilgan", "糖已包含在订单价格中", "砂糖は注文金額に含まれています"], items:[
+    { n:["Лимон 100 г", "Lemon 100 g", "Limon 100 g", "柠檬 100克", "レモン 100g"], d:["Свежий лимон, порция 100 г.", "Fresh lemon, 100 g portion.", "Yangi limon, 100 g porsiya."], p:"15 000", h:"100g" },
+    { n:["Лёд", "Ice", "Muz", "冰块", "氷"], d:["Порция льда.", "Ice portion.", "Muz porsiyasi."], p:"10 000" },
+    { n:["Стаканчик для кофе или чая с собой", "Takeaway cup for coffee or tea", "Qahva yoki choy uchun stakan", "外带杯", "持ち帰り用カップ"], d:["Стаканчик для кофе или чая с собой.", "Takeaway cup for coffee or tea.", "Qahva yoki choy uchun stakan."], p:"10 000" },
+    { n:["Шоколад Millennium на выбор", "Millennium chocolate (choice)", "Millennium shokoladi (tanlov)", "千禧巧克力（可选）", "ミレニアムチョコ（選択）"], d:["Шоколад Millennium, вариант на выбор.", "Millennium chocolate, choice of flavour.", "Millennium shokoladi, tanlov bo'yicha."], p:"50 000", h:"piece" },
+    { n:["Чипсы Pringles", "Pringles chips", "Pringles chips", "薯片 Pringles", "プリングルズ"], d:["Картофельные чипсы Pringles.", "Pringles potato chips.", "Pringles kartoshka chipslari."], p:"60 000", h:"piece" },
+    { n:["Чипсы Lay's", "Lay's chips", "Lay's chips", "薯片 Lay's", "レイズ"], d:["Картофельные чипсы Lay's.", "Lay's potato chips.", "Lay's kartoshka chipslari."], p:"40 000", h:"piece" },
+    { n:["Печенье Oreo", "Oreo cookies", "Oreo pechenye", "奥利奥饼干", "オレオ"], d:["Печенье Oreo с кремовой начинкой.", "Oreo cookies with cream filling.", "Kremli Oreo pechenyesi."], p:"20 000", h:"piece" },
+    { n:["Кипяток","Hot water","Qaynoq suv"], d:["Горячая вода.", "Hot water.", "Issiq suv."], p:"5 000", h:"piece" },
+    { n:["Печенье Tuc","Tuc crackers","Tuc crackers"], p:"25 000", h:"piece" }
+  ]}
+];
+
+// ---------- ТЕХНОЛОГИЧЕСКИЕ КАРТЫ (ориентировочно) ----------
+const NUTR = [[{"ing": [["Помидор", 80], ["Огурец", 60], ["Болгарский перец", 40], ["Лук репчатый", 30], ["Зелень", 10], ["Масло подсолнечное", 10], ["Соль", 1]], "out": 220, "k": 125, "b": 2, "f": 9, "c": 9, "flag": true}, {"ing": [["Баклажан", 150], ["Масло подсолнечное", 25], ["Лук репчатый", 20], ["Томатная паста", 15], ["Сахар", 8], ["Уксус 9%", 5], ["Чеснок", 5], ["Зелень", 5], ["Соль", 1]], "out": 200, "k": 280, "b": 3, "f": 20, "c": 22, "flag": false}, {"ing": [["Говядина отварная", 80], ["Рукола", 40], ["Помидор черри", 50], ["Пармезан", 10], ["Оливковое масло", 15], ["Бальзамик", 10]], "out": 205, "k": 240, "b": 24, "f": 14, "c": 4, "flag": false}, {"ing": [["Помидор", 100], ["Огурец", 80], ["Болгарский перец", 40], ["Красный лук", 20], ["Сыр фета", 60], ["Оливки", 30], ["Оливковое масло", 15], ["Зелень", 5]], "out": 330, "k": 370, "b": 12, "f": 30, "c": 12, "flag": false}, {"ing": [["Картофель", 80], ["Морковь", 30], ["Яйцо", 50], ["Говядина отварная", 60], ["Огурец солёный", 40], ["Горошек", 30], ["Майонез", 40], ["Лук", 10]], "out": 290, "k": 370, "b": 12, "f": 27, "c": 20, "flag": false}, {"ing": [["Курица отварная", 70], ["Картофель", 60], ["Яйцо", 40], ["Огурец свежий", 40], ["Горошек", 20], ["Сыр", 20], ["Майонез", 30], ["Зелень", 5]], "out": 285, "k": 330, "b": 22, "f": 20, "c": 15, "flag": false}, {"ing": [["Курица отварная", 90], ["Ананас", 30], ["Сыр", 30], ["Яйцо", 30], ["Огурец", 40], ["Майонез", 40], ["Грецкий орех", 10]], "out": 270, "k": 450, "b": 26, "f": 33, "c": 12, "flag": false}, {"ing": [["Крабовые палочки", 80], ["Авокадо", 60], ["Огурец", 50], ["Соевый соус", 5], ["Рисовый уксус", 10], ["Масло", 10], ["Майонез", 15], ["Сахар", 3]], "out": 230, "k": 410, "b": 15, "f": 30, "c": 20, "flag": false}, {"ing": [["Салат айсберг", 80], ["Курица гриль", 100], ["Пармезан", 20], ["Сухарики", 20], ["Соус цезарь", 40]], "out": 260, "k": 440, "b": 30, "f": 28, "c": 18, "flag": false}, {"ing": [["Говядина отварная", 100], ["Лук маринованный", 30], ["Масло растительное", 10], ["Зелень", 5], ["Специи", 2]], "out": 170, "k": 180, "b": 20, "f": 10, "c": 3, "flag": true}], [{"ing": [["Паста сухая", 100], ["Сливки 33%", 60], ["Пармезан", 20], ["Курица", 60], ["Сливочное масло", 10], ["Соль", 1], ["Перец", 1]], "out": 300, "k": 700, "b": 28, "f": 30, "c": 80, "flag": false}, {"ing": [["Баранина", 150], ["Картофель", 100], ["Морковь", 50], ["Лук", 40], ["Болгарский перец", 40], ["Томат", 40], ["Масло растительное", 15]], "out": 435, "k": 560, "b": 32, "f": 35, "c": 30, "flag": false}, {"ing": [["Говядина", 120], ["Сметана 20%", 40], ["Лук", 30], ["Шампиньоны", 40], ["Масло", 10], ["Мука", 5], ["Горчица", 5]], "out": 250, "k": 350, "b": 25, "f": 24, "c": 8, "flag": false}, {"ing": [["Паста сухая", 100], ["Фарш говяжий", 100], ["Томаты", 80], ["Лук", 30], ["Морковь", 20], ["Томатная паста", 15], ["Пармезан", 15], ["Масло", 10]], "out": 350, "k": 750, "b": 30, "f": 35, "c": 80, "flag": false}, {"ing": [["Говядина", 150], ["Сливки 20%", 80], ["Лук", 30], ["Чеснок", 5], ["Мука", 5], ["Сливочное масло", 10]], "out": 280, "k": 490, "b": 33, "f": 35, "c": 10, "flag": false}, {"ing": [["Говядина", 150], ["Картофель", 100], ["Болгарский перец", 50], ["Лук", 40], ["Морковь", 40], ["Томат", 50], ["Масло растительное", 15]], "out": 445, "k": 470, "b": 33, "f": 24, "c": 30, "flag": false}, {"ing": [["Картофель", 250], ["Лук", 50], ["Масло сливочное", 20], ["Зелень", 5], ["Соль", 1]], "out": 300, "k": 410, "b": 6, "f": 21, "c": 48, "flag": false}, {"ing": [["Каре ягнёнка", 200], ["Масло сливочное", 10], ["Розмарин", 2], ["Овощи на гарнир", 100]], "out": 310, "k": 490, "b": 36, "f": 36, "c": 6, "flag": false}, {"ing": [["Курица (филе)", 150], ["Болгарский перец", 60], ["Лук", 40], ["Морковь", 40], ["Томат", 50], ["Масло растительное", 15]], "out": 355, "k": 350, "b": 35, "f": 17, "c": 14, "flag": false}, {"ing": [["Говядина (медальон)", 150], ["Сливки 33%", 60], ["Шампиньоны", 60], ["Лук", 20], ["Сливочное масло", 10]], "out": 300, "k": 530, "b": 36, "f": 40, "c": 6, "flag": false}, {"ing": [["Говядина (медальон)", 150], ["Гранатовый сок", 50], ["Мёд", 10], ["Бульон", 40], ["Крахмал", 3], ["Сливочное масло", 10]], "out": 263, "k": 390, "b": 33, "f": 20, "c": 20, "flag": false}, {"ing": [["Говядина (медальон)", 150], ["Гребешки", 60], ["Сливки 20%", 40], ["Сливочное масло", 10]], "out": 260, "k": 510, "b": 46, "f": 34, "c": 6, "flag": true}, {"ing": [["Форель", 200], ["Лимон", 20], ["Масло сливочное", 10], ["Специи", 2], ["Зелень", 10]], "out": 232, "k": 380, "b": 41, "f": 23, "c": 3, "flag": false}], [{"ing": [["Говядина", 100], ["Свёкла", 100], ["Капуста", 80], ["Картофель", 80], ["Морковь", 30], ["Лук", 30], ["Томатная паста", 15], ["Сметана 20%", 30], ["Масло", 10], ["Зелень", 5]], "out": 350, "k": 390, "b": 18, "f": 20, "c": 35, "flag": false}, {"ing": [["Чечевица красная (сухая)", 60], ["Лук", 30], ["Морковь", 30], ["Сливки 20%", 20], ["Масло", 10], ["Бульон", 200]], "out": 350, "k": 370, "b": 16, "f": 15, "c": 42, "flag": false}, {"ing": [["Тесто", 100], ["Фарш говяжье-свиной", 120], ["Лук", 15], ["Сметана 20%", 30], ["Сливочное масло", 5]], "out": 250, "k": 630, "b": 30, "f": 34, "c": 52, "flag": false}, {"ing": [["Рис (сухой)", 60], ["Говядина", 100], ["Горох", 40], ["Лук", 40], ["Морковь", 30], ["Томат", 30], ["Масло", 10], ["Зелень", 5]], "out": 350, "k": 450, "b": 24, "f": 14, "c": 56, "flag": false}, {"ing": [["Фрикадельки из говядины", 100], ["Бульон", 200], ["Картофель", 60], ["Морковь", 20], ["Лук", 20], ["Вермишель (сухая)", 20], ["Зелень", 5]], "out": 425, "k": 350, "b": 20, "f": 17, "c": 28, "flag": false}, {"ing": [["Шампиньоны", 150], ["Картофель", 60], ["Лук", 30], ["Сливки 20%", 60], ["Сливочное масло", 10], ["Бульон", 150]], "out": 460, "k": 310, "b": 7, "f": 23, "c": 19, "flag": false}], [{"ing": [["Булочка", 80], ["Котлета говяжья", 100], ["Салат", 15], ["Помидор", 30], ["Огурец солёный", 20], ["Лук", 10], ["Кетчуп", 15], ["Майонез", 15]], "out": 285, "k": 570, "b": 29, "f": 30, "c": 47, "flag": false}, {"ing": [["Хлеб тостовый", 120], ["Курица", 80], ["Бекон", 30], ["Сыр", 20], ["Помидор", 40], ["Салат", 15], ["Майонез", 25]], "out": 330, "k": 750, "b": 36, "f": 41, "c": 58, "flag": false}, {"ing": [["Тесто", 150], ["Моцарелла", 60], ["Курица", 60], ["Томатный соус", 40], ["Ананас", 40]], "out": 350, "k": 690, "b": 42, "f": 18, "c": 89, "flag": true}, {"ing": [["Тесто", 150], ["Моцарелла", 80], ["Томатный соус", 50], ["Базилик", 3]], "out": 283, "k": 650, "b": 33, "f": 20, "c": 85, "flag": false}, {"ing": [["Тесто", 150], ["Моцарелла", 70], ["Пепперони", 50], ["Томатный соус", 50]], "out": 320, "k": 830, "b": 38, "f": 38, "c": 85, "flag": false}, {"ing": [["Тесто", 150], ["Моцарелла", 60], ["Курица", 60], ["Соус цезарь", 40], ["Салат", 20], ["Пармезан", 10]], "out": 340, "k": 780, "b": 40, "f": 31, "c": 85, "flag": false}, {"ing": [["Булочка", 80], ["Котлета говяжья", 100], ["Сыр чеддер", 20], ["Салат", 15], ["Помидор", 30], ["Огурец солёный", 20], ["Лук", 10], ["Кетчуп", 15], ["Майонез", 15]], "out": 305, "k": 650, "b": 33, "f": 36, "c": 48, "flag": false}, {"ing": [["Картофель", 150], ["Масло для фритюра", 15]], "out": 165, "k": 280, "b": 4, "f": 15, "c": 32, "flag": false}]];
+
+const NUT = {"помидор": [20, 1.1, 0.2, 3.9], "огурец": [15, 0.8, 0.1, 3.6], "болгарский перец": [27, 1.3, 0.3, 6.0], "лук репчатый": [40, 1.1, 0.1, 8.2], "красный лук": [40, 1.1, 0.1, 8.2], "лук маринованный": [40, 1.1, 0.1, 8.2], "лук": [40, 1.1, 0.1, 8.2], "зелень": [23, 2.5, 0.4, 3.0], "масло подсолнечное": [884, 0, 100, 0], "масло растительное": [884, 0, 100, 0], "оливковое масло": [884, 0, 100, 0], "масло": [884, 0, 100, 0], "масло сливочное": [748, 0.5, 82.5, 0.8], "сливочное масло": [748, 0.5, 82.5, 0.8], "соль": [0, 0, 0, 0], "баклажан": [24, 1, 0.2, 5.9], "томатная паста": [82, 4.3, 0.5, 19], "сахар": [387, 0, 0, 100], "уксус 9%": [18, 0, 0, 0.04], "чеснок": [149, 6.4, 0.5, 33], "говядина отварная": [250, 26, 16, 0], "говядина": [190, 19, 13, 0], "рукола": [25, 2.6, 0.7, 3.7], "помидор черри": [18, 0.9, 0.2, 3.9], "пармезан": [431, 38, 29, 4], "бальзамик": [88, 0.5, 0, 17], "сыр фета": [264, 14, 21, 4], "оливки": [115, 0.8, 11, 6], "картофель": [77, 2, 0.1, 17], "морковь": [32, 1.3, 0.1, 7], "яйцо": [157, 13, 11, 0.7], "огурец солёный": [12, 0.6, 0.1, 2.5], "горошек": [81, 5.4, 0.4, 14], "майонез": [680, 1, 75, 3], "курица отварная": [165, 31, 3.6, 0], "курица": [165, 31, 3.6, 0], "курица (филе)": [165, 31, 3.6, 0], "курица гриль": [190, 29, 8, 0], "сыр": [350, 25, 27, 2], "ананас": [50, 0.5, 0.1, 13], "грецкий орех": [654, 15, 65, 14], "крабовые палочки": [90, 7, 1, 15], "авокадо": [160, 2, 15, 9], "соевый соус": [53, 8, 0.1, 5], "рисовый уксус": [18, 0, 0, 0.04], "салат айсберг": [14, 0.9, 0.1, 3], "салат": [14, 0.9, 0.1, 3], "сухарики": [400, 11, 15, 68], "соус цезарь": [480, 1, 50, 5], "специи": [0, 0, 0, 0], "паста сухая": [350, 12, 1.5, 72], "сливки 33%": [340, 2.2, 33, 2.8], "сливки 20%": [200, 2.5, 20, 3.5], "сметана 20%": [206, 2.8, 20, 3.2], "мука": [364, 10, 1, 76], "горчица": [66, 4.4, 4, 6], "шампиньоны": [22, 3.1, 0.3, 3.3], "фарш говяжий": [250, 17, 20, 0], "котлета говяжья": [250, 17, 20, 0], "фарш говяжье-свиной": [250, 18, 20, 0], "томаты": [18, 0.9, 0.2, 3.9], "баранина": [250, 17, 21, 0], "каре ягнёнка": [250, 17, 21, 0], "овощи на гарнир": [30, 1.5, 0.3, 6], "филе курицы": [165, 31, 3.6, 0], "гранатовый сок": [60, 0.4, 0.1, 14], "мёд": [304, 0.3, 0, 82], "бульон": [10, 1, 0.3, 0.5], "крахмал": [381, 0, 0.1, 91], "гребешки": [90, 17, 1, 3], "форель": [150, 20, 7, 0], "лимон": [29, 1.1, 0.3, 9.3], "кетчуп": [110, 1.2, 0.2, 26], "булочка": [290, 9, 3.5, 55], "хлеб тостовый": [265, 9, 3.2, 49], "бекон": [540, 37, 42, 1.4], "сыр чеддер": [402, 25, 33, 1.3], "моцарелла": [280, 28, 17, 3], "тесто": [265, 9, 3, 49], "томатный соус": [30, 1.4, 0.2, 6], "базилик": [23, 3.2, 0.6, 2.7], "пепперони": [490, 22, 44, 1], "масло для фритюра": [884, 0, 100, 0], "свёкла": [43, 1.6, 0.2, 9.6], "капуста": [27, 1.8, 0.1, 4.7], "чечевица красная (сухая)": [343, 25, 1, 60], "горох": [298, 21, 2, 53], "рис (сухой)": [344, 7, 0.6, 79], "фрикадельки из говядины": [230, 15, 18, 5], "вермишель (сухая)": [350, 12, 1.5, 72], "говядина (медальон)": [190, 19, 13, 0], "огурец свежий": [15, 0.8, 0.1, 3.6], "перец": [27, 1.3, 0.3, 6], "розмарин": [0, 0, 0, 0], "томат": [18, 0.9, 0.2, 3.9]};
+
+// ---------- ЛОГИКА ----------
+let lang = "ru";
+const LI = { ru:0, en:1, uz:2, zh:3, ja:4 };
+const tr = arr => arr[LI[lang]] ?? arr[1];
+const ui = key => UI[lang][key] ?? UI.en[key];
+const ORDER_URL = "/.netlify/functions/order";   // сервер заказов на том же сайте Netlify
+const $ = id => document.getElementById(id);
+const scroller = () => document.querySelector(`#${current} > .scroll`);   // прокрутка открытой страницы
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;   // гость просил меньше анимаций
+
+// ---------- СОХРАНЕНИЕ: корзина и адрес живут 6 часов, язык — всегда ----------
+const STORE = "asia-order", STORE_LANG = "asia-lang", STORE_MS = 6 * 3600 * 1000;
+// Отпечаток меню: если список позиций изменился, старая корзина не подставит чужое блюдо
+const MENU_ID = [...FOOD, ...DRINKS].map(c => c.items.map(i => i.n[0]).join()).join(";")
+  .split("").reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7);
+const cart = {};          // ключ: "ci-ii" (напитки) или "f ci-ii" (блюда)
+let tipPct = 0;
+let guest = { place: "", num: "" };   // place: room | rest
+let orderId = 0;          // номер заказа: тот же при повторной попытке, новый после изменения корзины
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify({ m: MENU_ID, t: Date.now(), cart, guest, tipPct })); } catch (e) {}
+}
+(function restore() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE));
+    if (!s || Date.now() - s.t > STORE_MS) return;
+    if (s.guest && (s.guest.place === "room" || s.guest.place === "rest")) guest = { place: s.guest.place, num: cleanNum(s.guest.num) };
+    if (s.m === MENU_ID) { Object.assign(cart, s.cart); tipPct = s.tipPct || 0; }
+  } catch (e) {}
+})();
+function cleanNum(v) { return String(v || "").replace(/[^\p{L}\p{N}-]/gu, "").slice(0, 8); }
+function orderNo() { return orderId || (orderId = 1000 + Math.floor(Math.random() * 9000)); }
+
+let sending = false;
+async function sendOrder(btn) {
+  if (sending) return;
+  sending = true;
+  btn.disabled = true;
+  btn.textContent = ui("sending");
+  const err = $("sendErr");
+  err.textContent = "";
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+  let fail = "sendFail";
+  try {
+    const res = await fetch(ORDER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: buildOrder().text }), signal: stop.signal });
+    if (res.status === 429) fail = "tooMany";
+    if (res.status === 413) fail = "orderTooLong";
+    if (!res.ok) throw new Error("bad status");
+    orderDone(true);
+  } catch (e) {
+    err.textContent = ui(fail);
+    btn.disabled = false;
+    btn.textContent = ui("sendOrder");
+  } finally {
+    clearTimeout(timer);
+    sending = false;
+  }
+}
+const SOFT_CATS = ["Безалкогольные напитки", "Лимонады", "Кофе", "Чай", "Дополнительно"];
+function moveDrop() {
+  const b = document.querySelector("#barSeg button.on");
+  if (!b.offsetWidth) return;
+  $("barSeg").style.setProperty("--x", b.offsetLeft + "px");
+  $("barSeg").style.setProperty("--w", b.offsetWidth + "px");
+}
+$("barSeg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-g]");
+  if (!b) return;
+  const drinks = $("drinks");
+  drinks.classList.toggle("show-alc", b.dataset.g === "alc");
+  drinks.classList.toggle("show-soft", b.dataset.g === "soft");
+  document.querySelectorAll("#barSeg button").forEach(x => x.classList.toggle("on", x === b));
+  moveDrop();
+  renderChips("bar");
+  const top = $("barSeg").getBoundingClientRect().top;
+  if (top < 0) scroller().scrollTop += top - 12;
+});
+
+const UNITS = { teapot:["hintTeapot","perTeapot"], bottle:["hintBottle","perBottle"], "50g":["hint50","per50"], portion:["hintPortion","perPortion"], liter:["hintLiter","perLiter"], "100g":["hint100","per100"], piece:["hintPiece","perPiece"] };
+function unitLabel(h) { return ui(UNITS[h][1]); }
+function parsePrice(s) { return parseInt(String(s).replace(/\s/g, ""), 10) || 0; }
+function fmt(n) { return n.toLocaleString("ru-RU") + " " + ui("cur"); }
+function priceText(p) { return p ? p + " " + ui("cur") : ui("tbd"); }
+
+function nutOf(name) {
+  return NUT[name.toLowerCase()] || NUT[name.charAt(0).toLowerCase() + name.slice(1)] || [0, 0, 0, 0];
+}
+function dishTotals(base) {
+  const [ci, ii] = base.slice(1).split("-").map(Number);
+  const N = NUTR[ci][ii];
+  const off = EXCL[base] || [];
+  let out = N.out, k = N.k, b = N.b, f = N.f, c = N.c;
+  off.forEach(i => {
+    const [n, w] = N.ing[i];
+    const v = nutOf(n);
+    out -= w; k -= w * v[0] / 100; b -= w * v[1] / 100; f -= w * v[2] / 100; c -= w * v[3] / 100;
+  });
+  return {
+    out: Math.max(0, Math.round(out)),
+    k: Math.max(0, Math.round(k / 5) * 5),
+    b: Math.max(0, Math.round(b)), f: Math.max(0, Math.round(f)), c: Math.max(0, Math.round(c))
+  };
+}
+function metaHTML(base) {
+  const T = dishTotals(base);
+  return `<span class="pill">${ui("out")} <b>${T.out} ${ui("g")}</b></span>
+      <span class="pill">${ui("kcal")} <b>≈${T.k}</b></span>
+      <span class="pill">${ui("prot")} <b>≈${T.b} ${ui("g")}</b></span>
+      <span class="pill">${ui("fat")} <b>≈${T.f} ${ui("g")}</b></span>
+      <span class="pill">${ui("carb")} <b>≈${T.c} ${ui("g")}</b></span>`;
+}
+function nutriHTML(ci, ii) {
+  const N = NUTR[ci][ii];
+  if (!N) return ui("noDesc");
+  const ingr = chipsHTML("f" + ci + "-" + ii, N.ing.map(([n, w]) => ({ n, w })));
+  return `<div class="nutri" data-base="f${ci}-${ii}">
+    <ul class="ingr">${ingr}</ul>
+    <p class="note">${ui("tapIng")}</p>
+    <div class="meta">
+      ${metaHTML("f" + ci + "-" + ii)}
+    </div>
+    <p class="note">${N.flag ? ui("clarify") : ""}${ui("approx")}</p>
+  </div>`;
+}
+
+// ---------- МЕНЮ: все позиции видны сразу, состав раскрывается по нажатию на строку ----------
+function rowHTML(base) {
+  const { it, c, food } = itemAt(base), name = tr(it.n);
+  return `<details class="item" data-item="${base}"><summary>
+    <div class="info"><span class="name">${name}<i class="chev" aria-hidden="true">▾</i></span>
+      <span class="sub-line"><span class="price">${priceText(it.p)}</span>${food ? "" : `<span class="unit">${unitLabel(it.h || c.h)}</span>`}</span></div>
+    ${it.p ? `<div class="step" data-step="${base}">
+      <button data-sub="${base}" aria-label="− ${escHTML(name)}">−</button><span aria-live="polite"></span>
+      <button class="add" data-add="${base}" aria-label="+ ${escHTML(name)}">+</button></div>` : ""}
+  </summary></details>`;
+}
+function itemAt(base) {
+  const food = base[0] === "f";
+  const [ci, ii] = base.replace("f", "").split("-").map(Number);
+  const c = (food ? FOOD : DRINKS)[ci];
+  return { food, ci, ii, c, it: c.items[ii] };
+}
+function itemBody(base) {
+  const { food, ci, ii, it } = itemAt(base);
+  return `<div class="item-body">` + (food
+    ? `<div class="desc">${nutriHTML(ci, ii)}</div>`
+    : `<p class="desc">${it.d ? tr(it.d) : it.o || it.a ? "" : ui("noDesc")}</p>${teaBlock(ci, ii, it)}
+       <p class="facts">${it.o ? `<span class="origin">${tr(it.o)}</span>` : ""}${it.a ? `<span>${ui("abv")}: <b>${it.a}</b></span>` : ""}</p>`)
+    + (it.p ? `<button class="pick-btn" data-add="${base}">${ui("addOrder")} · ${priceText(it.p)}</button>` : "") + `</div>`;
+}
+function fillDetails(d) {
+  if (d.children.length < 2) d.insertAdjacentHTML("beforeend", itemBody(d.dataset.item));
+}
+function menuHTML(list, p) {
+  return list.map((c, ci) => `<section class="glass cat" id="cat-${p}${ci}" data-g="${groupOf(c)}"><h2>${tr(c.t)}</h2>
+    ${c.note ? `<p class="note">${tr(c.note)}</p>` : ""}${c.items.map((it, ii) => rowHTML((p === "f" ? "f" : "") + ci + "-" + ii)).join("")}</section>`).join("");
+}
+const groupOf = c => SOFT_CATS.includes(c.t[0]) ? "soft" : "alc";
+const drawnLang = {};     // на каком языке раздел уже нарисован
+function renderMenu(id) {
+  if (drawnLang[id] !== lang) {
+    drawnLang[id] = lang;
+    $(id === "bar" ? "drinks" : "dishes").innerHTML = id === "bar" ? menuHTML(DRINKS, "d") : menuHTML(FOOD, "f");
+    renderChips(id);
+  }
+  refreshSteps();
+}
+
+// Количество прямо в меню: «+» превращается в «− 1 +»
+function refreshSteps() {
+  const n = {};
+  for (const k in cart) { const b = splitKey(k).base; n[b] = (n[b] || 0) + cart[k]; }
+  document.querySelectorAll("[data-step]").forEach(s => {
+    const q = n[s.dataset.step] || 0;
+    if (s.children[1].textContent === String(q || "")) return;     // не трогаем то, что не изменилось
+    s.classList.toggle("has", q > 0);
+    s.children[1].textContent = q || "";
+  });
+}
+function removeItem(base) {
+  const own = keyFor(base);
+  const k = cart[own] ? own : Object.keys(cart).filter(x => splitKey(x).base === base).pop();
+  if (k) changeQty(k, -1);
+}
+
+// ---------- Быстрый переход по разделам ----------
+const chipsOf = id => document.querySelector(`#${id} .chips`);
+const catsOf = id => [...document.querySelectorAll(`#${id} .cat`)].filter(c => c.offsetParent);
+function renderChips(id) {
+  const g = $("drinks").classList.contains("show-soft") ? "soft" : "alc";
+  const list = id === "bar" ? DRINKS : FOOD, p = id === "bar" ? "d" : "f";
+  chipsOf(id).innerHTML = list.map((c, ci) => id === "bar" && groupOf(c) !== g ? "" : `<button data-cat="cat-${p}${ci}">${tr(c.t)}</button>`).join("");
+  chipsOf(id).firstElementChild.classList.add("on");
+  catTops = null;
+  spy();
+}
+let spyLock = 0, spyRaf = 0;
+let catTops = null;       // где начинается каждый раздел; считаем один раз, а не на каждом кадре прокрутки
+if (window.ResizeObserver) {
+  const ro = new ResizeObserver(() => { catTops = null; });
+  document.querySelectorAll(".wrap").forEach(w => ro.observe(w));
+}
+function spy(force) {
+  if (current === "home" || (!force && Date.now() < spyLock)) return;
+  if (!catTops) {
+    const y = scroller().scrollTop;
+    catTops = catsOf(current).map(c => ({ id: c.id, top: c.getBoundingClientRect().top + y }));
+    catTops.end = scroller().scrollHeight - innerHeight - 4;
+  }
+  if (!catTops.length) return;
+  const y = scroller().scrollTop;
+  let on = catTops[0];
+  for (const c of catTops) if (c.top - y < 130) on = c;
+  if (y > 0 && y >= catTops.end) on = catTops[catTops.length - 1];
+  markChip(on.id);
+}
+function markChip(catId) {
+  const box = chipsOf(current), now = box.querySelector(".on");
+  if (now && now.dataset.cat === catId) return;
+  box.querySelectorAll("button").forEach(b => {
+    const on = b.dataset.cat === catId;
+    if (on && !b.classList.contains("on")) box.scrollTo({ left: b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2, behavior: CALM ? "auto" : "smooth" });
+    b.classList.toggle("on", on);
+  });
+}
+document.querySelectorAll(".scroll").forEach(el => el.addEventListener("scroll", () => {
+  if (!spyRaf) spyRaf = requestAnimationFrame(() => { spyRaf = 0; hideLang(); spy(); });
+}, { passive: true }));
+function hideLang() { document.body.classList.toggle("scrolled", scroller().scrollTop > 24); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]");
+  if (!b) return;
+  spyLock = Date.now() + 900;
+  markChip(b.dataset.cat);
+  scroller().scrollTo({ top: $(b.dataset.cat).getBoundingClientRect().top + scroller().scrollTop - 78, behavior: CALM ? "auto" : "smooth" });
+});
+
+// ---------- Поиск по ресторану и бару сразу, на любом из языков меню и по составу ----------
+const plain = s => s.toLowerCase().replace(/ё/g, "е").replace(/[ʻʼ’'`]/g, "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ");
+let searchIndex = null;
+// Ищем с начала слова («кола» не находит «рукола»); в китайском и японском пробелов нет — ищем где угодно
+const hasWord = (text, w) => /[a-zа-я0-9]/.test(w) ? (" " + text).includes(" " + w) : text.includes(w);
+function buildIndex() {
+  const out = [];
+  [[FOOD, "f"], [DRINKS, ""]].forEach(([list, p]) => list.forEach((c, ci) => c.items.forEach((it, ii) => {
+    const ing = p ? NUTR[ci][ii].ing.flatMap(([n]) => [n, ...(ING_T[n] || [])]) : [];
+    out.push({ base: p + ci + "-" + ii, name: plain(it.n.join(" ")), all: plain([...it.n, ...c.t, ...ing].join(" ")) });
+  })));
+  return out;
+}
+function search(view) {
+  const box = $(view), words = plain(box.querySelector(".search input").value).split(/\s+/).filter(Boolean);
+  box.classList.toggle("searching", words.length > 0);
+  const res = box.querySelector(".results");
+  if (!words.length) { res.innerHTML = ""; catTops = null; spy(); return; }
+  searchIndex = searchIndex || buildIndex();
+  const hits = searchIndex.filter(x => words.every(w => hasWord(x.all, w)))
+    .sort((a, b) => words.every(w => hasWord(b.name, w)) - words.every(w => hasWord(a.name, w)));
+  res.innerHTML = hits.length ? `<div class="glass cat">${hits.map(h => rowHTML(h.base)).join("")}</div>` : `<p class="empty">${ui("notFound")}</p>`;
+  refreshSteps();
+}
+document.querySelectorAll(".search input").forEach(i => {
+  const view = i.closest(".view").id;
+  i.addEventListener("input", () => search(view));
+  i.addEventListener("keydown", e => { if (e.key === "Enter") i.blur(); });
+  i.nextElementSibling.addEventListener("click", () => { i.value = ""; search(view); i.focus(); });
+});
+
+// Плавное раскрытие и закрытие
+function toggleDetails(d) {
+  const from = d.offsetHeight, opening = !d.classList.contains("on");
+  if (d._a) d._a.cancel();
+  d.classList.toggle("on", opening);
+  if (opening && d.dataset.item) fillDetails(d);
+  d.open = opening;
+  if (CALM || !d.animate) return;
+  const to = d.offsetHeight;
+  d.open = true;
+  d.style.overflow = "hidden";
+  const a = d._a = d.animate({ height: [from + "px", to + "px"] }, { duration: 260, easing: "cubic-bezier(.2,.75,.2,1)" });
+  a.onfinish = () => { d.open = opening; d.style.overflow = ""; d._a = null; };
+}
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]"), sub = e.target.closest("[data-sub]");
+  if (add) { e.preventDefault(); addItem(add.dataset.add); flyToCart(add); return; }
+  if (sub) { e.preventDefault(); removeItem(sub.dataset.sub); return; }
+  if (e.target.closest(".step")) { e.preventDefault(); return; }      // промах мимо кнопки не раскрывает строку
+  const s = e.target.closest(".view summary");
+  if (s) { e.preventDefault(); toggleDetails(s.parentElement); }
+});
+// Золотая капля летит от кнопки «+» в корзину
+function flyToCart(btn) {
+  if (CALM || !btn.animate) return;
+  const a = btn.getBoundingClientRect(), b = $("cartBtn").getBoundingClientRect();
+  const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+  const dot = document.createElement("i");
+  dot.className = "fly";
+  document.body.append(dot);
+  const at = (x, y, s) => `translate(${x}px,${y}px) scale(${s})`;
+  dot.animate([
+    { transform: at(x0, y0, 1.3), easing: "cubic-bezier(.3,0,.7,1)" },
+    { transform: at(x0 + (x1 - x0) * .35, Math.min(y0, y1) - 46, 1.1), offset: .4, easing: "cubic-bezier(.4,0,.8,.6)" },
+    { transform: at(x1, y1, .5) }
+  ], { duration: 520 }).onfinish = () => { dot.remove(); bumpCart(); };
+}
+function bumpCart() {
+  if (!CALM && $("cartBtn").animate) $("cartBtn").animate({ transform: ["none", "scale(1.1,.92)", "scale(.97,1.04)", "none"] }, { duration: 380, easing: "ease-out" });
+}
+
+const EXCL = {};   // базовый ключ -> список убранных ингредиентов (индексы)
+const ING_T = {"Помидор": ["Tomato", "Pomidor", "番茄", "トマト"], "Огурец": ["Cucumber", "Bodring", "黄瓜", "きゅうり"], "Болгарский перец": ["Bell pepper", "Bulg'or qalampiri", "甜椒", "パプリカ"], "Лук репчатый": ["Onion", "Piyoz", "洋葱", "玉ねぎ"], "Зелень": ["Herbs", "Ko'katlar", "香草", "ハーブ"], "Масло подсолнечное": ["Sunflower oil", "Kungaboqar yog'i", "葵花籽油", "ひまわり油"], "Соль": ["Salt", "Tuz", "盐", "塩"], "Баклажан": ["Eggplant", "Baqlajon", "茄子", "なす"], "Томатная паста": ["Tomato paste", "Pomidor pastasi", "番茄酱", "トマトペースト"], "Сахар": ["Sugar", "Shakar", "糖", "砂糖"], "Уксус 9%": ["Vinegar 9%", "Sirka 9%", "醋 9%", "酢 9%"], "Чеснок": ["Garlic", "Sarimsoq", "大蒜", "にんにく"], "Говядина отварная": ["Boiled beef", "Qaynatilgan mol go'shti", "水煮牛肉", "茹で牛肉"], "Рукола": ["Arugula", "Rukola", "芝麻菜", "ルッコラ"], "Помидор черри": ["Cherry tomato", "Cherri pomidor", "樱桃番茄", "ミニトマト"], "Пармезан": ["Parmesan", "Parmezan", "帕尔马干酪", "パルメザン"], "Оливковое масло": ["Olive oil", "Zaytun yog'i", "橄榄油", "オリーブオイル"], "Бальзамик": ["Balsamic", "Balzam", "香脂醋", "バルサミコ"], "Красный лук": ["Red onion", "Qizil piyoz", "红洋葱", "赤玉ねぎ"], "Сыр фета": ["Feta cheese", "Feta pishloq", "菲达奶酪", "フェタチーズ"], "Оливки": ["Olives", "Zaytun", "橄榄", "オリーブ"], "Картофель": ["Potato", "Kartoshka", "土豆", "じゃがいも"], "Морковь": ["Carrot", "Sabzi", "胡萝卜", "にんじん"], "Яйцо": ["Egg", "Tuxum", "鸡蛋", "卵"], "Огурец солёный": ["Pickled cucumber", "Tuzlangan bodring", "腌黄瓜", "漬けきゅうり"], "Горошек": ["Green peas", "No'xat", "青豆", "グリーンピース"], "Майонез": ["Mayonnaise", "Mayonez", "蛋黄酱", "マヨネーズ"], "Лук": ["Onion", "Piyoz", "洋葱", "玉ねぎ"], "Курица отварная": ["Boiled chicken", "Qaynatilgan tovuq", "水煮鸡肉", "茹でた鶏肉"], "Огурец свежий": ["Fresh cucumber", "Yangi bodring", "新鲜黄瓜", "生きゅうり"], "Сыр": ["Cheese", "Pishloq", "奶酪", "チーズ"], "Ананас": ["Pineapple", "Ananas", "菠萝", "パイナップル"], "Грецкий орех": ["Walnut", "Yong'oq", "核桃", "くるみ"], "Крабовые палочки": ["Crab sticks", "Krab tayoqchalari", "蟹棒", "カニカマ"], "Авокадо": ["Avocado", "Avokado", "牛油果", "アボカド"], "Соевый соус": ["Soy sauce", "Soya sousi", "酱油", "醤油"], "Рисовый уксус": ["Rice vinegar", "Guruch sirkasi", "米醋", "米酢"], "Масло": ["Oil", "Yog'", "油", "油"], "Салат айсберг": ["Iceberg lettuce", "Aysberg salat", "冰山生菜", "レタス"], "Курица гриль": ["Grilled chicken", "Grill tovuq", "烤鸡", "グリルチキン"], "Сухарики": ["Croutons", "Kroutonlar", "面包丁", "クルトン"], "Соус цезарь": ["Caesar dressing", "Sezar sousi", "凯撒酱", "シーザードレッシング"], "Лук маринованный": ["Pickled onion", "Marinadlangan piyoz", "腌洋葱", "玉ねぎのマリネ"], "Масло растительное": ["Vegetable oil", "O'simlik yog'i", "植物油", "植物油"], "Специи": ["Spices", "Ziravorlar", "香料", "スパイス"], "Паста сухая": ["Dry pasta", "Quruq makaron", "干意面", "乾燥パスタ"], "Сливки 33%": ["Cream 33%", "Qaymoq 33%", "奶油 33%", "生クリーム 33%"], "Курица": ["Chicken", "Tovuq", "鸡肉", "鶏肉"], "Сливочное масло": ["Butter", "Sariyog'", "黄油", "バター"], "Перец": ["Pepper", "Qalampir", "胡椒", "こしょう"], "Баранина": ["Lamb", "Qo'y go'shti", "羊肉", "ラム肉"], "Томат": ["Tomato", "Pomidor", "番茄", "トマト"], "Говядина": ["Beef", "Mol go'shti", "牛肉", "牛肉"], "Сметана 20%": ["Sour cream 20%", "Smetana 20%", "酸奶油 20%", "サワークリーム 20%"], "Шампиньоны": ["Champignons", "Shampinyonlar", "蘑菇", "マッシュルーム"], "Мука": ["Flour", "Un", "面粉", "小麦粉"], "Горчица": ["Mustard", "Horchitsa", "芥末", "マスタード"], "Фарш говяжий": ["Minced beef", "Mol go'shti farshi", "牛肉馅", "牛ひき肉"], "Томаты": ["Tomatoes", "Pomidorlar", "番茄", "トマト"], "Сливки 20%": ["Cream 20%", "Qaymoq 20%", "奶油 20%", "生クリーム 20%"], "Масло сливочное": ["Butter", "Sariyog'", "黄油", "バター"], "Каре ягнёнка": ["Lamb rack", "Qo'zi qovurg'asi", "羊排", "ラムロース"], "Розмарин": ["Rosemary", "Rozmarin", "迷迭香", "ローズマリー"], "Овощи на гарнир": ["Side vegetables", "Garnir sabzavotlari", "配菜蔬菜", "付け合わせの野菜"], "Курица (филе)": ["Chicken fillet", "Tovuq filesi", "鸡胸肉", "鶏ささみ"], "Говядина (медальон)": ["Beef medallion", "Mol medalyoni", "牛里脊", "牛肉のメダイヨン"], "Гранатовый сок": ["Pomegranate juice", "Anor sharbati", "石榴汁", "ザクロジュース"], "Мёд": ["Honey", "Asal", "蜂蜜", "はちみつ"], "Бульон": ["Broth", "Bulyon", "高汤", "ブイヨン"], "Крахмал": ["Starch", "Kraxmal", "淀粉", "でんぷん"], "Гребешки": ["Scallops", "Dengiz tarog'i", "扇贝", "ホタテ"], "Форель": ["Trout", "Forel", "鳟鱼", "マス"], "Лимон": ["Lemon", "Limon", "柠檬", "レモン"], "Свёкла": ["Beetroot", "Lavlagi", "甜菜根", "ビーツ"], "Капуста": ["Cabbage", "Karam", "卷心菜", "キャベツ"], "Чечевица красная (сухая)": ["Red lentils (dry)", "Qizil yasmiq (quruq)", "红扁豆（干）", "赤レンズ豆（乾燥）"], "Тесто": ["Dough", "Xamir", "面团", "生地"], "Фарш говяжье-свиной": ["Beef and pork mince", "Mol-cho'chqa go'shti farshi", "牛猪混合肉馅", "合挽き肉"], "Рис (сухой)": ["Rice (dry)", "Guruch (quruq)", "大米（干）", "米（乾燥）"], "Горох": ["Peas", "No'xat", "豌豆", "えんどう豆"], "Фрикадельки из говядины": ["Beef meatballs", "Mol go'shtli kotletalar", "牛肉丸", "牛肉のミートボール"], "Вермишель (сухая)": ["Vermicelli (dry)", "Vermishel (quruq)", "细面（干）", "細麺（乾燥）"], "Булочка": ["Bun", "Bulochka", "面包卷", "バンズ"], "Котлета говяжья": ["Beef patty", "Mol go'shti kotleti", "牛肉饼", "ビーフパティ"], "Салат": ["Lettuce", "Salat", "生菜", "レタス"], "Кетчуп": ["Ketchup", "Ketchup", "番茄酱", "ケチャップ"], "Хлеб тостовый": ["Toast bread", "Tost noni", "吐司面包", "食パン"], "Бекон": ["Bacon", "Bekon", "培根", "ベーコン"], "Моцарелла": ["Mozzarella", "Motsarella", "马苏里拉", "モッツァレラ"], "Томатный соус": ["Tomato sauce", "Pomidor sousi", "番茄酱", "トマトソース"], "Базилик": ["Basil", "Reyhon", "罗勒", "バジル"], "Пепперони": ["Pepperoni", "Pepperoni", "意式辣香肠", "ペパロニ"], "Сыр чеддер": ["Cheddar cheese", "Cheddar pishloq", "切达奶酪", "チェダーチーズ"], "Масло для фритюра": ["Frying oil", "Qovurish yog'i", "煎炸油", "揚げ油"], "Чёрный чай": ["Black tea", "Qora choy", "红茶", "紅茶"], "Зелёный чай": ["Green tea", "Yashil choy", "绿茶", "緑茶"], "Фруктовый чай": ["Fruit tea", "Mevali choy", "果茶", "フルーツティー"], "Сушёные фрукты": ["Dried fruit", "Quritilgan meva", "果干", "ドライフルーツ"], "Лёд": ["Ice", "Muz", "冰", "氷"], "Карца (уточняется)": ["Kartsa (to be confirmed)", "Karsa (aniqlanmoqda)", "卡尔察（待确认）", "カルツァ（確認中）"], "Чай в пакетике": ["Tea bag", "Choy paketi", "茶包", "ティーバッグ"]};
+function ingName(n) {
+  const t = ING_T[n];
+  if (!t) return n;
+  return [n, ...t][LI[lang]] ?? n;
+}
+const TEA_ING = {
+  "Чёрный чай": ["Чёрный чай", "Сахар"],
+  "Зелёный чай": ["Зелёный чай"],
+  "Чай с лимоном": ["Чёрный чай", "Лимон", "Сахар"],
+  "Фруктовый чай": ["Фруктовый чай", "Сушёные фрукты"],
+  "Холодный чай": ["Чёрный чай", "Лёд"],
+  "Чай с карцей и лимоном": ["Чёрный чай", "Карца (уточняется)", "Лимон"],
+  "Пакетик чая": ["Чай в пакетике"]
+};
+function keyFor(base) {
+  const ex = (EXCL[base] || []).slice().sort((a, b) => a - b);
+  return ex.length ? base + "~" + ex.join(",") : base;
+}
+function splitKey(k) {
+  const [base, ex] = k.split("~");
+  return { base, ex: ex ? ex.split(",").map(Number) : [] };
+}
+function ingList(base) {
+  if (base[0] === "f") {
+    const [ci, ii] = base.slice(1).split("-").map(Number);
+    return NUTR[ci][ii].ing.map(x => x[0]);
+  }
+  const [ci, ii] = base.split("-").map(Number);
+  return TEA_ING[DRINKS[ci].items[ii].n[0]] || [];
+}
+function chipsHTML(base, items) {
+  const off = EXCL[base] || [];
+  return items.map((x, i) => `<li class="${off.includes(i) ? "off" : ""}" onclick="toggleIng('${base}', ${i}, this)">${ingName(x.n)}${x.w ? ` <b>${x.w} ${ui("g")}</b>` : ""}</li>`).join("");
+}
+function teaBlock(ci, ii, it) {
+  const list = TEA_ING[it.n[0]];
+  if (!list) return "";
+  const base = ci + "-" + ii;
+  return `<div class="nutri"><ul class="ingr">${chipsHTML(base, list.map(n => ({ n })))}</ul><p class="note">${ui("tapIng")}</p></div>`;
+}
+function toggleIng(base, idx, el) {
+  const arr = EXCL[base] || [];
+  const at = arr.indexOf(idx);
+  if (at >= 0) arr.splice(at, 1); else arr.push(idx);
+  EXCL[base] = arr;
+  el.classList.toggle("off");
+  if (base[0] === "f") {
+    const meta = el.closest(".nutri").querySelector(".meta");
+    meta.innerHTML = metaHTML(base);
+  }
+}
+let cleared = null;       // корзина до очистки, чтобы её можно было вернуть
+function cartChanged() { orderId = 0; save(); renderCart(); }
+function addItem(base) { const k = keyFor(base); cart[k] = (cart[k] || 0) + 1; cleared = null; cartChanged(); }
+function changeQty(k, d) { cart[k] = (cart[k] || 0) + d; if (cart[k] <= 0) delete cart[k]; cartChanged(); }
+function clearCart() { cleared = { ...cart }; for (const k in cart) delete cart[k]; cartChanged(); }
+function undoClear() { Object.assign(cart, cleared); cleared = null; cartChanged(); }
+function setTip(p) { tipPct = p; cartChanged(); }
+let pickedPlace = "room";
+function guestLabel() {
+  if (guest.place !== "room" && !guest.num) return ui("restNoNum");
+  return guest.place === "room" ? `${ui("inRoom")} ${guest.num}` : `${ui("inRest")} ${guest.num}`;
+}
+function openGuest() {
+  setPlace(guest.place || "room");
+  $("guestNum").value = guest.num || "";
+  $("restNote").classList.remove("err");
+  $("guestSheet").classList.add("open");
+}
+function closeGuest() { $("guestSheet").classList.remove("open"); $("guestNum").blur(); }
+function setPlace(p) {
+  pickedPlace = p;
+  document.getElementById("pRoom").classList.toggle("on", p === "room");
+  document.getElementById("pRest").classList.toggle("on", p === "rest");
+  document.getElementById("guestNum").placeholder = p === "room" ? ui("guestNumRoomPh") : ui("guestNumRestPh");
+  document.getElementById("restNote").style.display = p === "rest" ? "" : "none";
+}
+function confirmGuest() {
+  const input = $("guestNum");
+  const n = cleanNum(input.value);
+  if (!n && pickedPlace === "room") {
+    if (!CALM && input.animate) input.animate({ transform: ["none", "translateX(-8px)", "translateX(7px)", "translateX(-4px)", "none"] }, 320);
+    input.placeholder = ui("orNoTable");
+    input.value = "";
+    input.focus();
+    return;
+  }
+  guest = { place: pickedPlace, num: n };
+  closeGuest();
+  updateChip();
+  cartChanged();
+}
+function updateChip() {
+  document.getElementById("guestChip").textContent = guest.place
+    ? `📍 ${guestLabel()} · ${ui("guestChange")}`
+    : `📍 ${ui("guestAsk")}`;
+}
+let splashDone = false;
+function afterSplash() {
+  if (splashDone) return;
+  splashDone = true;
+  $("splash").classList.add("hide");
+}
+function escHTML(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+// Текст заказа для персонала — всегда на русском
+function buildOrder() {
+  const prev = lang;
+  lang = "ru";
+  const lines = cartLines();
+  lang = prev;
+  const total = lines.reduce((a, l) => a + l.sum, 0);
+  const tip = Math.round(total * tipPct / 100 / 1000) * 1000;
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  const where = guest.place === "room" ? "КОМНАТА " + guest.num
+    : guest.place === "rest" ? (guest.num ? "РЕСТОРАН, СТОЛ " + guest.num : "РЕСТОРАН")
+    : "не указано";
+  const head = where;
+  const text = [
+    `${head}  ·  ${hh}  ·  № ${orderNo()}`,
+    "",
+    ...lines.map(l => `${l.qty} × ${l.name}${l.excl.length ? "\n    без: " + l.excl.join(", ") : ""}`),
+    "",
+    `ИТОГО: ${total.toLocaleString("ru-RU")} сум`,
+    ...(tip ? [`Чаевые ${tipPct}%: ${tip.toLocaleString("ru-RU")} сум`, `К оплате: ${(total + tip).toLocaleString("ru-RU")} сум`] : [])
+  ].join("\n");
+  return { text, lines, total, tip, count: lines.reduce((a, l) => a + l.qty, 0) };
+}
+let qrLib = null;         // библиотека QR загружается только когда гость дошёл до оформления
+function loadQR() {
+  return qrLib || (qrLib = new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = "/assets/qrcode.min.js";
+    s.onload = ok;
+    s.onerror = () => { qrLib = null; s.remove(); no(new Error("qr")); };
+    document.head.append(s);
+  }));
+}
+async function showOrderQR() {
+  const o = buildOrder();
+  if (!o.lines.length) return;
+  $("cartBody").innerHTML = `
+    <p class="note">${ui("showWaiter")}</p>
+    <div id="qrBox"></div>
+    <pre class="order-text">${escHTML(o.text)}</pre>`;
+  $("cartFoot").innerHTML = `<div class="sheet-actions">
+      <button onclick="goStep('cart')">${ui("backStep")}</button>
+      <button class="primary" onclick="orderDone(false)">${ui("qrDone")}</button>
+    </div>`;
+  const box = $("qrBox");
+  try { await loadQR(); } catch (e) { box.innerHTML = `<p class="empty">${ui("qrFail")}</p>`; return; }
+  try {
+    const qr = qrcode(0, "M");
+    qr.addData(Array.from(new TextEncoder().encode(o.text), b => String.fromCharCode(b)).join(""));
+    qr.make();
+    box.innerHTML = `<div class="qr">${qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true })}</div>`;
+  } catch (e) {
+    box.innerHTML = `<p class="empty">${ui("orderTooLong")}</p>`;
+  }
+}
+// Заказ отправлен (или его принял официант): корзина очищается, чтобы не заказать дважды
+function orderDone(sent) {
+  const no = orderNo();
+  for (const k in cart) delete cart[k];
+  tipPct = 0; orderId = 0; cleared = null; step = "sent";
+  save();
+  renderCartButton();
+  $("cartFoot").innerHTML = `<div class="sheet-actions"><button class="primary" onclick="toggleCart(false)">${ui("close")}</button></div>`;
+  $("cartBody").innerHTML = `<div class="done">
+    <svg viewBox="0 0 84 84" aria-hidden="true"><circle class="draw" pathLength="1" cx="42" cy="42" r="38"/><path class="draw d3" pathLength="1" d="M26 43 L38 55 L59 31"/></svg>
+    <h2 class="step-title">${ui(sent ? "sentTitle" : "qrDone")}</h2>
+    <p class="note">${ui("sentNote")}: <b>${no}</b> · 📍 ${escHTML(guestLabel())}</p></div>`;
+  stepIn();
+}
+
+function toggleCart(open) {
+  const s = $("cartSheet"), was = s.classList.contains("open");
+  if (open === was) return;
+  s.classList.toggle("open", open);
+  if (open) {
+    step = "cart";
+    // Кнопка «Назад» телефона сначала закрывает корзину
+    try { history.pushState({ ...history.state, sheet: true }, ""); } catch (e) {}
+    renderCart();
+    s.querySelector(".sheet-in").scrollTop = 0;
+  } else if (history.state && history.state.sheet) history.back();
+}
+
+function itemOf(k) {
+  const { base, ex } = splitKey(k);
+  const excl = ex.map(i => ingList(base)[i]).filter(Boolean).map(n => ingName(n));
+  if (base[0] === "f") {
+    const [ci, ii] = base.slice(1).split("-").map(Number);
+    const c = FOOD[ci];
+    return { name: tr(c.items[ii].n), p: c.items[ii].p, label: ui("perPortion"), excl };
+  }
+  const [ci, ii] = base.split("-").map(Number);
+  const c = DRINKS[ci], it = c.items[ii];
+  return { name: tr(it.n), p: it.p, label: unitLabel(it.h || c.h), excl };
+}
+
+function cartLines() {
+  return Object.keys(cart).map(k => {
+    const x = itemOf(k);
+    return { k, ...x, qty: cart[k], sum: parsePrice(x.p) * cart[k] };
+  });
+}
+
+let step = "cart";   // cart -> qr или sent
+function goStep(next) {
+  step = next;
+  renderCart();
+  stepIn(next === "cart");
+}
+function stepIn(back) {
+  const b = $("cartBody");
+  b.parentElement.scrollTop = 0;
+  if (!CALM && b.animate) b.animate({ opacity: [0, 1], transform: [`translateX(${back ? -26 : 26}px)`, "none"] }, { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+}
+function lineHTML(l) {
+  return `<div class="line">
+    <div>
+      <div class="line-name">${l.name}</div>
+      <div class="line-sub">${l.label} · ${priceText(l.p)}${l.excl.length ? ` · ${ui("without")}: ${l.excl.join(", ")}` : ""}</div>
+      <div class="qty">
+        <button onclick="changeQty('${l.k}', -1)" aria-label="−">−</button>
+        <span aria-live="polite">${l.qty}</span>
+        <button onclick="changeQty('${l.k}', 1)" aria-label="+">+</button>
+      </div>
+    </div>
+    <div class="price">${fmt(l.sum)}</div>
+  </div>`;
+}
+function renderCartButton() {
+  const lines = cartLines();
+  const count = lines.reduce((a, l) => a + l.qty, 0);
+  $("cartCount").textContent = count;
+  $("cartTotalBtn").textContent = count ? fmt(lines.reduce((a, l) => a + l.sum, 0)) : "";
+  $("cartBtn").classList.toggle("full", count > 0);
+  refreshSteps();
+}
+function renderCart() {
+  renderCartButton();
+  if (!$("cartSheet").classList.contains("open") || step === "sent") return;
+  const lines = cartLines();
+  const total = lines.reduce((a, l) => a + l.sum, 0);
+  const body = $("cartBody"), foot = $("cartFoot");
+  if (!lines.length) {
+    step = "cart";
+    body.innerHTML = `<p class="empty">${ui("cartEmpty")}</p>`;
+    foot.innerHTML = `<div class="sheet-actions">${cleared ? `<button onclick="undoClear()">${ui("undo")}</button>` : ""}<button class="primary" onclick="toggleCart(false)">${ui("close")}</button></div>`;
+    return;
+  }
+  if (step === "qr") { showOrderQR(); return; }
+  const tip = Math.round(total * tipPct / 100 / 1000) * 1000;
+  body.innerHTML = `
+    <button class="place ${guest.place ? "" : "need"}" onclick="openGuest()"><span>📍 ${guest.place ? escHTML(guestLabel()) : ui("guestTitle")}</span><b>${ui(guest.place ? "guestChange" : "specify")}</b></button>
+    ${lines.map(lineHTML).join("")}
+    <button class="link-btn" onclick="clearCart()">${ui("clear")}</button>
+    <div class="tip-box"><b>${ui("tips")}</b>
+      <div class="tips">${[0, 5, 10, 20].map(p => `<button class="tip ${p === tipPct ? "on" : ""}" aria-pressed="${p === tipPct}" onclick="setTip(${p})">${p === 0 ? ui("noTip") : p + "%"}</button>`).join("")}</div>
+      ${tipPct ? `<p class="note">${ui("tipNote")}</p>` : ""}
+    </div>
+    ${tip ? `<div class="sum-row"><span>${ui("sum")}</span><span>${fmt(total)}</span></div><div class="sum-row"><span>${ui("tips")} ${tipPct}%</span><span>${fmt(tip)}</span></div>` : ""}`;
+  foot.innerHTML = `<div class="total"><span>${ui("total")}</span><b>${fmt(total + tip)}</b></div>
+    <p class="err" id="sendErr" role="alert"></p>
+    ${guest.place ? `<div class="sheet-actions two"><button class="primary" onclick="sendOrder(this)">${ui("sendOrder")}</button><button onclick="goStep('qr')">${ui("orQR")}</button></div>`
+      : `<button class="pick-btn" onclick="openGuest()">${ui("whereTo")}</button>`}`;
+}
+
+function applyStatic() {
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  document.documentElement.lang = lang;
+  set("homeSub", ui("sub"));
+  set("cardRestTitle", ui("rest")); set("cardRestDesc", ui("restDesc"));
+  set("cardBarTitle", ui("bar")); set("cardBarDesc", ui("barDesc"));
+  set("contactsTitle", ui("contacts"));
+  set("rowRest", ui("cRest")); set("rowBar", ui("cBar")); set("rowRecep", ui("cRecep"));
+  set("notePhone", ui("notePhone"));
+  set("restTitle", ui("rest")); set("barTitle", ui("bar"));
+  document.querySelectorAll(".foot-note").forEach(f => { f.textContent = ui("footer"); });
+  set("cartLabel", ui("cart")); set("cartTitle", ui("cart"));
+  set("welcome", UI[lang].welcome);
+  set("guestTitle", ui("guestTitle")); set("guestSub", ui("guestSub"));
+  set("pRoom", ui("pRoom")); set("pRest", ui("pRest")); set("guestGo", ui("guestGo"));
+  set("restNote", ui("optTable"));
+  setPlace(pickedPlace); updateChip();
+  set("nyText", ui("ny"));
+  set("segAlc", ui("grpAlc")); set("segSoft", ui("grpSoft"));
+  set("pickTitle", ui("pickTitle")); set("pickSub", ui("pickSub")); set("pickPersons", ui("persons"));
+  set("pickVegLabel", ui("vegan")); set("vegNo", ui("regular")); set("vegYes", ui("veganYes")); set("pickBtn", ui("pickBtn"));
+  set("tabHome", ui("home")); set("tabRest", ui("rest")); set("tabBar", ui("bar"));
+  document.querySelectorAll(".search input").forEach(i => { i.placeholder = ui("search"); i.setAttribute("aria-label", ui("search")); });
+  document.getElementById("langLabel").textContent = "🌐 " + lang.toUpperCase();
+  document.querySelectorAll(".lang-menu button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+}
+
+function toggleLangMenu(force) {
+  const w = document.querySelector(".lang");
+  const open = typeof force === "boolean" ? force : !w.classList.contains("open");
+  w.classList.toggle("open", open);
+  document.body.classList.toggle("lang-open", open);
+  $("langBtn").setAttribute("aria-expanded", String(open));
+}
+document.querySelectorAll(".lang-menu button").forEach(b =>
+  b.addEventListener("click", () => { setLang(b.dataset.lang); toggleLangMenu(false); }));
+document.addEventListener("click", e => { if (!e.target.closest(".lang")) toggleLangMenu(false); });
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem(STORE_LANG, l); } catch (e) {}
+  applyStatic();
+  if (current !== "home") { renderMenu(current); if (current === "bar") moveDrop(); }
+  ["restaurant", "bar"].forEach(v => { if ($(v).classList.contains("searching")) search(v); });
+  renderCart();
+  moveTab();
+  prepareMenus();
+}
+// Разделы готовятся заранее, пока телефон свободен: первое открытие не подтормаживает
+function prepareMenus() {
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300));
+  ["restaurant", "bar"].forEach(id => idle(() => { renderMenu(id); if (id === "bar") moveDrop(); }, { timeout: 1500 }));
+}
+
+// ---------- Подбор заказа ----------
+// Блюда, которые отмечены как веганские (проверьте состав с кухней)
+const VEGAN = ["Ачучук", "Баклажаны в кисло-сладком соусе", "Картофель по-домашнему", "Картофель фри"];
+// Не веганские ингредиенты этих блюд: при подборе для вегана убираются, персонал увидит «без: …»
+const VEGAN_OFF = { "Картофель по-домашнему": ["Масло сливочное"] };
+let pers = 2, veg = false;
+function changePersons(d) { pers = Math.min(10, Math.max(1, pers + d)); document.getElementById("persNum").textContent = pers; }
+function setVeg(v) {
+  veg = v;
+  document.getElementById("vegNo").classList.toggle("on", !v);
+  document.getElementById("vegYes").classList.toggle("on", v);
+}
+function pickRandom() {
+  // Веган: берём блюда из списка, а второе — из любого раздела, кроме салатов
+  const pool = cats => cats.flatMap(ci => FOOD[ci].items.map((it, ii) => ({ it, ci, ii })))
+    .filter(x => !veg || VEGAN.includes(x.it.n[0]));
+  const salads = pool([0]), mains = pool(veg ? [1, 3] : [1]);
+  if (!salads.length || !mains.length) return;
+  const any = a => a[Math.floor(Math.random() * a.length)];
+  for (let i = 0; i < pers; i++) {
+    for (const x of [any(salads), any(mains)]) {
+      const base = "f" + x.ci + "-" + x.ii, off = veg && VEGAN_OFF[x.it.n[0]];
+      const k = off ? base + "~" + off.map(n => ingList(base).indexOf(n)).join(",") : keyFor(base);
+      cart[k] = (cart[k] || 0) + 1;
+    }
+  }
+  cartChanged();
+  toggleCart(true);
+}
+
+const VIEWS = ["home", "restaurant", "bar"];
+let current = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+let settle = 0;
+function show(id, animate) {
+  const from = current;
+  current = VIEWS.includes(id) ? id : "home";
+  const at = VIEWS.indexOf(current), slide = animate && from !== current && !CALM;
+  if (current !== "home") renderMenu(current);          // обычно уже готово заранее
+  document.querySelectorAll(".view").forEach(v => {
+    // Двигаются только две страницы: старая и новая; третья молча переставляется под ними
+    v.classList.toggle("slide", slide && (v.id === current || v.id === from));
+    v.classList.toggle("leaving", slide && v.id === from);
+    v.classList.toggle("before", VIEWS.indexOf(v.id) < at);
+    v.classList.toggle("active", v.id === current);
+    if (v.id === current) v.inert = false;
+  });
+  document.querySelectorAll(".tab").forEach(t => {
+    const on = t.dataset.tab === current;
+    t.classList.toggle("on", on);
+    on ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current");
+  });
+  moveTab();
+  // Всё остальное — после движения, чтобы ему ничего не мешало
+  clearTimeout(settle);
+  settle = setTimeout(() => {
+    document.querySelectorAll(".view").forEach(v => { v.classList.remove("slide", "leaving"); v.inert = v.id !== current; });
+    hideLang();
+    catTops = null;
+    spy(true);
+  }, slide ? 480 : 0);
+}
+// Подсветка нижней панели перетекает к выбранной кнопке
+function moveTab() {
+  const t = document.querySelector(".tab.on"), d = document.querySelector(".tab-drop");
+  if (!t) return;
+  d.style.width = t.offsetWidth + "px";
+  d.style.transform = `translateX(${t.offsetLeft}px)`;
+}
+// Кнопка «Назад» телефона возвращает на главную, а не закрывает сайт
+function goTo(id) {
+  if (id === current) { scroller().scrollTo({ top: 0, behavior: CALM ? "auto" : "smooth" }); return; }
+  const inner = history.state && history.state.inner;
+  if (id === "home" && inner) { history.back(); return; }
+  try { history[inner ? "replaceState" : "pushState"]({ inner: id !== "home" }, "", "#" + id); } catch (e) {}
+  show(id, true);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  goTo(a.getAttribute("href").slice(1));
+});
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => goTo(t.dataset.tab)));
+
+function goFullscreen() {
+  if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+  const el = document.documentElement;
+  if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+}
+window.addEventListener("popstate", e => {
+  const cartOpen = $("cartSheet").classList.contains("open");
+  if ($("guestSheet").classList.contains("open")) {
+    closeGuest();
+    if (cartOpen) { history.pushState({ ...history.state, sheet: true }, ""); return; }
+  }
+  $("cartSheet").classList.remove("open");
+  const id = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  if (id !== current) show(id, !e.hasUAVisualTransition);   // при жесте «назад» на iPhone анимацию уже показал сам телефон
+});
+if (history.state && history.state.sheet) history.replaceState({ inner: history.state.inner }, "");
+
+// Язык: выбранный раньше, иначе язык телефона, иначе английский для иностранцев
+let savedLang = "";
+try { savedLang = localStorage.getItem(STORE_LANG); } catch (e) {}
+const phoneLangs = (navigator.languages || [navigator.language || "uz"]).map(l => l.slice(0, 2).toLowerCase());
+setLang(UI[savedLang] ? savedLang : phoneLangs.find(l => UI[l]) || "en");
+show(current);
+$("fsBtn").hidden = !document.fullscreenEnabled;     // на iPhone полного экрана нет, кнопку не показываем
+if (document.fonts) document.fonts.ready.then(() => { moveDrop(); moveTab(); });
+window.addEventListener("resize", () => { moveDrop(); moveTab(); });
+
+// ---------- Шторки: закрываются смахиванием вниз, нажатием мимо и клавишей Esc ----------
+const closeSheet = s => s.id === "cartSheet" ? toggleCart(false) : closeGuest();
+document.querySelectorAll(".sheet").forEach(s => {
+  const card = s.querySelector(".sheet-card"), grab = s.querySelector(".grab");
+  let y0 = null;
+  s.addEventListener("click", e => { if (e.target === s) closeSheet(s); });
+  grab.addEventListener("pointerdown", e => { y0 = e.clientY; grab.setPointerCapture(e.pointerId); card.style.transition = "none"; });
+  grab.addEventListener("pointermove", e => { if (y0 !== null) card.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
+  const end = e => {
+    if (y0 === null) return;
+    const far = e.clientY - y0 > 80;
+    y0 = null;
+    card.style.transition = "";
+    void card.offsetWidth;
+    card.style.transform = "";
+    if (far && e.type === "pointerup") closeSheet(s);
+  };
+  grab.addEventListener("pointerup", end);
+  grab.addEventListener("pointercancel", end);
+});
+$("guestNum").addEventListener("keydown", e => { if (e.key === "Enter") confirmGuest(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if ($("guestSheet").classList.contains("open")) closeGuest();
+  else if ($("cartSheet").classList.contains("open")) toggleCart(false);
+  else toggleLangMenu(false);
+});
+
+// ---------- Жидкое стекло: край плавающих кнопок преломляет фон, как линза ----------
+// Работает в Chrome и Edge на компьютере; в Safari остаётся размытое стекло, на телефонах — лёгкое нарисованное.
+(function lens() {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;      // на телефонах линза слишком тяжёлая
+  const chromium = navigator.userAgentData && navigator.userAgentData.brands.some(b => b.brand === "Chromium");
+  if (!chromium || CALM || (navigator.deviceMemory || 8) < 4 || !window.ResizeObserver) return;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("style", "position:absolute;width:0;height:0");
+  svg.setAttribute("aria-hidden", "true");
+  document.body.append(svg);
+  const filters = new Map();
+  const ro = new ResizeObserver(list => list.forEach(({ target: el }) => {
+    const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+    if (!w || !h) return;
+    const f = filters.get(el), size = w + "x" + h;
+    if (f.size === size) return;
+    f.size = size;
+    const r = h / 2, e = Math.min(9, h / 5);
+    // Карта смещения: красный — по горизонтали, синий — по вертикали, серый центр не искажает
+    const map = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="x"><stop stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient><linearGradient id="y" x2="0" y2="1"><stop stop-color="#000"/><stop offset="1" stop-color="#00f"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="${e / 2}"/></filter></defs><rect width="${w}" height="${h}" fill="url(#x)"/><rect width="${w}" height="${h}" fill="url(#y)" style="mix-blend-mode:screen"/><rect x="${e}" y="${e}" width="${w - 2 * e}" height="${h - 2 * e}" rx="${r - e}" fill="#800080" filter="url(#b)"/></svg>`;
+    const id = f.id + "-" + (f.n = (f.n || 0) + 1);
+    f.node && f.node.remove();
+    svg.insertAdjacentHTML("beforeend", `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,${encodeURIComponent(map)}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="-46" xChannelSelector="R" yChannelSelector="B"/></filter>`);
+    f.node = svg.lastElementChild;
+    el.style.backdropFilter = `blur(5px) url(#${id}) saturate(180%)`;
+  }));
+  document.querySelectorAll("[data-lens]").forEach((el, i) => { filters.set(el, { id: "lens" + i }); ro.observe(el); });
+})();
+
+// Новогодний декор: гирлянда
+const garland = document.getElementById("garland");
+const bulbColors = ["#e74c3c", "#f5c542", "#2ecc71", "#3498db", "#e84393"];
+garland.innerHTML = [0, 1].map(g => `<span>${Array.from({ length: 18 }, (_, i) => {
+  const c = bulbColors[i % bulbColors.length];
+  return `<i class="bulb${i % 2 === g ? "" : " no"}" style="color:${c};background:${c}"></i>`;
+}).join("")}</span>`).join("");
+
+
+// ---------- Игра от третьего лица: гость спешит на ужин, персонал догоняет ----------
+const gameEl = document.getElementById("gameSheet");
+const gameCanvas = document.getElementById("gameCanvas");
+const gctx = gameCanvas.getContext("2d");
+const P = 9;                                  // расстояние от камеры до гостя
+let W = 390, H = 844, HZ = 300, KG = 0, KX = 0, KH = 0, CX = 195, glowSprite = null;
+
+// Физика. Единицы: u — условные единицы мира, s — секунды. Не зависит от частоты кадров.
+const C = {
+  JUMP_V: 10.2,        // начальная скорость прыжка (u/s), высота около 2.3u
+  G_UP: 22,            // гравитация при подъёме, пока держим кнопку
+  G_CUT: 70,           // гравитация, если отпустили кнопку (короткий прыжок)
+  G_FALL: 36,          // гравитация при падении (быстрее, чем подъём — прыжок «не плывёт»)
+  HANG_V: 2.2,         // около верхней точки прыжка
+  HANG_K: 0.55,        // коэффициент «зависания» в верхней точке
+  COYOTE: 0.1,         // можно прыгнуть ещё 0.1 s после схода с края
+  BUFFER: 0.12,        // нажатие за 0.12 s до приземления тоже сработает
+  SLIDE_T: 0.7,        // длительность скольжения/приседания
+  FAST_FALL: -16,      // скорость падения при «приседе» в воздухе
+  BODY_STAND: 1.9, BODY_SLIDE: 0.9,
+  SPEED0: 6, SPEED_MAX: 14, SPEED_RAMP: 0.012,
+  LANE_RATE: 14,       // скорость смены ряда
+  STAFF_RATE: 3,       // насколько персонал отстаёт по рядам
+  GAP_MAX: 2.5, GAP_HIT: 0.9, GAP_REGEN: 0.25,
+  SPAWN_MIN: 6.5, SPAWN_RAND: 4,
+};
+const G = { state: "idle", lane: 0, laneX: 0, staffLane: 0, y: 0, vy: 0, ground: true, coyote: 0,
+  buffer: 0, holding: false, slideT: 0, obs: [], dist: 0, gap: C.GAP_MAX, score: 0, best: 0,
+  shake: 0, flash: 0, dust: [], spawnD: 2, squash: 0, last: 0, raf: 0, frame: 0, drawList: [] };
+
+function layout() {
+  W = window.innerWidth; H = window.innerHeight;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);      // ограничиваем для скорости на телефонах
+  gameCanvas.width = Math.round(W * dpr);
+  gameCanvas.height = Math.round(H * dpr);
+  gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  HZ = H * 0.34;
+  KG = (H * 0.74 - HZ) * P;     // линия пола
+  KX = W * 0.26 * P;            // ширина полосы
+  KH = H * 0.1 * P;             // высота в условных единицах
+  CX = W / 2;
+  if (!glowSprite) {            // свечение рисуем один раз и потом только масштабируем
+    glowSprite = document.createElement("canvas");
+    glowSprite.width = glowSprite.height = 64;
+    const g = glowSprite.getContext("2d");
+    const rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    rg.addColorStop(0, "rgba(255,214,120,1)"); rg.addColorStop(0.35, "rgba(245,197,66,.4)"); rg.addColorStop(1, "rgba(245,197,66,0)");
+    g.fillStyle = rg; g.fillRect(0, 0, 64, 64);
+  }
+}
+const gy = d => HZ + KG / d;
+const px = (lane, d) => CX + lane * KX / d;
+const py = (h, d) => gy(d) - h * KH / d;
+const sc = d => P / d;
+
+function reset() {
+  Object.assign(G, { lane: 0, laneX: 0, staffLane: 0, y: 0, vy: 0, ground: true, coyote: 0, buffer: 0, slideT: 0,
+    obs: [], dist: 0, gap: C.GAP_MAX, score: 0, shake: 0, flash: 0, dust: [], spawnD: 2, squash: 0 });
+}
+const KINDS = [
+  { kind: "case", h: 1.0, col: ["#a0592f", "#6b3619"] },
+  { kind: "cart", h: 1.4, col: ["#9aa3b5", "#5d6577"] },
+  { kind: "plant", h: 1.6, col: ["#3f9d63", "#1f5c38"] },
+  { kind: "bench", h: 0.8, col: ["#8b5a2b", "#523318"] },
+];
+function addGround(lane) {
+  const k = KINDS[Math.floor(Math.random() * KINDS.length)];
+  G.obs.push({ lane, d: 80, w: 0.8, bottom: 0, top: k.h, kind: k.kind, col: k.col, hit: false });
+}
+function addBar(lane) {
+  G.obs.push({ lane, d: 80, w: 0.8, bottom: 1.25, top: 2.25, kind: "bar", col: ["#c9a14a", "#7a5a1e"], hit: false });
+}
+// Узоры препятствий. Всегда есть свободный ряд или возможность пригнуться.
+function spawnPattern() {
+  const r = Math.random();
+  const lanes = [-1, 0, 1].sort(() => Math.random() - 0.5);
+  if (r < 0.55) { addGround(lanes[0]); if (Math.random() < 0.35) addGround(lanes[1]); }
+  else if (r < 0.8) addBar(lanes[0]);
+  else { addBar(-1); addBar(0); addBar(1); }     // перекладина на всю ширину: пригнуться
+}
+function rr(x, y, w, h, r) { gctx.beginPath(); gctx.roundRect(x, y, w, h, r); }
+
+function drawRoad() {
+  const floor = gctx.createLinearGradient(0, HZ, 0, H);
+  floor.addColorStop(0, "#1b2750"); floor.addColorStop(1, "#070b18");
+  gctx.fillStyle = floor; gctx.fillRect(0, HZ, W, H - HZ);
+  gctx.beginPath();
+  gctx.moveTo(px(-1.6, 1.2), gy(1.2)); gctx.lineTo(px(1.6, 1.2), gy(1.2));
+  gctx.lineTo(px(1.6, 300), gy(300)); gctx.lineTo(px(-1.6, 300), gy(300)); gctx.closePath();
+  gctx.fillStyle = "rgba(120,30,30,.35)"; gctx.fill();
+  gctx.strokeStyle = "rgba(227,178,98,.45)"; gctx.lineWidth = 2; gctx.beginPath();
+  [-1.6, -0.5, 0.5, 1.6].forEach(l => { gctx.moveTo(px(l, 1.2), gy(1.2)); gctx.lineTo(px(l, 300), gy(300)); });
+  gctx.stroke();
+  const off = G.dist % 2;
+  gctx.strokeStyle = "rgba(246,236,216,.12)"; gctx.lineWidth = 1.5; gctx.beginPath();
+  for (let k = 0; k < 40; k++) {
+    const d = 1.2 + k * 2 - off;
+    if (d < 1.2) continue;
+    gctx.moveTo(px(-2.2, d), gy(d)); gctx.lineTo(px(2.2, d), gy(d));
+  }
+  gctx.stroke();
+}
+function drawLamps() {
+  const step = 10, off = G.dist % step;
+  gctx.fillStyle = "rgba(246,236,216,.10)";
+  for (let k = 0; k < 14; k++) {
+    const d = 2 + k * step - off;
+    if (d < 1.5) continue;
+    const s = sc(d);
+    [-1, 1].forEach(side => {
+      const x = px(side * 3.1, d), base = gy(d), top = py(4.2, d), wpx = 0.5 * KX / d;
+      gctx.fillRect(x - wpx / 2, top, wpx, base - top);
+      const r = Math.max(8, 70 * s / 3) * 1.2;
+      gctx.globalAlpha = 0.9;
+      gctx.drawImage(glowSprite, x - r * 2.2, top - r * 2.2, r * 4.4, r * 4.4);
+      gctx.globalAlpha = 1;
+    });
+  }
+}
+function drawBox(o) {
+  const d = o.d, d2 = o.d + 1;
+  const xl = px(o.lane - o.w / 2, d), xr = px(o.lane + o.w / 2, d);
+  const xl2 = px(o.lane - o.w / 2, d2), xr2 = px(o.lane + o.w / 2, d2);
+  const yb = py(o.bottom, d), yt = py(o.top, d), yt2 = py(o.top, d2), yb2 = py(o.bottom, d2);
+  if (o.bottom === 0) {
+    gctx.fillStyle = "rgba(0,0,0,.35)";
+    gctx.beginPath(); gctx.ellipse((xl + xr) / 2, yb + 2, (xr - xl) * 0.7, 6 * sc(d), 0, 0, Math.PI * 2); gctx.fill();
+  }
+  gctx.fillStyle = o.col[1];                                   // боковая грань
+  gctx.beginPath(); gctx.moveTo(xr, yb); gctx.lineTo(xr, yt); gctx.lineTo(xr2, yt2); gctx.lineTo(xr2, yb2); gctx.closePath(); gctx.fill();
+  gctx.fillStyle = o.col[0];                                   // верхняя грань
+  gctx.beginPath(); gctx.moveTo(xl, yt); gctx.lineTo(xr, yt); gctx.lineTo(xr2, yt2); gctx.lineTo(xl2, yt2); gctx.closePath(); gctx.fill();
+  const g = gctx.createLinearGradient(xl, yt, xr, yb);          // лицевая грань
+  g.addColorStop(0, o.col[0]); g.addColorStop(1, o.col[1]);
+  gctx.fillStyle = g; gctx.fillRect(xl, yt, xr - xl, yb - yt);
+  gctx.strokeStyle = "rgba(246,236,216,.25)"; gctx.lineWidth = 2; gctx.strokeRect(xl, yt, xr - xl, yb - yt);
+  if (o.kind === "case") {
+    gctx.strokeStyle = "rgba(227,178,98,.7)"; gctx.beginPath(); gctx.moveTo(xl + 6, yt + 10 * sc(d)); gctx.lineTo(xr - 6, yt + 10 * sc(d)); gctx.stroke();
+  }
+  if (o.kind === "plant") { gctx.fillStyle = "#c2623a"; gctx.fillRect(xl + 4, yb - (yb - yt) * 0.25, xr - xl - 8, (yb - yt) * 0.25); }
+  if (o.kind === "bar") { gctx.fillStyle = "rgba(255,240,190,.5)"; gctx.fillRect(xl + 4, yt + 4, xr - xl - 8, 4); }
+}
+function drawShadow(x, y, s, alpha) {
+  gctx.fillStyle = `rgba(0,0,0,${alpha})`;
+  gctx.beginPath(); gctx.ellipse(x, y, 30 * s, 8 * s, 0, 0, Math.PI * 2); gctx.fill();
+}
+function drawRunner(x, footY, s, staff, airborne, sliding, squash) {
+  const a = airborne ? 0.25 : Math.sin(G.frame * 0.42);
+  const coat = staff ? "#1a2b57" : "#c2623a";
+  gctx.save();
+  gctx.translate(x, footY);
+  gctx.scale(s * (1 - squash * 0.08), s * (1 + squash * 0.1) * (sliding ? 0.55 : 1));
+  gctx.lineCap = "round";
+  gctx.strokeStyle = staff ? "#070d1c" : "#4a2416"; gctx.lineWidth = 15;
+  const footL = airborne ? -22 : -2;
+  gctx.beginPath(); gctx.moveTo(-12, -78); gctx.lineTo(-12 + a * 24, footL); gctx.stroke();
+  gctx.beginPath(); gctx.moveTo(12, -78); gctx.lineTo(12 - a * 24, footL); gctx.stroke();
+  gctx.fillStyle = "#0b0b10";
+  gctx.beginPath(); gctx.ellipse(-12 + a * 24, footL + 2, 9, 5, 0, 0, Math.PI * 2); gctx.fill();
+  gctx.beginPath(); gctx.ellipse(12 - a * 24, footL + 2, 9, 5, 0, 0, Math.PI * 2); gctx.fill();
+  gctx.strokeStyle = coat; gctx.lineWidth = 12;
+  gctx.beginPath(); gctx.moveTo(-26, -138); gctx.lineTo(-32 - a * 16, -94); gctx.stroke();
+  if (staff) {
+    gctx.beginPath(); gctx.moveTo(26, -138); gctx.lineTo(44, -104); gctx.stroke();
+    gctx.fillStyle = "#e3b262"; gctx.beginPath(); gctx.ellipse(50, -110, 18, 5, 0.25, 0, Math.PI * 2); gctx.fill();
+  } else {
+    gctx.beginPath(); gctx.moveTo(26, -138); gctx.lineTo(32 + a * 16, -94); gctx.stroke();
+    gctx.fillStyle = "#2fb3a8"; rr(30, -96, 26, 34, 5); gctx.fill();
+    gctx.strokeStyle = "#1c7f77"; gctx.lineWidth = 3; gctx.beginPath(); gctx.moveTo(38, -96); gctx.lineTo(48, -96); gctx.stroke();
+  }
+  const bodyG = gctx.createLinearGradient(-28, 0, 28, 0);
+  bodyG.addColorStop(0, staff ? "#0b1224" : "#7a3520"); bodyG.addColorStop(0.5, coat); bodyG.addColorStop(1, staff ? "#0b1224" : "#7a3520");
+  gctx.fillStyle = bodyG; rr(-28, -154, 56, 96, 18); gctx.fill();
+  if (staff) {
+    gctx.fillStyle = "#e3b262";
+    [-120, -104, -88].forEach(y => { gctx.beginPath(); gctx.arc(0, y, 2.5, 0, Math.PI * 2); gctx.fill(); });
+  } else {
+    gctx.strokeStyle = "rgba(246,236,216,.35)"; gctx.lineWidth = 4; gctx.beginPath(); gctx.moveTo(-18, -146); gctx.lineTo(-18, -70); gctx.stroke();
+  }
+  gctx.fillStyle = "#e8c9a0"; gctx.beginPath(); gctx.arc(0, -174, 22, 0, Math.PI * 2); gctx.fill();
+  gctx.fillStyle = "#2a1d14"; gctx.beginPath(); gctx.arc(0, -176, 22, Math.PI * 0.9, Math.PI * 2.1); gctx.fill();
+  if (staff) {
+    gctx.fillStyle = "#1a2b57"; rr(-24, -200, 48, 14, 6); gctx.fill();
+    gctx.fillStyle = "#e3b262"; gctx.fillRect(-24, -190, 48, 4);
+  }
+  gctx.restore();
+}
+function drawHUD() {
+  const x = 18;
+  gctx.fillStyle = "#e3b262"; gctx.font = "700 30px 'Cormorant Garamond', Georgia, serif";
+  gctx.fillText(`${ui("gScore")} ${G.score}`, x, 42);
+  gctx.fillStyle = "#f6ecd8"; gctx.font = "600 15px Manrope, sans-serif";
+  gctx.fillText(`${ui("gBest")} ${G.best}`, x, 64);
+  gctx.fillText(ui("gStaff"), x, 92);
+  const w = Math.min(200, W * 0.45), danger = G.gap / C.GAP_MAX;
+  gctx.fillStyle = "rgba(246,236,216,.15)"; rr(x, 100, w, 8, 4); gctx.fill();
+  gctx.fillStyle = danger < 0.35 ? "#e74c3c" : "#e3b262";
+  rr(x, 100, Math.max(0, w * danger), 8, 4); gctx.fill();
+}
+function centerText(t) {
+  gctx.fillStyle = "rgba(10,16,34,.6)"; rr(W / 2 - 200, H * 0.42 - 36, 400, 72, 20); gctx.fill();
+  gctx.fillStyle = "#f6ecd8"; gctx.font = "600 26px 'Cormorant Garamond', Georgia, serif";
+  gctx.textAlign = "center"; gctx.fillText(t, W / 2, H * 0.42 + 8); gctx.textAlign = "left";
+}
+function drawFrame() {
+  gctx.save();
+  if (G.shake > 0) gctx.translate((Math.random() - 0.5) * G.shake, (Math.random() - 0.5) * G.shake);
+  const sky = gctx.createLinearGradient(0, 0, 0, HZ);
+  sky.addColorStop(0, "#070b18"); sky.addColorStop(1, "#243466");
+  gctx.fillStyle = sky; gctx.fillRect(-20, -20, W + 40, HZ + 20);
+  drawRoad();
+  drawLamps();
+  G.dust.forEach(d => { gctx.fillStyle = `rgba(246,236,216,${d.life / 30 * 0.5})`; gctx.beginPath(); gctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); gctx.fill(); });
+  // тень гостя на полу (уменьшается, когда он в воздухе)
+  const air = 1 - Math.min(1, G.y / 2.3);
+  drawShadow(px(G.laneX, P), gy(P) + 2, sc(P), 0.4 * air);
+  // предметы от дальних к ближним
+  const list = G.drawList; list.length = 0;
+  G.obs.forEach(o => list.push(o));
+  list.push({ d: P - G.gap, staff: true });
+  list.push({ d: P, player: true });
+  list.sort((a, b) => b.d - a.d);
+  for (const it of list) {
+    if (it.player) {
+      drawRunner(px(G.laneX, P), py(G.y, P), H * 0.2 / 200, false, !G.ground, G.slideT > 0, G.squash);
+    } else if (it.staff) {
+      const d = P - G.gap;
+      drawShadow(px(G.staffLane, d), gy(d) + 2, sc(d) * (H * 0.2 / 200), 0.4);
+      drawRunner(px(G.staffLane, d), gy(d), sc(d) * H * 0.2 / 200, true, false, false, 0);
+    } else drawBox(it);
+  }
+  const fog = gctx.createLinearGradient(0, HZ - 10, 0, HZ + H * 0.12);
+  fog.addColorStop(0, "rgba(16,26,51,.85)"); fog.addColorStop(1, "rgba(16,26,51,0)");
+  gctx.fillStyle = fog; gctx.fillRect(-20, HZ - 10, W + 40, H * 0.12 + 10);
+  gctx.restore();
+  if (G.flash > 0) { gctx.fillStyle = `rgba(231,76,60,${G.flash / 24 * 0.3})`; gctx.fillRect(0, 0, W, H); }
+  const vig = gctx.createRadialGradient(CX, H * 0.5, H * 0.3, CX, H * 0.5, H * 0.85);
+  vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(1, "rgba(0,0,0,.55)");
+  gctx.fillStyle = vig; gctx.fillRect(0, 0, W, H);
+  drawHUD();
+  if (G.state === "idle") centerText(ui("gStart"));
+  if (G.state === "over") centerText(`${ui("gOver")} ${G.score}`);
+}
+function update(dt) {
+  const sp = Math.min(C.SPEED_MAX, C.SPEED0 + G.dist * C.SPEED_RAMP);
+  G.dist += sp * dt;
+  G.laneX += (G.lane - G.laneX) * Math.min(1, dt * C.LANE_RATE);
+  G.staffLane += (G.laneX - G.staffLane) * Math.min(1, dt * C.STAFF_RATE);
+  // таймеры
+  if (G.ground) G.coyote = C.COYOTE; else G.coyote -= dt;
+  if (G.buffer > 0) G.buffer -= dt;
+  if (G.slideT > 0) G.slideT -= dt;
+  if (G.squash !== 0) G.squash *= Math.pow(0.001, dt);
+  // прыжок: буфер нажатия + койот-тайм, нельзя прыгать во время приседа
+  if (G.buffer > 0 && G.coyote > 0 && G.slideT <= 0) {
+    G.vy = C.JUMP_V; G.ground = false; G.coyote = 0; G.buffer = 0; G.squash = -1;
+  }
+  // гравитация: зависание в вершине, короткий прыжок при отпускании, быстрое падение
+  if (!G.ground) {
+    let g;
+    if (G.vy > 0) {
+      if (!G.holding) g = C.G_CUT;
+      else g = Math.abs(G.vy) < C.HANG_V ? C.G_UP * C.HANG_K : C.G_UP;
+    } else g = C.G_FALL;
+    G.vy -= g * dt;
+    G.y += G.vy * dt;
+    if (G.slideT > 0 && G.vy < C.FAST_FALL) G.vy = C.FAST_FALL;
+    if (G.y <= 0) {
+      G.y = 0; G.vy = 0; G.ground = true; G.squash = 1;
+      for (let i = 0; i < 6; i++) G.dust.push({ x: px(G.laneX, P) + (Math.random() - 0.5) * 40, y: gy(P) - 4, vx: (Math.random() - 0.5) * 2, vy: -Math.random() * 1.5, life: 26, r: 3 + Math.random() * 2 });
+    }
+  }
+  // пыль из-под ног при беге (ограничена, чтобы не тормозить)
+  if (G.ground && G.dust.length < 60 && (G.frame % 6) === 0) G.dust.push({ x: px(G.laneX, P) + (Math.random() - 0.5) * 30, y: gy(P) - 2, vx: 0, vy: -0.6, life: 22, r: 3 });
+  for (let i = G.dust.length - 1; i >= 0; i--) { const d = G.dust[i]; d.x += d.vx; d.y += d.vy; if (--d.life <= 0) G.dust.splice(i, 1); }
+  // препятствия
+  G.spawnD -= sp * dt;
+  if (G.spawnD <= 0) { spawnPattern(); G.spawnD = C.SPAWN_MIN + Math.random() * C.SPAWN_RAND; }
+  for (let i = G.obs.length - 1; i >= 0; i--) { const o = G.obs[i]; o.d -= sp * dt; if (o.d < -1) G.obs.splice(i, 1); }
+  // столкновения: по ряду, по глубине и по высоте тела (стоя или пригнувшись)
+  const body = G.slideT > 0 ? C.BODY_SLIDE : C.BODY_STAND;
+  for (const o of G.obs) {
+    if (o.hit) continue;
+    if (Math.abs(o.lane - G.laneX) >= 0.55) continue;
+    if (!(o.d < P + 0.4 && o.d + 1 > P - 0.4)) continue;
+    const hitV = o.bottom === 0 ? G.y < o.top - 0.15 : (G.y < o.top && G.y + body > o.bottom);
+    if (hitV) { o.hit = true; G.gap -= C.GAP_HIT; G.shake = 14; G.flash = 24; }
+  }
+  G.gap = Math.min(C.GAP_MAX, G.gap + C.GAP_REGEN * dt);
+  G.score = Math.floor(G.dist * 10);
+  if (G.shake > 0) G.shake = Math.max(0, G.shake - 60 * dt);
+  if (G.flash > 0) G.flash = Math.max(0, G.flash - 60 * dt);
+  if (G.gap <= 0) gameOver();
+}
+function frame(t) {
+  if (G.state !== "play") return;
+  const dt = Math.min(0.05, (t - G.last) / 1000);
+  G.last = t;
+  G.frame++;
+  // несколько маленьких шагов физики — стабильнее на любой частоте кадров
+  const steps = Math.ceil(dt / (1 / 120));
+  for (let i = 0; i < steps && G.state === "play"; i++) update(dt / steps);
+  if (G.state === "play") { drawFrame(); G.raf = requestAnimationFrame(frame); }
+}
+function gameOver() { G.state = "over"; G.best = Math.max(G.best, G.score); drawFrame(); }
+function startGame() {
+  cancelAnimationFrame(G.raf);
+  reset();
+  G.state = "play";
+  G.last = performance.now();
+  G.raf = requestAnimationFrame(frame);
+}
+function jumpDown() { G.holding = true; G.buffer = C.BUFFER; if (G.state !== "play") startGame(); }
+function jumpUp() { G.holding = false; }
+function slide() {
+  if (G.state !== "play") { startGame(); return; }
+  if (G.ground) G.slideT = C.SLIDE_T;
+  else G.vy = Math.min(G.vy, C.FAST_FALL);
+}
+function changeLane(d) {
+  if (G.state !== "play") { startGame(); return; }
+  G.lane = Math.max(-1, Math.min(1, G.lane + d));
+}
+function openGame(unlocked) {
+  document.getElementById("gameTitle").textContent = ui("gTitle");
+  document.getElementById("gameHint").textContent = ui("gTitle") + ". " + (unlocked ? ui("gUnlock") + " · " : "") + ui("gHint");
+  gameEl.classList.add("open");
+  document.body.style.overflow = "hidden";
+  G.state = "idle";
+  layout(); reset(); drawFrame();
+  try { if (gameEl.requestFullscreen) gameEl.requestFullscreen().catch(() => {}); } catch (e) {}
+}
+function closeGame() {
+  cancelAnimationFrame(G.raf);
+  if (G.state === "play") G.state = "idle";
+  G.holding = false;
+  gameEl.classList.remove("open");
+  document.body.style.overflow = "";
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+window.addEventListener("resize", () => { if (gameEl.classList.contains("open")) { layout(); drawFrame(); } });
+
+// Управление: клавиатура, свайпы (влево/вправо — ряд, вверх — прыжок, вниз — пригнуться), нажатие — прыжок
+let ptr = null;
+gameEl.addEventListener("pointerdown", e => {
+  if (e.target.closest("button")) return;
+  e.preventDefault();
+  ptr = { x: e.clientX, y: e.clientY };
+  jumpDown();
+});
+window.addEventListener("pointerup", e => {
+  if (!gameEl.classList.contains("open")) { ptr = null; return; }
+  if (!ptr) { jumpUp(); return; }
+  const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y;
+  ptr = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { changeLane(dx > 0 ? 1 : -1); jumpUp(); }
+  else if (dy > 40) { slide(); jumpUp(); }
+  else if (dy < -40) { setTimeout(jumpUp, 180); }   // свайп вверх — прыжок среднего размера
+  else jumpUp();                                    // короткое нажатие — короткий прыжок
+});
+document.addEventListener("keydown", e => {
+  if (!gameEl.classList.contains("open")) return;
+  if (e.repeat && (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW")) return;
+  if (e.code === "ArrowLeft" || e.code === "KeyA") { e.preventDefault(); changeLane(-1); }
+  else if (e.code === "ArrowRight" || e.code === "KeyD") { e.preventDefault(); changeLane(1); }
+  else if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") { e.preventDefault(); jumpDown(); }
+  else if (e.code === "ArrowDown" || e.code === "KeyS") { e.preventDefault(); slide(); }
+  else if (e.code === "Escape") closeGame();
+});
+document.addEventListener("keyup", e => { if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") jumpUp(); });
+// Игра открывается, когда все буквы названия нажаты по порядку
+let seqPos = 0;
+
+// Анимация букв заголовка при нажатии
+const brandTitle = document.querySelector(".brand h1");
+brandTitle.innerHTML = [...brandTitle.textContent].map(ch => ch === " " ? " " : `<span class="ltr">${ch}</span>`).join("");
+brandTitle.addEventListener("click", e => {
+  const l = e.target.closest(".ltr");
+  if (!l) return;
+  const letters = [...brandTitle.querySelectorAll(".ltr")];
+  const idx = letters.indexOf(l);
+  if (idx === seqPos) {
+    seqPos++;
+    if (seqPos === letters.length) { seqPos = 0; openGame(true); }
+  } else {
+    seqPos = idx === 0 ? 1 : 0;
+  }
+  l.classList.remove("hop");
+  void l.offsetWidth;
+  l.classList.add("hop");
+});
+
+const splash = $("splash");
+splash.addEventListener("click", afterSplash);
+setTimeout(afterSplash, guest.place ? 500 : 1100);   // постоянному гостю заставка короче
+</script>
+</body>
+</html>

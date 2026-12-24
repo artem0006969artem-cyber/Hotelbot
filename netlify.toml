@@ -1,0 +1,33 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Шрифты и библиотека QR хранятся в кэше браузера: повторное открытие почти мгновенное
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/qrcode.min.js"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Служебные файлы не показываем посетителям
+[[redirects]]
+  from = "/netlify/*"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/README.md"
+  to = "/"
+  status = 302
+  force = true

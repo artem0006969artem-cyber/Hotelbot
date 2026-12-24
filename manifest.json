@@ -1,0 +1,12 @@
+{
+  "name": "Asia Tashkent Hotel — Меню",
+  "short_name": "Asia Tashkent",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#101a33",
+  "theme_color": "#101a33",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
