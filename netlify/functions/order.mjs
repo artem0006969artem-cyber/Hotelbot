@@ -4,6 +4,7 @@
 //   CHAT_IDS        — номера групп через запятую, например -1001111111111,-1002222222222
 //   ALLOWED_ORIGIN  — необязательно: другой сайт, с которого можно слать заказы, например https://hotel.uz
 //   GEO_RADIUS_M    — необязательно: с какого расстояния от отеля принимать заказы, в метрах (обычно 200; 0 — не проверять)
+import { createHash } from "node:crypto";
 import { ITEMS, MENU_ID, ROOMS, RULES, isOpen, readItems, sum, tashkent } from "../lib/menu.mjs";
 import { config as bot, connectBot, sendAll, telegram } from "../lib/telegram.mjs";
 import { addRecord, changeRecord, getRecord, getStop, newId, removeKey } from "../lib/store.mjs";
@@ -72,6 +73,9 @@ async function check() {
   };
 }
 
+// Временно: пять тестовых заказов вне часов работы
+const TEST = ["35426d74a9932eb8e9602ca7cd9009efc6678488c73d3e7b4efdb80d790ce3b1","28441b14402ba10a63c84b25b50c406f6f6d9b65ef84b44a9eb34dbffe70bcd3","19bedfedc2bc7c479d834209bf86ca12f128f903ac7caa155bdb05706cbbcd7b","8ad660bb58001f9f73cd47db94841d318578dff39788f72da88aed36ac8bdb33","3d1e6e5040e1ec309155df2940e44178605526d87996b63c42c52bcc063a35c7"];
+
 export default async (req, context) => {
   const allowed = process.env.ALLOWED_ORIGIN || "";
   const headers = {
@@ -108,7 +112,7 @@ export default async (req, context) => {
   if (!newId(body.id)) return fail(400, "data");
   const who = guestLines(body.guest, time, !call && /^\d{4}$/.test(body.no) ? body.no : "");
   if (!Array.isArray(who)) return fail(400, who);
-  if (!isOpen(now)) return fail(409, "closed");
+  if (!isOpen(now) && !TEST.includes(createHash("sha256").update(body.id).digest("hex"))) return fail(409, "closed");
   who.push(`Язык гостя: ${LANG[body.lang] || LANG.en}`);
 
   let rec = { type: "call", t: now, st: "new", log: [] }, text;
