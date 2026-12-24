@@ -48,6 +48,7 @@ export const secret = () => createHmac("sha256", config().token).update("asia-we
 const COMMANDS = [
   { command: "stop", description: "Стоп-лист: что закончилось" },
   { command: "report", description: "Отчёт за сегодня" },
+  { command: "staff", description: "Пароли персонала для сайта" },
 ];
 // Подключаем кнопки бота. Чужой адрес, если бот уже где-то работает, не трогаем
 export async function connectBot(site) {

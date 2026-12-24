@@ -4,10 +4,13 @@
 //   CHAT_IDS        — номера групп через запятую, например -1001111111111,-1002222222222
 //   ALLOWED_ORIGIN  — необязательно: другой сайт, с которого можно слать заказы, например https://hotel.uz
 //   GEO_RADIUS_M    — необязательно: с какого расстояния от отеля принимать заказы, в метрах (обычно 200; 0 — не проверять)
-import { ITEMS, MENU_ID, ROOMS, RULES, isOpen, sum, tashkent } from "../lib/menu.mjs";
+import { ITEMS, MENU_ID, ROOMS, RULES, isOpen, readItems, sum, tashkent } from "../lib/menu.mjs";
 import { config as bot, connectBot, sendAll, telegram } from "../lib/telegram.mjs";
 import { addRecord, changeRecord, getRecord, getStop, newId, removeKey } from "../lib/store.mjs";
 import { buttonsFor } from "../lib/buttons.mjs";
+import { line, sameSite, tooMany } from "../lib/http.mjs";
+
+const MAX_PER_IP = 15, MAX_TOTAL = 60;   // заказов в минуту
 
 // Отель Asia Tashkent, Шота Руставели, 111
 const HOTEL = { lat: 41.26246, lon: 69.22915 };
@@ -29,23 +32,8 @@ function checkPlace(geo) {
   return d <= acc ? "geo" : "far";   // место слишком неточное, чтобы сказать, что гость далеко
 }
 
-// Ограничение частоты. Гости отеля часто сидят на одном Wi-Fi с общим адресом, поэтому запас большой.
-// Счётчик живёт в памяти одной копии функции: это защита от простого спама, а не от целевой атаки.
-const WINDOW_MS = 60 * 1000;
-const MAX_PER_IP = 15;
-const MAX_TOTAL = 60;
-const hits = new Map();
-function tooMany(key, max, now) {
-  const recent = (hits.get(key) || []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length >= max) { hits.set(key, recent); return true; }
-  recent.push(now);
-  hits.set(key, recent);
-  return false;
-}
-function hostOf(url) { try { return new URL(url).host; } catch { return ""; } }
-
 const LANG = { ru: "русский", en: "английский", uz: "узбекский", uk: "украинский", zh: "китайский", ja: "японский" };
-const line = (v, max) => String(v || "").replace(/[\p{C}\s]+/gu, " ").replace(/:\/\//g, " ").trim().slice(0, max);
+
 
 // Кто и где. null, если данные неполные или такой комнаты нет
 function guestLines(g, time, no) {
@@ -64,20 +52,6 @@ function deviceLines(device, agent) {
   const kind = /iPhone/.test(agent) ? "iPhone" : /iPad/.test(agent) ? "iPad" : /Android/.test(agent) ? "Android" : "компьютер";
   return ["", `Устройство: ${kind}, код ${id}`, `Заказов с него: ${Number.isInteger(n) && n > 0 && n < 100000 ? n : 1}`];
 }
-// Корзина: [["f1-1~2", 3], …] → позиции с ценами из меню
-function readItems(list) {
-  if (!Array.isArray(list) || !list.length || list.length > 60) return null;
-  const out = [];
-  for (const [k, q] of list) {
-    const [base, ex = ""] = String(k).split("~"), item = ITEMS.get(base);
-    if (!item || !item.price || !Number.isInteger(q) || q < 1) return null;
-    const without = ex ? ex.split(",").map((i) => item.ing[Number(i)]) : [];
-    if (without.some((x) => !x)) return null;
-    out.push({ item, q, without });
-  }
-  return out;
-}
-
 // Хранилище может быть недоступно: заказ всё равно должен дойти
 const safe = async (f, or) => { try { return await f(); } catch (e) { console.error("store", e); return or; } };
 
@@ -108,7 +82,6 @@ export default async (req, context) => {
   const json = (status, obj) => Response.json(obj, { status, headers });
   const fail = (status, error, more) => json(status, { ok: false, error, ...more });
   const url = new URL(req.url), now = Date.now();
-  if (hits.size > 1000) hits.clear();
 
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method === "GET") {
@@ -123,9 +96,7 @@ export default async (req, context) => {
   if (req.method !== "POST") return fail(405, "method");
 
   // Заказ принимаем только со своего сайта (браузер всегда присылает Origin для POST)
-  const origin = req.headers.get("origin") || "";
-  const own = [req.headers.get("host"), url.host, hostOf(process.env.URL || "")].filter(Boolean);
-  if (allowed !== "*" && !(allowed && origin === allowed) && !own.includes(hostOf(origin))) return fail(403, "origin");
+  if (!sameSite(req)) return fail(403, "origin");
 
   const raw = await req.text();
   if (raw.length > 10000) return fail(413, "too long");

@@ -1,14 +1,14 @@
-// Сюда Telegram присылает нажатия кнопок и команды из группы: /stop и /report
+// Сюда Telegram присылает нажатия кнопок и команды из группы: /stop, /report и /staff
 import { SECTIONS, ITEMS, tashkent } from "../lib/menu.mjs";
 import { config as bot, secret, telegram } from "../lib/telegram.mjs";
-import { changeRecord, getRecord, getStop, toggleStop } from "../lib/store.mjs";
+import { changeRecord, getRecord, getStaff, getStop, setStaff, toggleStop } from "../lib/store.mjs";
 import { report } from "../lib/report.mjs";
-import { buttonsFor } from "../lib/buttons.mjs";
+import { newPin, pinHash } from "../lib/staff.mjs";
+import { buttonsFor, showLog } from "../lib/buttons.mjs";
 
-const MARK = "\n\n———\n";   // всё после черты — ход заказа
 const LOG = { accept: "✅ Принял(а)", ready: "🍽 Готово, несёт", cancel: "❌ ОТМЕНЕН, отменил(а)", going: "🏃 Идёт к гостю" };
 // Какое нажатие из какого состояния возможно
-const FROM = { accept: ["new"], ready: ["accept"], cancel: ["new", "accept"], going: ["new"] };
+const FROM = { accept: ["new"], ready: ["accept"], cancel: ["new", "accept", "done"], going: ["new"] };
 
 async function orderButton(q, act, id) {
   const say = (text, show_alert) => telegram("answerCallbackQuery", { callback_query_id: q.id, text, show_alert });
@@ -26,12 +26,9 @@ async function orderButton(q, act, id) {
   if (!rec) return say("Заказ слишком старый", true);
   if (!done) await say("Уже отмечено:\n" + rec.log.at(-1), true);
   // Обновляем сообщение во всех группах, даже если нажали второй раз: вдруг прошлое обновление не дошло
-  const text = q.message.text.split(MARK)[0] + (rec.log.length ? MARK + rec.log.join("\n") : "");
   const all = rec.msgs.some((m) => m.chat === chat_id && m.msg === message_id) ? rec.msgs : [...rec.msgs, { chat: chat_id, msg: message_id }];
-  await Promise.all(all.map((m) => telegram("editMessageText", {
-    chat_id: m.chat, message_id: m.msg, text, link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: buttonsFor(rec, id) },
-  })));
-  if (done) await say("Готово, гость это увидит на сайте");
+  await showLog(rec, id, q.message.text, all);
+  if (done) await say(rec.by ? "Готово" : "Готово, гость это увидит на сайте");
 }
 
 // ---------- Стоп-лист ----------
@@ -69,6 +66,34 @@ async function stopButton(q, kind, arg) {
   await Promise.all([telegram("editMessageText", { ...at, ...view }), telegram("answerCallbackQuery", { callback_query_id: q.id, text: note })]);
 }
 
+// ---------- Пароли персонала для сайта ----------
+function staffView(all) {
+  const people = Object.entries(all);
+  return {
+    text: "Вход для персонала на сайте\n\n"
+      + (people.length ? "Пароль есть у:\n" + people.map(([, p]) => "• " + p.name).join("\n") : "Паролей пока ни у кого нет")
+      + "\n\nНажмите «Получить мой пароль»: его увидите только вы. Если нажать снова, пароль сменится.\n\n"
+      + "Как войти: внизу главной страницы сайта 5 раз быстро нажмите на «Asia Tashkent Hotel». Если сайт просит данные гостя, 5 раз нажмите на заголовок «Ваши данные».",
+    reply_markup: { inline_keyboard: [
+      [{ text: "🔑 Получить мой пароль", callback_data: "p:new" }],
+      ...people.map(([uid, p]) => [{ text: "🗑 Закрыть доступ: " + short(p.name), callback_data: "p:del:" + uid }]),
+    ] },
+  };
+}
+async function staffButton(q, act, uid) {
+  let all, note = "";
+  if (act === "new") {
+    const pin = newPin(), name = [q.from.first_name, q.from.last_name].filter(Boolean).join(" ").slice(0, 40) || "Персонал";
+    all = await setStaff(q.from.id, { name, hash: pinHash(pin) });
+    note = `Ваш пароль: ${pin.slice(0, 4)} ${pin.slice(4)}\n\nЗапишите его: второй раз он не покажется.`;
+  } else if (act === "del") {
+    all = await setStaff(uid, null);
+    note = "Доступ закрыт";
+  } else return;
+  await telegram("answerCallbackQuery", { callback_query_id: q.id, text: note, show_alert: true });
+  await telegram("editMessageText", { chat_id: q.message.chat.id, message_id: q.message.message_id, ...staffView(all) });
+}
+
 export default async (req) => {
   const { token, ids } = bot();
   if (req.method !== "POST" || !token || req.headers.get("x-telegram-bot-api-secret-token") !== secret()) return new Response("no", { status: 403 });
@@ -81,9 +106,11 @@ export default async (req) => {
       const [kind, a = "", id = ""] = String(q.data || "").split(":");
       if (kind === "o") await orderButton(q, a, id);
       else if (kind === "l" || kind === "s") await stopButton(q, kind, a);
+      else if (kind === "p") await staffButton(q, a, id);
     } else {
       const cmd = (/^\/(\w+)/.exec(msg.text || "") || [])[1];
       if (cmd === "stop") await telegram("sendMessage", { chat_id: msg.chat.id, ...stopHome(await getStop()) });
+      if (cmd === "staff") await telegram("sendMessage", { chat_id: msg.chat.id, ...staffView(await getStaff()) });
       if (cmd === "report") await telegram("sendMessage", { chat_id: msg.chat.id, text: await report() });
     }
   } catch (e) {

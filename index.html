@@ -150,6 +150,7 @@ summary::-webkit-details-marker{display:none}
 .item.out .sold{display:inline-block}.item.out .step,.item.out .item-body .pick-btn{display:none}.item.out .name,.item.out .price{opacity:.55}
 .sold-line{margin:2px 0 0}
 .note-box{display:block;margin-top:14px}.note-box textarea{display:block;margin-top:8px;resize:none;line-height:1.4}
+.staff-tap{-webkit-user-select:none;user-select:none;touch-action:manipulation}.staff-btn{display:block;margin:10px auto 0}.staff-btn[hidden]{display:none}
 .forget{margin-top:10px;text-align:center}
 .forget .link-btn{color:var(--muted)}
 .forget .link-btn.sure{color:#ffb4a4}
@@ -431,7 +432,8 @@ footer b{color:var(--gold);font-weight:600}
         <span>Instagram</span>
       </a>
     </div>
-    <footer><b>Asia Tashkent Hotel</b><br><span class="foot-note"></span></footer>
+    <footer><b class="staff-tap">Asia Tashkent Hotel</b><br><span class="foot-note"></span></footer>
+    <button type="button" class="link-btn staff-btn" id="staffBtn" onclick="openStaff()" hidden></button>
     <div class="forget"><button type="button" class="link-btn" id="forgetBtn" onclick="forgetMe()"></button></div>
   </div></div></section>
 
@@ -485,7 +487,7 @@ footer b{color:var(--gold);font-weight:600}
 <div id="guestSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="guestTitle">
   <div class="sheet-card"><div class="grab"></div><div class="sheet-in">
     <div class="gate-langs"><b>🌐 Til · Язык · Language</b><div id="gateLangs" role="group" aria-label="Language"></div></div>
-    <h2 id="guestTitle"></h2>
+    <h2 id="guestTitle" class="staff-tap"></h2>
     <p class="note" id="guestSub"></p>
     <input id="guestName" class="room-input" autocomplete="name" autocapitalize="words" maxlength="40" enterkeyhint="next">
     <input id="guestPhone" class="room-input" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" enterkeyhint="next">
@@ -1618,7 +1620,7 @@ function afterSplash() {
   if (splashDone) return;
   splashDone = true;
   $("splash").classList.add("hide");
-  if (!guestOk()) openGuest();
+  if (!guestOk() && $("staffBtn").hidden) openGuest();   // персоналу данные гостя не нужны
 }
 function escHTML(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 // Текст заказа для персонала — всегда на русском
@@ -2430,6 +2432,28 @@ brandTitle.addEventListener("click", e => {
   void l.offsetWidth;
   l.classList.add("hop");
 });
+
+// ---------- Вход персонала: 5 быстрых нажатий на название внизу или на «Ваши данные» ----------
+let staffTaps = [];
+document.querySelectorAll(".staff-tap").forEach(x => x.addEventListener("click", () => {
+  staffTaps = [...staffTaps.filter(t => Date.now() - t < 2500), Date.now()];
+  if (staffTaps.length >= 5) { staffTaps = []; openStaff(); }
+}));
+function openStaff() {
+  if (window.staffOpen) return staffOpen();
+  const x = document.createElement("script");   // гостям этот файл не загружается
+  x.src = "/assets/staff.js";
+  x.onload = () => staffOpen();
+  x.onerror = () => { x.remove(); toast(ui("sendFail")); };
+  document.head.append(x);
+}
+function staffButton() {
+  let me = null;
+  try { me = JSON.parse(localStorage.getItem("asia-staff")); } catch (e) {}
+  $("staffBtn").hidden = !me;
+  $("staffBtn").textContent = me ? "Персонал: " + me.name : "";
+}
+staffButton();
 
 refreshState().then(watch);
 const splash = $("splash");

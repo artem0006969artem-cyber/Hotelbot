@@ -44,3 +44,17 @@ export function isOpen(t) {
   return hour >= RULES.open && hour < RULES.close;
 }
 export const sum = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " сум";
+
+// Корзина: [["f1-1~2", 3], …] → позиции с ценами из меню
+export function readItems(list) {
+  if (!Array.isArray(list) || !list.length || list.length > 60) return null;
+  const out = [];
+  for (const [k, q] of list) {
+    const [base, ex = ""] = String(k).split("~"), item = ITEMS.get(base);
+    if (!item || !item.price || !Number.isInteger(q) || q < 1) return null;
+    const without = ex ? ex.split(",").map((i) => item.ing[Number(i)]) : [];
+    if (without.some((x) => !x)) return null;
+    out.push({ item, q, without });
+  }
+  return out;
+}

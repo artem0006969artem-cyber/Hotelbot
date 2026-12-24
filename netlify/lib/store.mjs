@@ -1,4 +1,4 @@
-// Хранилище Netlify Blobs: статусы заказов и стоп-лист. Имён и телефонов гостей здесь нет, они только в Telegram
+// Хранилище Netlify Blobs: статусы заказов, стоп-лист и пароли персонала (зашифрованные). Имён и телефонов гостей здесь нет, они только в Telegram
 import { getStore } from "@netlify/blobs";
 
 const store = () => getStore({ name: "hotel", consistency: "strong" });
@@ -31,15 +31,26 @@ export async function allRecords() {
 }
 export const removeKey = (key) => store().delete(key);
 
-export const getStop = async () => (await store().get("stop", { type: "json" })) || [];
-export async function toggleStop(key) {
+// Общие списки: читаем, меняем, пишем так, чтобы одновременные правки не потерялись
+async function update(key, empty, change) {
   const s = store();
   for (let i = 0; i < 4; i++) {
-    const cur = await s.getWithMetadata("stop", { type: "json" });
-    const list = cur ? cur.data : [], off = !list.includes(key);
-    const next = off ? [...list, key] : list.filter((k) => k !== key);
-    const r = await s.setJSON("stop", next, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true });
-    if (r.modified) return { list: next, off };
+    const cur = await s.getWithMetadata(key, { type: "json" });
+    const next = change(cur ? cur.data : empty);
+    const r = await s.setJSON(key, next, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true });
+    if (r.modified) return next;
   }
   throw new Error("busy");
 }
+export const getStop = async () => (await store().get("stop", { type: "json" })) || [];
+export async function toggleStop(key) {
+  const list = await update("stop", [], (l) => (l.includes(key) ? l.filter((k) => k !== key) : [...l, key]));
+  return { list, off: list.includes(key) };
+}
+// Персонал: { "номер в Telegram": { name, hash } }
+export const getStaff = async () => (await store().get("staff", { type: "json" })) || {};
+export const setStaff = (uid, person) => update("staff", {}, (all) => {
+  const next = { ...all };
+  if (person) next[uid] = person; else delete next[uid];
+  return next;
+});
