@@ -6,6 +6,13 @@
 
 //   GEO_RADIUS_M    — необязательно: с какого расстояния от отеля принимать заказы, в метрах (обычно 200; 0 — не проверять)
 
+// Комнаты отеля. Такой же список есть в index.html, меняйте оба
+const ROOMS = new Set((
+  "100 101 102 103 104 105 106 107 108 109 110 111 112 114 115 " +
+  "200 201 202 203 204 205 206 207 208 209 210 212 214 215 216 217 218 219 220 " +
+  "300 301 302 303 304 305 306 307 308 309 310 314 315 316 317 318 319 320 " +
+  "400 401 402 403 404 405 406 407 408 409 410 411 412 414 415").split(" "));
+
 // Отель Asia Tashkent, Шота Руставели, 111
 const HOTEL = { lat: 41.26246, lon: 69.22915 };
 const RADIUS_M = 200;
@@ -147,6 +154,9 @@ exports.handler = async (event) => {
   if (tooMany("ip:" + ip, MAX_PER_IP, now) || tooMany("all", MAX_TOTAL, now)) {
     return json(429, { ok: false, error: "too many" });
   }
+
+  const room = /^КОМНАТА (\S+)/.exec(text);
+  if (room && !ROOMS.has(room[1])) return json(400, { ok: false, error: "room" });
 
   const place = checkPlace(body.geo);
   if (place) return json(403, { ok: false, error: place });
