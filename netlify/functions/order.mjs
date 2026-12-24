@@ -6,7 +6,7 @@
 //   GEO_RADIUS_M    — необязательно: с какого расстояния от отеля принимать заказы, в метрах (обычно 200; 0 — не проверять)
 import { ITEMS, MENU_ID, ROOMS, RULES, isOpen, readItems, sum, tashkent } from "../lib/menu.mjs";
 import { config as bot, connectBot, sendAll, telegram } from "../lib/telegram.mjs";
-import { addRecord, changeRecord, getRecord, getStop, newId, removeKey } from "../lib/store.mjs";
+import { addRecord, allRecords, changeRecord, getRecord, getStop, newId, removeKey } from "../lib/store.mjs";
 import { buttonsFor } from "../lib/buttons.mjs";
 import { line, sameSite, tooMany } from "../lib/http.mjs";
 
@@ -65,10 +65,34 @@ async function check() {
   const storage = await safe(async () => { await getStop(); return "ok"; }, "error");
   return {
     BOT_TOKEN: "ok",
+    chat_from: process.env.CHAT_IDS || process.env.CHAT_ID ? "netlify" : "site",
     CHAT_IDS: chats.map((c) => (c.ok ? "ok, " + c.result.type : c.description)),
     storage,
     buttons: storage === "ok" && process.env.URL ? await connectBot(process.env.URL) : "off",
   };
+}
+
+// Разовая уборка после смены группы: убираем из старой группы сообщения бота с заказами. Чужие сообщения не трогаем
+const OLD_CHAT = -1003998904186;
+async function cleanOld() {
+  const { ids } = bot();
+  if (ids.includes(String(OLD_CHAT))) return { error: "old chat is still in use" };
+  for (const chat_id of ids) if (!(await telegram("getChat", { chat_id })).ok) return { error: "new chat is not available" };
+  const out = { found: 0, deleted: 0, active: 0, errors: [] };
+  for (const { key, rec } of await allRecords()) {
+    const old = rec.msgs.filter((m) => m.chat === OLD_CHAT);
+    if (!old.length) continue;
+    if (rec.type === "order" && ["new", "accept"].includes(rec.st)) { out.active++; continue; }   // заказ ещё в работе
+    for (const m of old) {
+      out.found++;
+      const r = await telegram("deleteMessage", { chat_id: m.chat, message_id: m.msg });
+      if (r.ok) {
+        out.deleted++;
+        await changeRecord(key.slice(4), (x) => ({ ...x, msgs: x.msgs.filter((y) => y.chat !== m.chat || y.msg !== m.msg) }));
+      } else out.errors.push(r.description);
+    }
+  }
+  return out;
 }
 
 export default async (req, context) => {
@@ -86,6 +110,7 @@ export default async (req, context) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
   if (req.method === "GET") {
     if (url.searchParams.has("check")) return tooMany("check", 10, now) ? fail(429, "too many") : json(200, await check());
+    if (url.searchParams.has("clean")) return tooMany("clean", 3, now) ? fail(429, "too many") : json(200, await safe(cleanOld, { error: "store" }));
     if (url.searchParams.has("state")) {   // стоп-лист и статусы заказов этого гостя
       const wanted = url.searchParams.get("state").split(",").filter(newId).slice(0, 3);
       const [stop, ...recs] = await Promise.all([safe(getStop, []), ...wanted.map((id) => safe(() => getRecord(id), null))]);

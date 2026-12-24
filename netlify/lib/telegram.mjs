@@ -2,7 +2,7 @@
 import { createHmac } from "node:crypto";
 
 // Группа для заказов, если в Netlify не задана переменная CHAT_IDS
-const DEFAULT_CHAT = "-1003998904186";
+const DEFAULT_CHAT = "-1005951232292";
 
 // Убираем частые ошибки при вставке: пробелы, кавычки, лишнее слово bot перед токеном
 const clean = (v) => String(v || "").trim().replace(/^["']+|["']+$/g, "").trim();
