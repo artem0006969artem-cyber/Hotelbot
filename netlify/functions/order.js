@@ -4,6 +4,36 @@
 //   CHAT_IDS        — номера групп через запятую, например -1001111111111,-1002222222222
 //   ALLOWED_ORIGIN  — необязательно: другой сайт, с которого можно слать заказы, например https://hotel.uz
 
+//   GEO_RADIUS_M    — необязательно: с какого расстояния от отеля принимать заказы, в метрах (обычно 200; 0 — не проверять)
+
+// Отель Asia Tashkent, Шота Руставели, 111
+const HOTEL = { lat: 41.26246, lon: 69.22915 };
+const RADIUS_M = 200;
+const MAX_ERROR_M = 150;   // внутри здания телефон ошибается: столько погрешности прощаем
+
+function distance(a, b) {
+  const rad = Math.PI / 180, x = (b.lon - a.lon) * rad * Math.cos(((a.lat + b.lat) / 2) * rad), y = (b.lat - a.lat) * rad;
+  return Math.hypot(x, y) * 6371000;
+}
+// "" — гость в отеле; "geo" — место неизвестно; "far" — гость не в отеле. Само место нигде не сохраняем
+function checkPlace(geo) {
+  const radius = process.env.GEO_RADIUS_M ? Number(process.env.GEO_RADIUS_M) : RADIUS_M;
+  if (radius === 0) return "";
+  const { lat, lon, acc } = geo || {};
+  if (![lat, lon, acc].every(Number.isFinite) || Math.abs(lat) > 90 || Math.abs(lon) > 180 || acc < 0) return "geo";
+  const d = distance(HOTEL, { lat, lon });
+  if (d <= (radius || RADIUS_M) + Math.min(acc, MAX_ERROR_M)) return "";
+  return d <= acc ? "geo" : "far";   // место слишком неточное, чтобы сказать, что гость далеко
+}
+// Строка о телефоне гостя для персонала
+function deviceLine(device, agent) {
+  const { id, n } = device || {};
+  if (!/^[A-Z0-9]{6}$/.test(id || "")) return "";
+  const kind = /iPhone/.test(agent) ? "iPhone" : /iPad/.test(agent) ? "iPad" : /Android/.test(agent) ? "Android" : "компьютер";
+  const count = Number.isInteger(n) && n > 0 && n < 100000 ? n : 1;
+  return `\n\nУстройство: ${kind}, код ${id}\nЗаказов с него: ${count}`;
+}
+
 // Ограничение частоты. Гости отеля часто сидят на одном Wi-Fi с общим адресом, поэтому запас большой.
 // Счётчик живёт в памяти одной копии функции: это защита от простого спама, а не от целевой атаки.
 const WINDOW_MS = 60 * 1000;
@@ -118,10 +148,13 @@ exports.handler = async (event) => {
     return json(429, { ok: false, error: "too many" });
   }
 
+  const place = checkPlace(body.geo);
+  if (place) return json(403, { ok: false, error: place });
+
   const { token, ids } = config();
   if (!token || ids.length === 0) return json(500, { ok: false, error: "server not configured" });
 
-  const results = await Promise.all(ids.map((id) => send(token, id, "🛎 Новый заказ\n\n" + text)));
+  const results = await Promise.all(ids.map((id) => send(token, id, "🛎 Новый заказ\n\n" + text + deviceLine(body.device, headers["user-agent"] || ""))));
 
   const sent = results.filter(Boolean).length;
   return json(sent > 0 ? 200 : 502, { ok: sent > 0, sent, total: ids.length });
