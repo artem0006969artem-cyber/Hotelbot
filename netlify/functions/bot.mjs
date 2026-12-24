@@ -4,7 +4,7 @@ import { config as bot, secret, telegram } from "../lib/telegram.mjs";
 import { changeRecord, getRecord, getStaff, getStop, setStaff, toggleStop } from "../lib/store.mjs";
 import { report } from "../lib/report.mjs";
 import { newPin, pinHash } from "../lib/staff.mjs";
-import { buttonsFor, showLog } from "../lib/buttons.mjs";
+import { button, buttonsFor, showLog } from "../lib/buttons.mjs";
 
 const LOG = { accept: "✅ Принял(а)", ready: "🍽 Готово, несёт", cancel: "❌ ОТМЕНЕН, отменил(а)", going: "🏃 Идёт к гостю" };
 // Какое нажатие из какого состояния возможно
@@ -33,22 +33,29 @@ async function orderButton(q, act, id) {
 
 // ---------- Стоп-лист ----------
 const short = (x) => (x.length > 40 ? x.slice(0, 39) + "…" : x);
+// Короткие кнопки по две в ряд, длинные на всю ширину, чтобы названия не обрезались
+function grid(list) {
+  const rows = [], small = (b) => b.text.length <= 17;
+  for (const b of list) {
+    const last = rows.at(-1);
+    if (last && last.length === 1 && small(last[0]) && small(b)) last.push(b); else rows.push([b]);
+  }
+  return rows;
+}
 function stopHome(list) {
-  const rows = SECTIONS.map((s) => {
+  const keyboard = grid(SECTIONS.map((s) => {
     const n = s.items.filter((i) => list.includes(i.key)).length;
-    return { text: s.name + (n ? ` · ⛔ ${n}` : ""), callback_data: "l:" + s.id };
-  });
-  const keyboard = [];
-  for (let i = 0; i < rows.length; i += 2) keyboard.push(rows.slice(i, i + 2));
+    return button(s.name + (n ? ` · нет ${n}` : ""), "l:" + s.id, n ? "danger" : "");
+  }));
   const off = [...ITEMS.values()].filter((i) => list.includes(i.key)).map((i) => "⛔ " + i.name);
   return { text: "Стоп-лист\n\n" + (off.length ? off.join("\n") : "Всё в наличии") + "\n\nВыберите раздел, чтобы отметить, что закончилось:", reply_markup: { inline_keyboard: keyboard } };
 }
 function stopSection(sec, list) {
   return {
-    text: `${sec.name}\n\nНажмите на позицию, чтобы убрать её с сайта или вернуть.\n✅ в наличии   ⛔ закончилось`,
+    text: `${sec.name}\n\nНажмите на позицию, чтобы убрать её с сайта или вернуть. Красные с пометкой «нет» закончились.`,
     reply_markup: { inline_keyboard: [
-      ...sec.items.map((i) => [{ text: (list.includes(i.key) ? "⛔ " : "✅ ") + short(i.name), callback_data: "s:" + i.base }]),
-      [{ text: "← Все разделы", callback_data: "l:" }],
+      ...grid(sec.items.map((i) => (list.includes(i.key) ? button("нет · " + short(i.name), "s:" + i.base, "danger") : button(short(i.name), "s:" + i.base)))),
+      [button("Все разделы", "l:", "primary")],
     ] },
   };
 }
@@ -75,8 +82,8 @@ function staffView(all) {
       + "\n\nНажмите «Получить мой пароль»: его увидите только вы. Если нажать снова, пароль сменится.\n\n"
       + "Как войти: внизу главной страницы сайта 5 раз быстро нажмите на «Asia Tashkent Hotel». Если сайт просит данные гостя, 5 раз нажмите на заголовок «Ваши данные».",
     reply_markup: { inline_keyboard: [
-      [{ text: "🔑 Получить мой пароль", callback_data: "p:new" }],
-      ...people.map(([uid, p]) => [{ text: "🗑 Закрыть доступ: " + short(p.name), callback_data: "p:del:" + uid }]),
+      [button("Получить мой пароль", "p:new", "success")],
+      ...people.map(([uid, p]) => [button("Закрыть доступ: " + short(p.name), "p:del:" + uid, "danger")]),
     ] },
   };
 }

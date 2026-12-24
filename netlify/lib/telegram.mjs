@@ -14,6 +14,13 @@ export function config() {
 }
 
 export async function telegram(method, data) {
+  const r = await call(method, data), rows = data && data.reply_markup && data.reply_markup.inline_keyboard;
+  // Если Telegram не принял цвет кнопки, отправляем то же самое с обычными кнопками: заказ должен дойти
+  if (r.ok || r.error_code !== 400 || !rows || !rows.flat().some((b) => b.style) || /not modified/.test(r.description)) return r;
+  const again = await call(method, { ...data, reply_markup: { inline_keyboard: rows.map((x) => x.map(({ style, ...b }) => b)) } });
+  return again.ok ? again : r;
+}
+async function call(method, data) {
   try {
     const r = await fetch(`https://api.telegram.org/bot${config().token}/${method}`, {
       method: "POST",
