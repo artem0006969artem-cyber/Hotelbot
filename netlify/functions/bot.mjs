@@ -99,6 +99,11 @@ export default async (req) => {
   if (req.method !== "POST" || !token || req.headers.get("x-telegram-bot-api-secret-token") !== secret()) return new Response("no", { status: 403 });
   const update = await req.json().catch(() => ({}));
   const q = update.callback_query, msg = q ? q.message : update.message;
+  // Номер группы можно спросить где угодно: он нужен, чтобы подключить новую группу
+  if (!q && msg && msg.chat && /^\/id\b/.test(msg.text || "")) {
+    await telegram("sendMessage", { chat_id: msg.chat.id, text: `Номер этого чата:\n${msg.chat.id}` });
+    return new Response("ok");
+  }
   // Слушаемся только групп отеля
   if (!msg || !msg.chat || !ids.includes(String(msg.chat.id))) return new Response("ok");
   try {
