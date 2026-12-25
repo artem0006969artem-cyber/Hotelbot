@@ -109,7 +109,7 @@ export default async (req, context) => {
   if (!newId(body.id)) return fail(400, "data");
   const who = guestLines(body.guest, time, !call && /^\d{4}$/.test(body.no) ? body.no : "");
   if (!Array.isArray(who)) return fail(400, who);
-  if (!isOpen(now)) return fail(409, "closed");
+  if (!isOpen(now, body.guest)) return fail(409, "closed");
   who.push(`Язык гостя: ${LANG[body.lang] || LANG.en}`);
 
   let rec = { type: "call", t: now, st: "new", log: [] }, text;

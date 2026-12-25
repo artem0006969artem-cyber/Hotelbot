@@ -1006,7 +1006,7 @@ const tipSum = total => Math.round(total * tipPct / 100 / 1000) * 1000;
 let note = "";             // комментарий к заказу
 let pay = "";              // cash | card: официант знает, брать ли терминал
 // Правила заказа. Сервер берёт их, комнаты и меню прямо из этого файла
-const RULES = { open: 10, close: 22, maxQty: 20, maxNote: 200, openUntil: "2026-12-24T19:02:00Z" };   // часы по Ташкенту; openUntil: до этого времени открыто и вне часов работы
+const RULES = { open: 10, close: 22, maxQty: 20, maxNote: 200, openUntil: "2026-12-24T19:02:00Z", early: { room: "205", until: "2026-12-25T05:00:00Z" } };   // часы по Ташкенту; openUntil: до этого времени открыто и вне часов работы; early: то же для одной комнаты
 // Комнаты отеля
 const ROOMS = new Set((
   "100 101 102 103 104 105 106 107 108 109 110 111 112 114 115 " +
@@ -1150,7 +1150,7 @@ async function post(data) {
 }
 
 // ---------- Что сейчас с заказом: часы работы, стоп-лист, статусы ----------
-function isOpen() { const h = new Date(Date.now() + 5 * 3600 * 1000).getUTCHours(); return (h >= RULES.open && h < RULES.close) || Date.now() < Date.parse(RULES.openUntil); }
+function isOpen() { const h = new Date(Date.now() + 5 * 3600 * 1000).getUTCHours(); return (h >= RULES.open && h < RULES.close) || Date.now() < Date.parse(RULES.openUntil) || (guest.place === "room" && guest.num === RULES.early.room && Date.now() < Date.parse(RULES.early.until)); }
 function setStopped(list) {
   const next = Array.isArray(list) ? list : [];
   if (next.length === stopped.size && next.every(b => stopped.has(b))) return false;
@@ -1665,6 +1665,7 @@ function confirmGuest() {
   guest = { place: pickedPlace, num, name, phone };
   closeGuest();
   updateChip();
+  renderTrack();
   cartChanged();
 }
 function updateChip() {
