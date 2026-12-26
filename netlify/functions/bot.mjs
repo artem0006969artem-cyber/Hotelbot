@@ -1,9 +1,10 @@
-// Сюда Telegram присылает нажатия кнопок и команды из группы: /stop, /report, /menu и /staff
+// Сюда Telegram присылает нажатия кнопок и команды из группы: /stop, /report, /menu, /staff и /log
 import { SECTIONS, ITEMS, loadMenu, tashkent } from "../lib/menu.mjs";
 import { config as bot, removeAll, secret, telegram } from "../lib/telegram.mjs";
 import { changeRecord, getRecord, getStaff, getStop, setStaff, stopWaiting, toggleStop } from "../lib/store.mjs";
 import { report, reportButtons, periodReport } from "../lib/report.mjs";
 import { menuButton, menuHome, menuReply } from "../lib/menubot.mjs";
+import { lastActions, logText, nameOf, sign } from "../lib/log.mjs";
 import { newPin, pinHash } from "../lib/staff.mjs";
 import { ETA, button, buttonsFor, grid, short, showLog } from "../lib/buttons.mjs";
 
@@ -21,7 +22,7 @@ async function orderButton(q, act, id, min) {
     return say("");
   }
   if (!FROM[act]) return say("");
-  const who = [q.from.first_name, q.from.last_name].filter(Boolean).join(" ").slice(0, 40) || "Персонал";
+  const who = nameOf(q.from);
   const now = Date.now(), eta = act === "accept" && ETA.includes(Number(min)) ? Number(min) : 0, due = now + eta * 60000;
   const { rec, done } = await changeRecord(id, (r) => {
     if (!FROM[act].includes(r.st) || (act === "going") !== (r.type !== "order")) return null;
@@ -38,7 +39,7 @@ async function orderButton(q, act, id, min) {
 }
 
 async function reportButton(q, days) {
-  const text = days === "1" ? await report() : await periodReport(days === "30" ? 30 : 7);
+  const text = (days === "1" ? await report() : await periodReport(days === "30" ? 30 : 7)) + `\n\n✍️ Открыл(а): ${nameOf(q.from)}, ${tashkent().time}`;
   await telegram("editMessageText", { chat_id: q.message.chat.id, message_id: q.message.message_id, text, reply_markup: { inline_keyboard: reportButtons(days) } });
   await telegram("answerCallbackQuery", { callback_query_id: q.id });
 }
@@ -66,14 +67,18 @@ async function stopButton(q, kind, arg) {
   let view, note = "";
   if (kind === "s" && ITEMS.has(arg)) {
     const item = ITEMS.get(arg), { list, off } = await toggleStop(item.key);
+    await sign("stop", nameOf(q.from), `${off ? "⛔ закончилось" : "✅ снова есть"}: ${item.name}`);
     note = off ? `⛔ ${item.name}: убрано с сайта` : `✅ ${item.name}: снова в продаже`;
     view = stopSection(SECTIONS.find((s) => s.items.includes(item)), list);
   } else {
     const list = await getStop(), sec = SECTIONS.find((s) => s.id === arg);
     view = sec ? stopSection(sec, list) : stopHome(list);
   }
+  view.text += await lastActions("stop");
   await Promise.all([telegram("editMessageText", { ...at, ...view }), telegram("answerCallbackQuery", { callback_query_id: q.id, text: note })]);
 }
+
+const withLog = async (view, kind) => ({ ...view, text: view.text + await lastActions(kind) });
 
 // ---------- Пароли персонала для сайта ----------
 function staffView(all) {
@@ -92,15 +97,18 @@ function staffView(all) {
 async function staffButton(q, act, uid) {
   let all, note = "";
   if (act === "new") {
-    const pin = newPin(), name = [q.from.first_name, q.from.last_name].filter(Boolean).join(" ").slice(0, 40) || "Персонал";
+    const pin = newPin(await getStaff()), name = nameOf(q.from);
     all = await setStaff(q.from.id, { name, hash: pinHash(pin) });
-    note = `Ваш пароль: ${pin.slice(0, 4)} ${pin.slice(4)}\n\nЗапишите его: второй раз он не покажется.`;
+    await sign("staff", name, "получил(а) пароль для сайта");
+    note = `Ваш пароль: ${pin}\n\nЗапишите его: второй раз он не покажется.`;
   } else if (act === "del") {
+    const old = (await getStaff())[uid];
     all = await setStaff(uid, null);
+    if (old) await sign("staff", nameOf(q.from), `закрыл(а) доступ: ${old.name}`);
     note = "Доступ закрыт";
   } else return;
   await telegram("answerCallbackQuery", { callback_query_id: q.id, text: note, show_alert: true });
-  await telegram("editMessageText", { chat_id: q.message.chat.id, message_id: q.message.message_id, ...staffView(all) });
+  await telegram("editMessageText", { chat_id: q.message.chat.id, message_id: q.message.message_id, ...await withLog(staffView(all), "staff") });
 }
 
 export default async (req) => {
@@ -127,9 +135,10 @@ export default async (req) => {
       const cmd = (/^\/(\w+)/.exec(msg.text || "") || [])[1];
       if (!cmd && msg.reply_to_message) { await loadMenu(); await menuReply(msg); }
       if (cmd === "stop" || cmd === "menu") await loadMenu();
-      if (cmd === "menu") await telegram("sendMessage", { chat_id: msg.chat.id, ...menuHome() });
-      if (cmd === "stop") await telegram("sendMessage", { chat_id: msg.chat.id, ...stopHome(await getStop()) });
-      if (cmd === "staff") await telegram("sendMessage", { chat_id: msg.chat.id, ...staffView(await getStaff()) });
+      if (cmd === "menu") await telegram("sendMessage", { chat_id: msg.chat.id, ...await withLog(menuHome(), "menu") });
+      if (cmd === "stop") await telegram("sendMessage", { chat_id: msg.chat.id, ...await withLog(stopHome(await getStop()), "stop") });
+      if (cmd === "staff") await telegram("sendMessage", { chat_id: msg.chat.id, ...await withLog(staffView(await getStaff()), "staff") });
+      if (cmd === "log") await telegram("sendMessage", { chat_id: msg.chat.id, text: await logText() });
       if (cmd === "report") await telegram("sendMessage", { chat_id: msg.chat.id, text: await report(), reply_markup: { inline_keyboard: reportButtons("1") } });
     }
   } catch (e) {

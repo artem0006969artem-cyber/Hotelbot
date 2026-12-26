@@ -4,7 +4,7 @@ import { sendAll } from "../lib/telegram.mjs";
 import { addRecord, allRecords, changeRecord, getRecord, newId } from "../lib/store.mjs";
 import { buttonsFor, showLog } from "../lib/buttons.mjs";
 import { line, sameSite, tooMany } from "../lib/http.mjs";
-import { login, whoIs } from "../lib/staff.mjs";
+import { login, loginFailed, loginLocked, whoIs } from "../lib/staff.mjs";
 import { report } from "../lib/report.mjs";
 
 const MAX_QTY = 200;   // для персонала лимит больше: бывают банкеты
@@ -65,8 +65,11 @@ export default async (req, context) => {
     if (b.act === "login") {
       const now = Date.now(), ip = (context && context.ip) || "unknown";
       if (tooMany("pin:" + ip, 8, now) || tooMany("pin", 40, now)) return json(429, { error: "too many" });
+      if (await loginLocked(ip)) return json(429, { error: "locked" });
       const me = await login(b.pin);
-      return me ? json(200, me) : json(401, { error: "pin" });
+      if (me) return json(200, me);
+      if (await loginFailed(ip)) await sendAll("⚠️ Кто-то много раз ввёл неверный пароль персонала на сайте. Вход закрыт на час.\nУже вошедшие сотрудники работают как обычно.");
+      return json(401, { error: "pin" });
     }
     const me = await whoIs(b.token);
     if (!me) return json(401, { error: "pass" });

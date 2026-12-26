@@ -1,10 +1,11 @@
 // Правка меню из группы: /menu → раздел → позиция → цена или «убрать из меню»; новая позиция — внутри раздела.
 // Число и название присылают ответом на сообщение бота: другие сообщения в группе бот не видит
-import { ITEMS, SECTIONS, applyMenu, itemKey, sum } from "./menu.mjs";
+import { ITEMS, SECTIONS, applyMenu, itemKey, sum, tashkent } from "./menu.mjs";
 import { changeMenu } from "./store.mjs";
 import { config, telegram } from "./telegram.mjs";
 import { button, grid, short } from "./buttons.mjs";
 import { line } from "./http.mjs";
+import { lastActions, nameOf, sign } from "./log.mjs";
 
 const MIN = 500, MAX = 10000000, MAX_NEW = 60;
 const kb = (rows) => ({ reply_markup: { inline_keyboard: rows } });
@@ -37,7 +38,8 @@ const itemView = (i, note = "") => ({
 
 export async function menuButton(q, act, id, old) {
   const chat_id = q.message.chat.id, sec = SECTIONS.find((s) => s.id === id), item = ITEMS.get(id);
-  const show = (view) => telegram("editMessageText", { chat_id, message_id: q.message.message_id, ...view });
+  const show = async (view) => telegram("editMessageText", { chat_id, message_id: q.message.message_id, ...view, text: view.text + await lastActions("menu") });
+  const who = nameOf(q.from);
   // Просим ответить на сообщение. Код в конце говорит, о чём речь
   const ask = (text) => telegram("sendMessage", { chat_id, text, reply_markup: { force_reply: true, input_field_placeholder: "Ответьте на это сообщение" } });
   let note = "";
@@ -49,11 +51,13 @@ export async function menuButton(q, act, id, old) {
   else if (item && act === "v") {
     const { key } = item, on = item.hide;
     await set((m) => ({ ...m, hide: on ? m.hide.filter((k) => k !== key) : [...new Set([...m.hide, key])] }));
+    await sign("menu", who, `${on ? "вернул(а) в меню" : "убрал(а) из меню"}: ${item.name}`);
     note = on ? "Позиция снова в меню" : "Позиция убрана с сайта";
     await show(itemView(ITEMS.get(id)));
   } else if (item && act === "u" && Number(old) > 0) {   // вернуть прежнюю цену
-    const { key } = item;
+    const { key, price, name } = item;
     await set((m) => ({ ...m, price: { ...m.price, [key]: Number(old) } }));
+    await sign("menu", who, `цена ${name}: ${sum(price)} → ${sum(Number(old))}`);
     note = "Прежняя цена возвращена";
     await show(itemView(ITEMS.get(id)));
   }
@@ -63,6 +67,7 @@ export async function menuButton(q, act, id, old) {
 export async function menuReply(msg) {
   const to = msg.reply_to_message, code = /код: ([pa]) (f?\d+(?:-\d+)?)$/.exec(to.text || "");
   if (!code || !to.from || String(to.from.id) !== config().token.split(":")[0]) return;
+  const who = nameOf(msg.from, msg.sender_chat), mark = `\n\n✍️ ${who}, ${tashkent().time}`;
   const say = (view) => telegram("sendMessage", { chat_id: msg.chat.id, reply_parameters: { message_id: msg.message_id, allow_sending_without_reply: true }, ...view });
   const bad = () => say({ text: `Не понял цену. Ответьте на то же сообщение ещё раз: нужно число от ${sum(MIN)} до ${sum(MAX)}.` });
   const text = line(msg.text, 120), good = (n) => n >= MIN && n <= MAX;
@@ -72,8 +77,9 @@ export async function menuReply(msg) {
     if (!good(price)) return bad();
     const { key, base, name } = item, old = item.price;
     await set((m) => ({ ...m, price: { ...m.price, [key]: price } }));
+    await sign("menu", who, `цена ${name}: ${old ? sum(old) + " → " : ""}${sum(price)}`);
     const odd = old && (price > old * 3 || price < old / 3) ? "\n\n⚠️ Цена изменилась больше чем в 3 раза, проверьте нули." : "";
-    return say({ text: `Готово. ${name}\n${old ? sum(old) + " → " : ""}${sum(price)}${odd}`, ...kb(old && old !== price ? [[button("Вернуть прежнюю цену", `m:u:${base}:${old}`)]] : []) });
+    return say({ text: `Готово. ${name}\n${old ? sum(old) + " → " : ""}${sum(price)}${odd}${mark}`, ...kb(old && old !== price ? [[button("Вернуть прежнюю цену", `m:u:${base}:${old}`)]] : []) });
   }
   const sec = SECTIONS.find((s) => s.id === code[2]), cut = /^(.+?)[,;]\s*(\d[\d .,]*(?:сум)?)$/i.exec(text) || /^(.+?)\s+(\d[\d ]*)$/.exec(text);
   if (!sec) return;
@@ -86,5 +92,6 @@ export async function menuReply(msg) {
   await set((m) => { full = m.add.length >= MAX_NEW; return full ? m : { ...m, add: [...m.add.filter((a) => a.sec !== sec.id || a.name !== name), { sec: sec.id, name, price }] }; });
   if (full) return say({ text: `Через бота можно добавить не больше ${MAX_NEW} позиций.` });
   const item = [...ITEMS.values()].find((i) => i.key === itemKey(sec, name));
-  return say(itemView(item, `Добавлено в раздел «${sec.name}». На всех языках будет это название.`));
+  await sign("menu", who, `добавил(а): ${name}, ${sum(price)}`);
+  return say(itemView(item, `Добавлено в раздел «${sec.name}». На всех языках будет это название.${mark}`));
 }

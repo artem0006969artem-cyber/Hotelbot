@@ -57,6 +57,12 @@ export async function toggleStop(key) {
   const list = await update("stop", [], (l) => (l.includes(key) ? l.filter((k) => k !== key) : [...l, key]));
   return { list, off: list.includes(key) };
 }
+// Кто что менял через бота: последние действия, новые сверху. kind: stop, menu, staff
+export const getLog = async () => (await store().get("log", { type: "json" })) || [];
+export const addLog = (kind, who, what) => update("log", [], (l) => [{ t: Date.now(), kind, who, what }, ...l].slice(0, 200));
+// Неверные пароли персонала за последний час: { ip, t }
+export const getFails = async () => (await store().get("fails", { type: "json" })) || [];
+export const addFail = (ip) => update("fails", [], (l) => [...l.filter((f) => Date.now() - f.t < 3600000), { ip, t: Date.now() }].slice(-200));
 // Правки меню: { price: { ключ: цена }, hide: [ключ], add: [{ sec, name, price }] }
 const NO_MENU = { price: {}, hide: [], add: [] };
 export const getMenu = async () => (await store().get("menu", { type: "json" })) || NO_MENU;

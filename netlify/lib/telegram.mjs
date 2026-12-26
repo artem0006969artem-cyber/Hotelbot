@@ -66,6 +66,7 @@ const COMMANDS = [
   { command: "report", description: "Отчёт: сегодня, неделя, месяц" },
   { command: "menu", description: "Цены и позиции меню" },
   { command: "staff", description: "Пароли персонала для сайта" },
+  { command: "log", description: "Кто что менял через бота" },
 ];
 // Подключаем кнопки бота. Чужой адрес, если бот уже где-то работает, не трогаем
 export async function connectBot(site) {
