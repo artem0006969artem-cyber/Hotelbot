@@ -1,5 +1,5 @@
 // Окно персонала на сайте: вход, запись заказа, который гость сделал лично, и список за сегодня
-import { MENU_ID, ROOMS, RULES, readItems, sum, tashkent } from "../lib/menu.mjs";
+import { MENU_ID, ROOMS, RULES, loadMenu, readItems, sum, tashkent } from "../lib/menu.mjs";
 import { sendAll } from "../lib/telegram.mjs";
 import { addRecord, allRecords, changeRecord, getRecord, newId } from "../lib/store.mjs";
 import { buttonsFor, showLog } from "../lib/buttons.mjs";
@@ -20,6 +20,7 @@ async function addOrder(me, b) {
   if (!newId(b.id) || (b.pay !== "cash" && b.pay !== "card")) return [400, { error: "data" }];
   const where = place(b.where, b.num);
   if (!where) return [400, { error: "room" }];
+  await loadMenu();
   const items = readItems(b.items), total = items && items.reduce((a, x) => a + x.item.price * x.q, 0);
   if (!items || b.menu !== MENU_ID || b.total !== total) return [409, { error: "menu" }];
   if (items.some((x) => x.q > MAX_QTY)) return [400, { error: "limit" }];

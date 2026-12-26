@@ -5,7 +5,14 @@ const store = () => getStore({ name: "hotel", consistency: "strong" });
 
 export const newId = (v) => /^[A-Za-z0-9]{12}$/.test(v || "");
 export const getRecord = (id) => store().get("rec/" + id, { type: "json" });
-export const addRecord = (id, rec) => store().setJSON("rec/" + id, rec);
+// Вместе с записью ставим метку «ждёт ответа»: по ней бот напоминает о забытых заказах
+export const addRecord = (id, rec) => Promise.all([
+  store().setJSON("rec/" + id, rec),
+  ...(rec.st === "new" ? [store().setJSON("wait/" + id, { t: rec.t })] : []),
+]);
+export const stopWaiting = (id) => store().delete("wait/" + id);
+export const waitingIds = async () => (await store().list({ prefix: "wait/" })).blobs.map((b) => b.key.slice(5));
+export const removeRecord = (id) => Promise.all([store().delete("rec/" + id), stopWaiting(id)]);
 
 // Меняем запись так, чтобы два одновременных нажатия не перебили друг друга.
 // change возвращает новую запись или null, если менять нечего
@@ -50,6 +57,14 @@ export async function toggleStop(key) {
   const list = await update("stop", [], (l) => (l.includes(key) ? l.filter((k) => k !== key) : [...l, key]));
   return { list, off: list.includes(key) };
 }
+// Правки меню: { price: { ключ: цена }, hide: [ключ], add: [{ sec, name, price }] }
+const NO_MENU = { price: {}, hide: [], add: [] };
+export const getMenu = async () => (await store().get("menu", { type: "json" })) || NO_MENU;
+export const changeMenu = (change) => update("menu", NO_MENU, change);
+// Итоги дней: сами заказы удаляются через две недели, а для отчёта за месяц нужны только суммы
+export const saveDay = (day, stats) => store().setJSON("day/" + day, stats);
+export const getDay = (day) => store().get("day/" + day, { type: "json" });
+export const savedDays = async () => (await store().list({ prefix: "day/" })).blobs.map((b) => b.key.slice(4));
 // Персонал: { "номер в Telegram": { name, hash } }
 export const getStaff = async () => (await store().get("staff", { type: "json" })) || {};
 export const setStaff = (uid, person) => update("staff", {}, (all) => {

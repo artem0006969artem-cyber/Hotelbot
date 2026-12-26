@@ -1,16 +1,17 @@
-// Сюда Telegram присылает нажатия кнопок и команды из группы: /stop, /report и /staff
-import { SECTIONS, ITEMS, tashkent } from "../lib/menu.mjs";
-import { config as bot, secret, telegram } from "../lib/telegram.mjs";
-import { changeRecord, getRecord, getStaff, getStop, setStaff, toggleStop } from "../lib/store.mjs";
-import { report } from "../lib/report.mjs";
+// Сюда Telegram присылает нажатия кнопок и команды из группы: /stop, /report, /menu и /staff
+import { SECTIONS, ITEMS, loadMenu, tashkent } from "../lib/menu.mjs";
+import { config as bot, removeAll, secret, telegram } from "../lib/telegram.mjs";
+import { changeRecord, getRecord, getStaff, getStop, setStaff, stopWaiting, toggleStop } from "../lib/store.mjs";
+import { report, reportButtons, periodReport } from "../lib/report.mjs";
+import { menuButton, menuHome, menuReply } from "../lib/menubot.mjs";
 import { newPin, pinHash } from "../lib/staff.mjs";
-import { button, buttonsFor, showLog } from "../lib/buttons.mjs";
+import { ETA, button, buttonsFor, grid, short, showLog } from "../lib/buttons.mjs";
 
 const LOG = { accept: "✅ Принял(а)", ready: "🍽 Готово, несёт", cancel: "❌ ОТМЕНЕН, отменил(а)", going: "🏃 Идёт к гостю" };
 // Какое нажатие из какого состояния возможно
 const FROM = { accept: ["new"], ready: ["accept"], cancel: ["new", "accept", "done"], going: ["new"] };
 
-async function orderButton(q, act, id) {
+async function orderButton(q, act, id, min) {
   const say = (text, show_alert) => telegram("answerCallbackQuery", { callback_query_id: q.id, text, show_alert });
   const chat_id = q.message.chat.id, message_id = q.message.message_id;
   if (act === "ask" || act === "back") {   // отмена спрашивает ещё раз
@@ -21,9 +22,14 @@ async function orderButton(q, act, id) {
   }
   if (!FROM[act]) return say("");
   const who = [q.from.first_name, q.from.last_name].filter(Boolean).join(" ").slice(0, 40) || "Персонал";
-  const { rec, done } = await changeRecord(id, (r) => (FROM[act].includes(r.st) && (act === "going") === (r.type === "call")
-    ? { ...r, st: act, et: Date.now(), log: [...r.log, `${LOG[act]}: ${who}, ${tashkent().time}`] } : null));
+  const now = Date.now(), eta = act === "accept" && ETA.includes(Number(min)) ? Number(min) : 0, due = now + eta * 60000;
+  const { rec, done } = await changeRecord(id, (r) => {
+    if (!FROM[act].includes(r.st) || (act === "going") !== (r.type !== "order")) return null;
+    const what = r.type === "service" ? LOG.accept : LOG[act];
+    return { ...r, st: act, et: now, ...(eta ? { due } : {}), log: [...r.log, `${what}: ${who}, ${tashkent(now).time}${eta ? `, будет к ${tashkent(due).time}` : ""}`] };
+  });
   if (!rec) return say("Заказ слишком старый", true);
+  if (done && rec.st !== "new") await Promise.all([stopWaiting(id), removeAll(rec.rem)]);   // напоминания больше не нужны
   if (!done) await say("Уже отмечено:\n" + rec.log.at(-1), true);
   // Обновляем сообщение во всех группах, даже если нажали второй раз: вдруг прошлое обновление не дошло
   const all = rec.msgs.some((m) => m.chat === chat_id && m.msg === message_id) ? rec.msgs : [...rec.msgs, { chat: chat_id, msg: message_id }];
@@ -31,30 +37,26 @@ async function orderButton(q, act, id) {
   if (done) await say(rec.by ? "Готово" : "Готово, гость это увидит на сайте");
 }
 
-// ---------- Стоп-лист ----------
-const short = (x) => (x.length > 40 ? x.slice(0, 39) + "…" : x);
-// Короткие кнопки по две в ряд, длинные на всю ширину, чтобы названия не обрезались
-function grid(list) {
-  const rows = [], small = (b) => b.text.length <= 17;
-  for (const b of list) {
-    const last = rows.at(-1);
-    if (last && last.length === 1 && small(last[0]) && small(b)) last.push(b); else rows.push([b]);
-  }
-  return rows;
+async function reportButton(q, days) {
+  const text = days === "1" ? await report() : await periodReport(days === "30" ? 30 : 7);
+  await telegram("editMessageText", { chat_id: q.message.chat.id, message_id: q.message.message_id, text, reply_markup: { inline_keyboard: reportButtons(days) } });
+  await telegram("answerCallbackQuery", { callback_query_id: q.id });
 }
+
+// ---------- Стоп-лист ----------
 function stopHome(list) {
   const keyboard = grid(SECTIONS.map((s) => {
-    const n = s.items.filter((i) => list.includes(i.key)).length;
+    const n = s.items.filter((i) => !i.hide && list.includes(i.key)).length;
     return button(s.name + (n ? ` · нет ${n}` : ""), "l:" + s.id, n ? "danger" : "");
   }));
-  const off = [...ITEMS.values()].filter((i) => list.includes(i.key)).map((i) => "⛔ " + i.name);
+  const off = [...ITEMS.values()].filter((i) => !i.hide && list.includes(i.key)).map((i) => "⛔ " + i.name);
   return { text: "Стоп-лист\n\n" + (off.length ? off.join("\n") : "Всё в наличии") + "\n\nВыберите раздел, чтобы отметить, что закончилось:", reply_markup: { inline_keyboard: keyboard } };
 }
 function stopSection(sec, list) {
   return {
     text: `${sec.name}\n\nНажмите на позицию, чтобы убрать её с сайта или вернуть. Красные с пометкой «нет» закончились.`,
     reply_markup: { inline_keyboard: [
-      ...grid(sec.items.map((i) => (list.includes(i.key) ? button("нет · " + short(i.name), "s:" + i.base, "danger") : button(short(i.name), "s:" + i.base)))),
+      ...grid(sec.items.filter((i) => !i.hide).map((i) => (list.includes(i.key) ? button("нет · " + short(i.name), "s:" + i.base, "danger") : button(short(i.name), "s:" + i.base)))),
       [button("Все разделы", "l:", "primary")],
     ] },
   };
@@ -115,15 +117,20 @@ export default async (req) => {
   if (!msg || !msg.chat || !ids.includes(String(msg.chat.id))) return new Response("ok");
   try {
     if (q) {
-      const [kind, a = "", id = ""] = String(q.data || "").split(":");
-      if (kind === "o") await orderButton(q, a, id);
-      else if (kind === "l" || kind === "s") await stopButton(q, kind, a);
+      const [kind, a = "", id = "", min = ""] = String(q.data || "").split(":");
+      if (kind === "o") await orderButton(q, a, id, min);
+      else if (kind === "l" || kind === "s") { await loadMenu(); await stopButton(q, kind, a); }
+      else if (kind === "m") { await loadMenu(); await menuButton(q, a, id, min); }
+      else if (kind === "r") await reportButton(q, a);
       else if (kind === "p") await staffButton(q, a, id);
     } else {
       const cmd = (/^\/(\w+)/.exec(msg.text || "") || [])[1];
+      if (!cmd && msg.reply_to_message) { await loadMenu(); await menuReply(msg); }
+      if (cmd === "stop" || cmd === "menu") await loadMenu();
+      if (cmd === "menu") await telegram("sendMessage", { chat_id: msg.chat.id, ...menuHome() });
       if (cmd === "stop") await telegram("sendMessage", { chat_id: msg.chat.id, ...stopHome(await getStop()) });
       if (cmd === "staff") await telegram("sendMessage", { chat_id: msg.chat.id, ...staffView(await getStaff()) });
-      if (cmd === "report") await telegram("sendMessage", { chat_id: msg.chat.id, text: await report() });
+      if (cmd === "report") await telegram("sendMessage", { chat_id: msg.chat.id, text: await report(), reply_markup: { inline_keyboard: reportButtons("1") } });
     }
   } catch (e) {
     console.error("bot", e);

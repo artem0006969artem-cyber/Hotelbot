@@ -42,10 +42,15 @@
   document.body.append(box);
 
   const ru = arr => arr[0], money = n => n.toLocaleString("ru-RU") + " сум";
-  const GROUPS = [[FOOD, "f"], [DRINKS, ""]].flatMap(([list, p]) => list.map((c, ci) => ({
-    name: ru(c.t), items: c.items.map((it, ii) => ({ base: `${p}${ci}-${ii}`, name: ru(it.n), price: parsePrice(it.p) })).filter(i => i.price),
-  }))).filter(g => g.items.length);
-  const ALL = new Map(GROUPS.flatMap(g => g.items).map(i => [i.base, i]));
+  let GROUPS = [], ALL = new Map();
+  function readMenu() {   // цены и позиции могли измениться в Telegram командой /menu
+    GROUPS = [[FOOD, "f"], [DRINKS, ""]].flatMap(([list, p]) => list.map((c, ci) => ({
+      name: ru(c.t), items: c.items.map((it, ii) => ({ base: `${p}${ci}-${ii}`, name: ru(it.n), price: parsePrice(it.p), off: it.off })).filter(i => i.price && !i.off),
+    }))).filter(g => g.items.length);
+    ALL = new Map(GROUPS.flatMap(g => g.items).map(i => [i.base, i]));
+    for (const base of picked.keys()) if (!ALL.has(base)) picked.delete(base);
+    if (cat >= GROUPS.length) cat = 0;
+  }
 
   let me = null, view = "menu", cat = 0, query = "", busy = false, id = "", no = "", sureId = "";
   let form = { where: "room", num: "", pay: "", note: "" };
@@ -55,7 +60,7 @@
   const total = () => [...picked].reduce((a, [b, n]) => a + ALL.get(b).price * n, 0);
 
   const WHY = { pin: "Пароль не подошёл. Новый можно получить в группе командой /staff", pass: "Смена закончилась, войдите снова", "too many": "Слишком много попыток, подождите минуту",
-    room: "Такой комнаты в отеле нет", menu: "Меню обновилось. Обновите страницу", limit: "Не больше 200 порций одной позиции" };
+    room: "Такой комнаты в отеле нет", menu: "Цены обновились. Проверьте сумму и запишите ещё раз", limit: "Не больше 200 порций одной позиции" };
   async function ask(act, data) {
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
     try {
@@ -63,9 +68,10 @@
       const j = await r.json();
       if (j.ok) return j;
       if (j.error === "pass") signOut();
+      if (j.error === "menu") { await refreshState(); readMenu(); throw { text: WHY.menu, menu: true }; }
       throw { text: WHY[j.error] };
     } catch (e) {
-      throw { text: e.text || "Нет связи, попробуйте ещё раз" };
+      throw { text: e.text || "Нет связи, попробуйте ещё раз", menu: e.menu };
     } finally { clearTimeout(timer); }
   }
   function signOut() {
@@ -154,6 +160,12 @@
     } catch (e) {
       busy = false;
       if (!me) return toast(e.text);
+      if (e.menu) {   // показываем новые цены
+        id = "";
+        if (!picked.size) view = "menu";
+        draw();
+        return bad(e.text);
+      }
       btn.disabled = false;
       btn.textContent = "Записать заказ";
       bad(e.text);
@@ -197,6 +209,7 @@
   window.staffOpen = () => {
     if (box.classList.contains("open")) return;
     try { me = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    readMenu();
     draw();
     box.classList.add("open");
     history.pushState({ ...history.state, staff: true }, "");   // «Назад» закрывает окно

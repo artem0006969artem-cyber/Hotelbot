@@ -137,6 +137,14 @@ summary::-webkit-details-marker{display:none}
 .shut{margin:4px 0 14px;text-align:center;color:var(--gold);font-weight:600;font-size:15px}.shut:empty{display:none}
 .call-btn{display:block;width:100%;margin:16px 0 0;padding:18px 20px;border:0;border-radius:26px;color:var(--ivory);font:700 17px Manrope,sans-serif;cursor:pointer}
 .call-btn:disabled{opacity:.7}
+#svcBtn{margin-top:10px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.svc .tip{min-height:52px;padding:10px 8px;line-height:1.25}
+.pairs{margin:14px 0 6px;padding:14px 16px 6px;border-radius:20px;border:1px solid var(--edge);background:rgba(255,255,255,.06)}
+.pairs>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}.pairs small{display:block;color:var(--muted);font-size:14px}
+.rate{position:relative}.rate>b{display:block;padding-right:36px}.rate .pick-btn{margin:10px 0 0;width:100%}
+.rate-x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer}
+.stars{display:flex;gap:4px;margin:6px 0 0 -6px}.stars button{width:46px;height:46px;border:0;background:none;color:rgba(246,236,216,.28);font-size:32px;line-height:1;cursor:pointer;transition:color .2s ease,transform .3s var(--spring)}
+.stars button.on{color:var(--gold)}.stars button:active{transform:scale(1.2)}
 .track{margin:0 0 16px;padding:14px 16px;border-radius:20px;border:1px solid var(--edge);background:rgba(227,178,98,.14);text-align:left}
 .track b{color:var(--gold)}.track p{margin:6px 0 0;font-size:14px;line-height:1.45}
 .track.bad{border-color:#ffb4a4;background:rgba(255,120,90,.14)}.track.bad b{color:#ffb4a4}
@@ -419,11 +427,13 @@ footer b{color:var(--gold);font-weight:600}
     <div class="guest-row"><button id="guestChip" class="glass guest-chip" onclick="openGuest()"></button></div>
     <p class="shut" id="shut"></p>
     <div class="track-slot"></div>
+    <div class="rate-slot" data-where="home"></div>
     <div class="cards">
       <a class="glass card restaurant" href="#restaurant"><span class="ico" aria-hidden="true">🍽️</span><div><h2 id="cardRestTitle"></h2><p id="cardRestDesc"></p></div><span class="go" aria-hidden="true">›</span></a>
       <a class="glass card bar" href="#bar"><span class="ico" aria-hidden="true">🍸</span><div><h2 id="cardBarTitle"></h2><p id="cardBarDesc"></p></div><span class="go" aria-hidden="true">›</span></a>
     </div>
     <button type="button" class="glass call-btn" id="callBtn" onclick="callWaiter()"></button>
+    <button type="button" class="glass call-btn" id="svcBtn" onclick="openServices()"></button>
     <div class="glass contacts">
       <h3 id="contactsTitle"></h3>
       <div class="contact-row"><span id="rowRest"></span><a href="tel:256">256</a></div>
@@ -490,6 +500,7 @@ footer b{color:var(--gold);font-weight:600}
     <div class="top"><h1 id="meTitle"></h1></div>
     <div id="meBody"></div>
     <div class="track-slot"></div>
+    <div class="rate-slot"></div>
     <div id="meOrders"></div>
   </div></div></section>
 
@@ -533,12 +544,12 @@ footer b{color:var(--gold);font-weight:600}
 <script>
 // ---------- ТЕКСТЫ ИНТЕРФЕЙСА ----------
 const UI = {
-ru: { profile:"Профиль", histBtn:"Мои заказы", histEmpty:"Заказов пока нет", histSum:"Потрачено всего", histCount:"Заказов", histNote:"Хранится только на этом телефоне для номера", histLess:"без учёта отменённых", home:"Главная", search:"Найти блюдо или напиток", notFound:"Ничего не нашлось. Попробуйте другое слово.", addOrder:"В корзину", whereTo:"Указать ваши данные", specify:"указать", orQR:"Показать официанту", qrDone:"Официант принял заказ", undo:"Вернуть корзину", g:"г", sending:"Отправляем…", sentTitle:"Заказ отправлен", sentNote:"Номер заказа", tooMany:"Слишком много заказов подряд. Подождите минуту и попробуйте снова.", qrFail:"QR-код не загрузился. Покажите персоналу текст заказа.", orNoTable:"Укажите номер комнаты", grpAlc:"Алкоголь", grpSoft:"Безалкогольное", gStaff:"Персонал", gTitle:"Гость опаздывает на ужин", gHint:"Стрелки или свайп — смена ряда. Пробел или свайп вверх — прыжок (держите для высокого). Вниз — пригнуться. Не дайте персоналу себя догнать.", gScore:"Счёт", gBest:"Рекорд", gStart:"Нажмите, чтобы начать", gOver:"Вас догнали! Счёт", gUnlock:"Игра открыта!", ny:"С Новым годом!", sendOrder:"Сделать заказ", sendFail:"Не удалось отправить, попробуйте ещё раз", restNoNum:"Ресторан", optTable:"Номер стола необязательно", guestName:"Ваше имя", guestPhone:"Телефон", needName:"Укажите ваше имя", needPhone:"Укажите номер телефона полностью", waitCall:"Ожидайте звонка от персонала для подтверждения заказа", geoNote:"Перед отправкой сайт проверит по геолокации, что вы в отеле", geoCheck:"Проверяем…", geoDenied:"Без доступа к геолокации заказать нельзя. Разрешите его этому сайту в настройках браузера и попробуйте ещё раз.", geoFail:"Не удалось определить, где вы. Включите геолокацию на телефоне и попробуйте ещё раз.", geoFar:"Заказать можно только из отеля: Шота Руставели, 111.", noRoom:"Такой комнаты в отеле нет. Проверьте номер.", forget:"Забыть меня", forgetSure:"Точно? Нажмите ещё раз, всё сотрётся", payTitle:"Способ оплаты", payCash:"Наличными", payCard:"Картой", needPay:"Выберите, как будете платить: наличными или картой", closed:"Кухня работает с 10:00 до 22:00", limit:"Не больше 20 порций одного блюда", soldOut:"закончилось", stopErr:"Закончилось: {x}. Уберите из корзины и попробуйте снова.", menuOld:"Меню обновилось. Обновите страницу и попробуйте снова.", noteTitle:"Комментарий к заказу", notePh:"Например: поострее, аллергия на орехи", callBtn:"Позвать официанта", callAgain:"Официанта уже позвали, подождите немного", callSent:"Вызов отправлен, ждём ответа", callGoing:"Официант идёт к вам", stNew:"Отправлен", stAccept:"Готовится", stReady:"Несут", stCancel:"Отменён", cancelNote:"Заказ отменён. Если это ошибка, позвоните в ресторан: 256", guestTitle:"Ваши данные", guestSub:"Заполните, чтобы мы могли принять заказ. Телефон нужен только для его подтверждения.", pRoom:"В номере", pRest:"В ресторане", guestGo:"Продолжить", guestChange:"изменить", guestAsk:"Укажите ваши данные", inRoom:"Комната", inRest:"Стол", guestNumRoomPh:"Номер комнаты, например 305", guestNumRestPh:"Номер стола", backStep:"Назад", showWaiter:"Покажите этот код официанту или бармену", orderTooLong:"Заказ слишком большой для одного кода. Разделите его на два.", tapIng:"Нажмите на ингредиент, чтобы убрать его", without:"без", abv:"Крепость", hintTeapot:"Цена за чайник 0,5 л", perTeapot:"за чайник 0,5 л", out:"Выход", kcal:"Ккал", prot:"Белки", fat:"Жиры", carb:"Углеводы", approx:"Значения ориентировочные, не лабораторные.", clarify:"Рецептура уточняется. ", hintLiter:"Цена за 1 л", perLiter:"за 1 л", hint100:"Цена за 100 г", per100:"за 100 г", hintPiece:"Цена за штуку", perPiece:"за штуку", pickTitle:"Не можете выбрать?", pickSub:"Укажите количество персон, и по салату и второму блюду на каждого добавится в корзину. Веганские позиции отмечены по составу, уточняйте у персонала.", persons:"Персон", vegan:"Питание", regular:"Обычное", veganYes:"Веган", pickBtn:"Подобрать заказ", sub:"Выберите раздел меню", rest:"Ресторан", restDesc:"Блюда, состав, вес и калории", bar:"Бар", barDesc:"Пиво, виски, водка, ром и другое", contacts:"Контакты", cRest:"Ресторан", cBar:"Бар", cRecep:"Ресепшен", notePhone:"Набирайте номера с телефона, который стоит в вашем номере.", back:"← Назад", footer:"Цены указаны в сумах", cart:"Корзина", cartEmpty:"Корзина пуста. Нажмите + у позиции, чтобы добавить.", total:"К оплате", noTip:"Без чаевых", tips:"Чаевые", tipNote:"Чаевые округлены до 1 000 сум. Их можно отдать бармену или официанту наличными.", sum:"Сумма заказа", clear:"Очистить", close:"Закрыть", cur:"сум", tbd:"уточняется", hintBottle:"Цена за бутылку", hint50:"Цена за 50 г", hintPortion:"Цена за порцию", perBottle:"за бутылку", per50:"за 50 г", perPortion:"за порцию", noDesc:"Состав, вес и калорийность скоро добавим.", welcome:"Добро пожаловать" },
-uk: { profile:"Профіль", histBtn:"Мої замовлення", histEmpty:"Замовлень поки немає", histSum:"Витрачено всього", histCount:"Замовлень", histNote:"Зберігається лише на цьому телефоні для номера", histLess:"без скасованих", home:"Головна", search:"Знайти страву або напій", notFound:"Нічого не знайдено. Спробуйте інше слово.", addOrder:"До кошика", whereTo:"Вказати ваші дані", specify:"вказати", orQR:"Показати офіціанту", qrDone:"Офіціант прийняв замовлення", undo:"Повернути кошик", g:"г", sending:"Надсилаємо…", sentTitle:"Замовлення надіслано", sentNote:"Номер замовлення", tooMany:"Забагато замовлень поспіль. Зачекайте хвилину та спробуйте знову.", qrFail:"QR-код не завантажився. Покажіть персоналу текст замовлення.", orNoTable:"Вкажіть номер кімнати", grpAlc:"Алкоголь", grpSoft:"Безалкогольне", gStaff:"Персонал", gTitle:"Гість запізнюється на вечерю", gHint:"Стрілки або свайп — зміна ряду. Пробіл або свайп угору — стрибок (утримуйте для високого). Вниз — пригнутися. Не дайте персоналу себе наздогнати.", gScore:"Рахунок", gBest:"Рекорд", gStart:"Натисніть, щоб почати", gOver:"Вас наздогнали! Рахунок", gUnlock:"Гру відкрито!", ny:"З Новим роком!", sendOrder:"Зробити замовлення", sendFail:"Не вдалося надіслати, спробуйте ще раз", restNoNum:"Ресторан", optTable:"Номер столу необов’язковий", guestName:"Ваше ім’я", guestPhone:"Телефон", needName:"Вкажіть ваше ім’я", needPhone:"Вкажіть номер телефону повністю", waitCall:"Очікуйте дзвінка від персоналу для підтвердження замовлення", geoNote:"Перед надсиланням сайт перевірить за геолокацією, що ви в готелі", geoCheck:"Перевіряємо…", geoDenied:"Без доступу до геолокації замовити не можна. Дозвольте його цьому сайту в налаштуваннях браузера та спробуйте ще раз.", geoFail:"Не вдалося визначити, де ви. Увімкніть геолокацію на телефоні та спробуйте ще раз.", geoFar:"Замовити можна лише з готелю: Шота Руставелі, 111.", noRoom:"Такої кімнати в готелі немає. Перевірте номер.", forget:"Забути мене", forgetSure:"Точно? Натисніть ще раз, усе зітреться", payTitle:"Спосіб оплати", payCash:"Готівкою", payCard:"Карткою", needPay:"Виберіть, як платитимете: готівкою чи карткою", closed:"Кухня працює з 10:00 до 22:00", limit:"Не більше 20 порцій однієї страви", soldOut:"закінчилося", stopErr:"Закінчилося: {x}. Приберіть із кошика та спробуйте знову.", menuOld:"Меню оновилося. Оновіть сторінку та спробуйте знову.", noteTitle:"Коментар до замовлення", notePh:"Наприклад: гостріше, алергія на горіхи", callBtn:"Покликати офіціанта", callAgain:"Офіціанта вже покликали, зачекайте трохи", callSent:"Виклик надіслано, чекаємо на відповідь", callGoing:"Офіціант іде до вас", stNew:"Надіслано", stAccept:"Готується", stReady:"Несуть", stCancel:"Скасовано", cancelNote:"Замовлення скасовано. Якщо це помилка, зателефонуйте в ресторан: 256", guestTitle:"Ваші дані", guestSub:"Заповніть, щоб ми могли прийняти замовлення. Телефон потрібен лише для його підтвердження.", pRoom:"У номері", pRest:"У ресторані", guestGo:"Продовжити", guestChange:"змінити", guestAsk:"Вкажіть ваші дані", inRoom:"Кімната", inRest:"Стіл", guestNumRoomPh:"Номер кімнати, наприклад 305", guestNumRestPh:"Номер столу", backStep:"Назад", showWaiter:"Покажіть цей код офіціанту або бармену", orderTooLong:"Замовлення завелике для одного коду. Розділіть його на два.", tapIng:"Натисніть на інгредієнт, щоб прибрати його", without:"без", abv:"Міцність", hintTeapot:"Ціна за чайник 0,5 л", perTeapot:"за чайник 0,5 л", out:"Вихід", kcal:"Ккал", prot:"Білки", fat:"Жири", carb:"Вуглеводи", approx:"Значення орієнтовні, не лабораторні.", clarify:"Рецептура уточнюється. ", hintLiter:"Ціна за 1 л", perLiter:"за 1 л", hint100:"Ціна за 100 г", per100:"за 100 г", hintPiece:"Ціна за штуку", perPiece:"за штуку", pickTitle:"Не можете вибрати?", pickSub:"Вкажіть кількість осіб, і по салату та другій страві на кожного додасться до кошика. Веганські позиції позначено за складом, уточнюйте в персоналу.", persons:"Осіб", vegan:"Харчування", regular:"Звичайне", veganYes:"Веган", pickBtn:"Підібрати замовлення", sub:"Виберіть розділ меню", rest:"Ресторан", restDesc:"Страви, склад, вага та калорії", bar:"Бар", barDesc:"Пиво, віскі, горілка, ром та інше", contacts:"Контакти", cRest:"Ресторан", cBar:"Бар", cRecep:"Рецепція", notePhone:"Набирайте номери з телефону, який стоїть у вашому номері.", back:"← Назад", footer:"Ціни вказано в сумах", cart:"Кошик", cartEmpty:"Кошик порожній. Натисніть + біля позиції, щоб додати.", total:"До сплати", noTip:"Без чайових", tips:"Чайові", tipNote:"Чайові округлено до 1 000 сум. Їх можна віддати бармену або офіціанту готівкою.", sum:"Сума замовлення", clear:"Очистити", close:"Закрити", cur:"сум", tbd:"уточнюється", hintBottle:"Ціна за пляшку", hint50:"Ціна за 50 г", hintPortion:"Ціна за порцію", perBottle:"за пляшку", per50:"за 50 г", perPortion:"за порцію", noDesc:"Склад, вагу та калорійність скоро додамо.", welcome:"Ласкаво просимо" },
-en: { profile:"Profile", histBtn:"My orders", histEmpty:"No orders yet", histSum:"Total spent", histCount:"Orders", histNote:"Kept only on this phone for the number", histLess:"not counting cancelled", home:"Home", search:"Search food and drinks", notFound:"Nothing found. Try another word.", addOrder:"Add to cart", whereTo:"Enter your details", specify:"set", orQR:"Show to waiter", qrDone:"The waiter took my order", undo:"Restore cart", g:"g", sending:"Sending…", sentTitle:"Order sent", sentNote:"Order number", tooMany:"Too many orders in a row. Please wait a minute and try again.", qrFail:"The QR code did not load. Please show the order text to the staff.", orNoTable:"Enter your room number", grpAlc:"Alcohol", grpSoft:"Non-alcoholic", gStaff:"Staff", gTitle:"The guest is late for dinner", gHint:"Arrows or swipe to change lane. Space or swipe up to jump (hold for higher). Down to slide. Don't let the staff catch you.", gScore:"Score", gBest:"Best", gStart:"Tap to start", gOver:"Caught! Score", gUnlock:"Game unlocked!", ny:"Happy New Year!", sendOrder:"Place order", sendFail:"Could not send, please try again", restNoNum:"Restaurant", optTable:"Table number is optional", guestName:"Your name", guestPhone:"Phone number", needName:"Please enter your name", needPhone:"Please enter your full phone number", waitCall:"Please wait for a call from our staff to confirm your order", geoNote:"Before sending, the site checks your location to confirm you are at the hotel", geoCheck:"Checking…", geoDenied:"You can't order without location access. Allow it for this site in your browser settings and try again.", geoFail:"We couldn't find your location. Turn on location on your phone and try again.", geoFar:"You can only order from inside the hotel: 111 Shota Rustaveli Street.", noRoom:"There is no such room in the hotel. Please check the number.", forget:"Forget me", forgetSure:"Sure? Tap again to erase everything", payTitle:"Payment method", payCash:"Cash", payCard:"Card", needPay:"Please choose how you will pay: cash or card", closed:"The kitchen is open from 10:00 to 22:00", limit:"No more than 20 portions of one dish", soldOut:"sold out", stopErr:"Sold out: {x}. Remove it from the cart and try again.", menuOld:"The menu has been updated. Refresh the page and try again.", noteTitle:"Note for the kitchen", notePh:"For example: extra spicy, nut allergy", callBtn:"Call a waiter", callAgain:"A waiter has already been called, please wait a moment", callSent:"Call sent, waiting for a reply", callGoing:"A waiter is on the way", stNew:"Sent", stAccept:"Being prepared", stReady:"On its way", stCancel:"Cancelled", cancelNote:"The order was cancelled. If this is a mistake, call the restaurant: 256", guestTitle:"Your details", guestSub:"Please fill this in so we can take your order. Your phone is only used to confirm it.", pRoom:"In my room", pRest:"In the restaurant", guestGo:"Continue", guestChange:"change", guestAsk:"Enter your details", inRoom:"Room", inRest:"Table", guestNumRoomPh:"Room number, e.g. 305", guestNumRestPh:"Table number", backStep:"Back", showWaiter:"Show this code to the waiter or bartender", orderTooLong:"The order is too large for one code. Please split it in two.", tapIng:"Tap an ingredient to remove it", without:"without", abv:"ABV", hintTeapot:"Price per 0.5 L teapot", perTeapot:"per 0.5 L teapot", out:"Yield", kcal:"kcal", prot:"Protein", fat:"Fat", carb:"Carbs", approx:"Values are approximate, not lab-tested.", clarify:"Recipe to be confirmed. ", hintLiter:"Price per 1 L", perLiter:"per 1 L", hint100:"Price per 100 g", per100:"per 100 g", hintPiece:"Price per piece", perPiece:"per piece", pickTitle:"Can't decide?", pickSub:"Choose the number of guests and we'll add a salad and a main course for each person to your cart. Vegan dishes are based on ingredients; please check with staff.", persons:"Guests", vegan:"Diet", regular:"Regular", veganYes:"Vegan", pickBtn:"Pick my order", sub:"Choose a section", rest:"Restaurant", restDesc:"Dishes, ingredients, weight and calories", bar:"Bar", barDesc:"Beer, whisky, vodka, rum and more", contacts:"Contacts", cRest:"Restaurant", cBar:"Bar", cRecep:"Reception", notePhone:"Please dial the numbers from the phone in your room.", back:"← Back", footer:"Prices in UZS", cart:"Cart", cartEmpty:"Your cart is empty. Tap + on an item to add it.", total:"To pay", noTip:"No tip", tips:"Tip", tipNote:"Tips are rounded to the nearest 1,000 UZS. You can give them to the bartender or waiter in cash.", sum:"Order total", clear:"Clear", close:"Close", cur:"UZS", tbd:"TBA", hintBottle:"Price per bottle", hint50:"Price per 50 g", hintPortion:"Price per portion", perBottle:"per bottle", per50:"per 50 g", perPortion:"per portion", noDesc:"Ingredients, weight and calories coming soon.", welcome:"Welcome" },
-uz: { profile:"Profil", histBtn:"Buyurtmalarim", histEmpty:"Hozircha buyurtma yo'q", histSum:"Jami sarflandi", histCount:"Buyurtmalar", histNote:"Faqat shu telefonda saqlanadi, raqam:", histLess:"bekor qilinganlarsiz", home:"Asosiy", search:"Taom yoki ichimlik qidirish", notFound:"Hech narsa topilmadi. Boshqa so'z yozing.", addOrder:"Savatga", whereTo:"Ma'lumotlarni kiritish", specify:"ko'rsatish", orQR:"Ofitsiantga ko'rsatish", qrDone:"Ofitsiant buyurtmani oldi", undo:"Savatni qaytarish", g:"g", sending:"Yuborilmoqda…", sentTitle:"Buyurtma yuborildi", sentNote:"Buyurtma raqami", tooMany:"Ketma-ket juda ko'p buyurtma. Bir daqiqa kutib, qayta urining.", qrFail:"QR kod yuklanmadi. Buyurtma matnini xodimga ko'rsating.", orNoTable:"Xona raqamini kiriting", grpAlc:"Alkogol", grpSoft:"Alkogolsiz", gStaff:"Xodimlar", gTitle:"Mehmon kechki ovqatga kechikmoqda", gHint:"Strelkalar yoki surish — qator. Probel yoki yuqoriga surish — sakrash (ushlab turing). Pastga — egilish. Xodimlar sizni ushlamasin.", gScore:"Ball", gBest:"Rekord", gStart:"Boshlash uchun bosing", gOver:"Sizni ushlashdi! Ball", gUnlock:"O'yin ochildi!", ny:"Yangi yil bilan!", sendOrder:"Buyurtma berish", sendFail:"Yuborib bo\'lmadi, qayta urining", restNoNum:"Restoran", optTable:"Stol raqami ixtiyoriy", guestName:"Ismingiz", guestPhone:"Telefon raqami", needName:"Ismingizni kiriting", needPhone:"Telefon raqamini to'liq kiriting", waitCall:"Buyurtmani tasdiqlash uchun xodimimiz qo'ng'irog'ini kuting", geoNote:"Yuborishdan oldin sayt geolokatsiya orqali mehmonxonada ekaningizni tekshiradi", geoCheck:"Tekshirilmoqda…", geoDenied:"Geolokatsiyaga ruxsatsiz buyurtma berib bo'lmaydi. Brauzer sozlamalarida ushbu saytga ruxsat bering va qayta urinib ko'ring.", geoFail:"Joylashuvingizni aniqlab bo'lmadi. Telefonda geolokatsiyani yoqing va qayta urinib ko'ring.", geoFar:"Faqat mehmonxonadan buyurtma berish mumkin: Shota Rustaveli, 111.", noRoom:"Mehmonxonada bunday xona yo'q. Raqamni tekshiring.", forget:"Meni unutish", forgetSure:"Aniqmi? Hammasini o'chirish uchun yana bosing", payTitle:"To'lov usuli", payCash:"Naqd", payCard:"Karta", needPay:"To'lov usulini tanlang: naqd yoki karta", closed:"Oshxona 10:00 dan 22:00 gacha ishlaydi", limit:"Bitta taomdan 20 portsiyadan ko'p emas", soldOut:"tugadi", stopErr:"Tugadi: {x}. Savatdan olib tashlang va qayta urinib ko'ring.", menuOld:"Menyu yangilandi. Sahifani yangilang va qayta urinib ko'ring.", noteTitle:"Buyurtmaga izoh", notePh:"Masalan: achchiqroq, yong'oqqa allergiya", callBtn:"Ofitsiantni chaqirish", callAgain:"Ofitsiant allaqachon chaqirilgan, biroz kuting", callSent:"Chaqiruv yuborildi, javob kutilmoqda", callGoing:"Ofitsiant yo'lda", stNew:"Yuborildi", stAccept:"Tayyorlanmoqda", stReady:"Olib kelinmoqda", stCancel:"Bekor qilindi", cancelNote:"Buyurtma bekor qilindi. Agar bu xato bo'lsa, restoranga qo'ng'iroq qiling: 256", guestTitle:"Ma'lumotlaringiz", guestSub:"Buyurtmani qabul qilishimiz uchun to'ldiring. Telefon faqat buyurtmani tasdiqlash uchun kerak.", pRoom:"Xonada", pRest:"Restoranda", guestGo:"Davom etish", guestChange:"o'zgartirish", guestAsk:"Ma'lumotlaringizni kiriting", inRoom:"Xona", inRest:"Stol", guestNumRoomPh:"Xona raqami, masalan 305", guestNumRestPh:"Stol raqami", backStep:"Orqaga", showWaiter:"Ushbu kodni ofitsiant yoki barmenga ko'rsating", orderTooLong:"Buyurtma bitta kod uchun juda katta. Ikkitaga bo'ling.", tapIng:"Ingredientga bosing, olib tashlash uchun", without:"siz", abv:"Mustahkamlik", hintTeapot:"0,5 l choynak narxi", perTeapot:"0,5 l choynak", out:"Chiqish", kcal:"kkal", prot:"Oqsil", fat:"Yog'", carb:"Uglevod", approx:"Qiymatlar taxminiy, laboratoriya tekshiruvidan o'tmagan.", clarify:"Retsept aniqlanmoqda. ", hintLiter:"1 l uchun narx", perLiter:"1 l", hint100:"100 g uchun narx", per100:"100 g", hintPiece:"Bir dona narxi", perPiece:"dona", pickTitle:"Tanlay olmayapsizmi?", pickSub:"Kishilar sonini tanlang, har bir kishi uchun salat va asosiy taom savatga qo'shiladi. Vegan pozitsiyalar tarkibi bo'yicha belgilangan, xodimdan aniqlang.", persons:"Kishi", vegan:"Ovqatlanish", regular:"Oddiy", veganYes:"Vegan", pickBtn:"Buyurtmani tanlash", sub:"Bo'limni tanlang", rest:"Restoran", restDesc:"Taomlar, tarkibi, og'irligi va kaloriyasi", bar:"Bar", barDesc:"Pivo, viski, vodka, rom va boshqalar", contacts:"Kontaktlar", cRest:"Restoran", cBar:"Bar", cRecep:"Qabulxona", notePhone:"Raqamlarni xonangizdagi telefondan terib oling.", back:"← Orqaga", footer:"Narxlar so'mda", cart:"Savat", cartEmpty:"Savat bo'sh. Qo'shish uchun pozitsiya yonidagi + tugmasini bosing.", total:"To'lovga", noTip:"Choychaqasiz", tips:"Choychaqa", tipNote:"Choychaqa 1 000 so'mgacha yaxlitlanadi. Uni barmen yoki ofitsiantga naqd pulda berishingiz mumkin.", sum:"Buyurtma summasi", clear:"Tozalash", close:"Yopish", cur:"so'm", tbd:"aniqlanmoqda", hintBottle:"Bir shisha narxi", hint50:"50 g uchun narx", hintPortion:"Bir porsiya narxi", perBottle:"bir shisha", per50:"50 g", perPortion:"porsiya", noDesc:"Tarkibi, og'irligi va kaloriyasi tez orada qo'shiladi.", welcome:"Xush kelibsiz" },
-  zh: { profile:"个人中心", histBtn:"我的订单", histEmpty:"暂无订单", histSum:"总消费", histCount:"订单数", histNote:"仅保存在本手机上，号码：", histLess:"不含已取消", home:"首页", search:"搜索菜品或饮品", notFound:"未找到，请换个词试试。", addOrder:"加入购物车", whereTo:"填写您的信息", specify:"填写", orQR:"出示给服务员", qrDone:"服务员已接单", undo:"恢复购物车", g:"克", sending:"正在发送…", sentTitle:"订单已发送", sentNote:"订单号", tooMany:"连续下单过多，请等一分钟后再试。", qrFail:"二维码未能加载，请向工作人员出示订单文字。", orNoTable:"请输入房间号", sendOrder:"下单", sendFail:"发送失败，请重试", backStep:"返回", grpAlc:"酒类", grpSoft:"无酒精", ny:"新年快乐！", guestName:"您的姓名", guestPhone:"电话号码", needName:"请填写您的姓名", needPhone:"请填写完整的电话号码", waitCall:"请等待工作人员来电确认订单", geoNote:"发送前，网站会通过定位确认您在酒店内", geoCheck:"正在确认…", geoDenied:"未开启定位权限无法下单。请在浏览器设置中允许本网站获取位置，然后重试。", geoFail:"无法确定您的位置。请打开手机定位后重试。", geoFar:"只能在酒店内下单：Shota Rustaveli 街 111 号。", noRoom:"酒店没有这个房间，请检查房间号。", forget:"清除我的信息", forgetSure:"确定吗？再点一次将全部清除", payTitle:"付款方式", payCash:"现金", payCard:"刷卡", needPay:"请选择付款方式：现金或刷卡", closed:"厨房营业时间为 10:00 至 22:00", limit:"每道菜最多 20 份", soldOut:"已售完", stopErr:"已售完：{x}。请从购物车中移除后重试。", menuOld:"菜单已更新，请刷新页面后重试。", noteTitle:"订单备注", notePh:"例如：多放辣、对坚果过敏", callBtn:"呼叫服务员", callAgain:"已呼叫服务员，请稍候", callSent:"已发送呼叫，等待回复", callGoing:"服务员正在过来", stNew:"已发送", stAccept:"制作中", stReady:"正在送来", stCancel:"已取消", cancelNote:"订单已取消。如有误，请致电餐厅：256", guestTitle:"您的信息", guestSub:"请填写以下信息以便我们接单。电话仅用于确认订单。", pRoom:"在房间", pRest:"在餐厅", guestGo:"继续", guestChange:"修改", guestAsk:"请填写您的信息", inRoom:"房间", inRest:"桌号", guestNumRoomPh:"房间号，例如 305", guestNumRestPh:"桌号", optTable:"桌号可不填", restNoNum:"餐厅", pickTitle:"拿不定主意？", pickSub:"选择人数，每位顾客会自动加入一份沙拉和一份主菜。素食菜品按配料标注，请向工作人员确认。", persons:"人数", vegan:"饮食", regular:"普通", veganYes:"素食", pickBtn:"自动选餐", sub:"请选择菜单类别", rest:"餐厅", restDesc:"菜品、配料、重量与热量", bar:"酒吧", barDesc:"啤酒、威士忌、伏特加、朗姆酒等", contacts:"联系方式", cRest:"餐厅", cBar:"酒吧", cRecep:"前台", notePhone:"请使用房间内的电话拨打以上号码。", back:"← 返回", footer:"价格单位：苏姆", cart:"购物车", cartEmpty:"购物车是空的。点击商品旁的 + 即可添加。", total:"应付金额", noTip:"不付小费", tips:"小费", tipNote:"小费按1000苏姆取整，可以现金支付给酒保或服务员。", sum:"订单金额", clear:"清空", close:"关闭", cur:"苏姆", tbd:"待定", hintBottle:"每瓶价格", hint50:"每50克价格", hintPortion:"每份价格", perBottle:"每瓶", per50:"每50克", perPortion:"每份", noDesc:"配料、重量和热量即将添加。", welcome:"欢迎光临", hintLiter:"每升价格", perLiter:"每升", hint100:"每100克价格", per100:"每100克", hintPiece:"每件价格", perPiece:"每件", abv:"酒精度", hintTeapot:"每0.5升茶壶价格", perTeapot:"每0.5升茶壶", tapIng:"点击配料即可移除", without:"不要", out:"份量", kcal:"热量", prot:"蛋白质", fat:"脂肪", carb:"碳水化合物", approx:"数值为估算，并非实验室检测。", clarify:"配方待确认。", showWaiter:"请将此二维码出示给服务员或酒保", orderTooLong:"订单太大，无法生成一个二维码，请分成两个订单。" },
-  ja: { profile:"プロフィール", histBtn:"注文履歴", histEmpty:"まだ注文がありません", histSum:"合計利用額", histCount:"注文数", histNote:"この端末にのみ保存されます。番号：", histLess:"キャンセル分を除く", home:"ホーム", search:"料理・飲み物を検索", notFound:"見つかりませんでした。別の言葉でお試しください。", addOrder:"カートに追加", whereTo:"お客様情報を入力", specify:"入力", orQR:"ウェイターに見せる", qrDone:"ウェイターが注文を受けました", undo:"カートを元に戻す", g:"g", sending:"送信中…", sentTitle:"注文を送信しました", sentNote:"注文番号", tooMany:"注文が続きすぎています。1分ほど待ってからもう一度お試しください。", qrFail:"QRコードを読み込めませんでした。注文内容をスタッフにお見せください。", orNoTable:"部屋番号を入力してください", sendOrder:"注文する", sendFail:"送信できませんでした。もう一度お試しください", backStep:"戻る", grpAlc:"お酒", grpSoft:"ノンアルコール", ny:"明けましておめでとうございます！", guestName:"お名前", guestPhone:"電話番号", needName:"お名前を入力してください", needPhone:"電話番号を正しく入力してください", waitCall:"ご注文確認のため、スタッフからのお電話をお待ちください", geoNote:"送信前に、位置情報でホテル内にいらっしゃることを確認します", geoCheck:"確認中…", geoDenied:"位置情報の許可がないと注文できません。ブラウザの設定でこのサイトに許可してから、もう一度お試しください。", geoFail:"現在地を確認できませんでした。スマートフォンの位置情報をオンにして、もう一度お試しください。", geoFar:"ご注文はホテル内からのみ可能です：Shota Rustaveli 111。", noRoom:"該当する客室がありません。部屋番号をご確認ください。", forget:"私の情報を消去", forgetSure:"よろしいですか？もう一度押すとすべて消去されます", payTitle:"お支払い方法", payCash:"現金", payCard:"カード", needPay:"お支払い方法を選択してください：現金またはカード", closed:"厨房の営業時間は10:00～22:00です", limit:"1品につき20人前までです", soldOut:"売り切れ", stopErr:"売り切れ：{x}。カートから削除して、もう一度お試しください。", menuOld:"メニューが更新されました。ページを更新して、もう一度お試しください。", noteTitle:"ご注文の備考", notePh:"例：辛めに、ナッツアレルギー", callBtn:"スタッフを呼ぶ", callAgain:"すでにスタッフを呼んでいます。少々お待ちください", callSent:"呼び出しを送信しました。返答をお待ちください", callGoing:"スタッフが向かっています", stNew:"送信済み", stAccept:"調理中", stReady:"お届け中", stCancel:"キャンセル", cancelNote:"ご注文はキャンセルされました。お心当たりがない場合は、レストラン（256）へお電話ください", guestTitle:"お客様情報", guestSub:"ご注文を承るためにご入力ください。電話番号はご注文の確認にのみ使用します。", pRoom:"客室にいます", pRest:"レストランにいます", guestGo:"次へ", guestChange:"変更", guestAsk:"お客様情報を入力してください", inRoom:"部屋", inRest:"テーブル", guestNumRoomPh:"部屋番号（例：305）", guestNumRestPh:"テーブル番号", optTable:"テーブル番号は任意です", restNoNum:"レストラン", pickTitle:"選べませんか？", pickSub:"人数を選ぶと、お一人ごとにサラダとメイン料理がカートに追加されます。ヴィーガン料理は材料をもとに表示しています。スタッフにご確認ください。", persons:"人数", vegan:"食事", regular:"通常", veganYes:"ヴィーガン", pickBtn:"おまかせで注文", sub:"メニューをお選びください", rest:"レストラン", restDesc:"料理・材料・重量・カロリー", bar:"バー", barDesc:"ビール、ウイスキー、ウォッカ、ラムなど", contacts:"連絡先", cRest:"レストラン", cBar:"バー", cRecep:"フロント", notePhone:"客室の電話から上記の番号におかけください。", back:"← 戻る", footer:"価格はスム建て", cart:"カート", cartEmpty:"カートは空です。商品の + を押して追加してください。", total:"お支払い額", noTip:"チップなし", tips:"チップ", tipNote:"チップは1,000スム単位で調整されます。バーテンダーやウェイターに現金でお渡しいただけます。", sum:"注文金額", clear:"クリア", close:"閉じる", cur:"スム", tbd:"未定", hintBottle:"1本あたりの価格", hint50:"50gあたりの価格", hintPortion:"1人前の価格", perBottle:"1本", per50:"50g", perPortion:"1人前", noDesc:"材料・重量・カロリーは近日追加予定です。", welcome:"ようこそ", hintLiter:"1リットルあたりの価格", perLiter:"1リットル", hint100:"100gあたりの価格", per100:"100g", hintPiece:"1個あたりの価格", perPiece:"1個", abv:"アルコール度数", hintTeapot:"0.5Lポットの価格", perTeapot:"0.5Lポット", tapIng:"材料をタップすると取り除けます", without:"抜き", out:"重量", kcal:"カロリー", prot:"タンパク質", fat:"脂質", carb:"炭水化物", approx:"数値は目安で、実験室での測定値ではありません。", clarify:"レシピは確認中です。", showWaiter:"このQRコードをウェイターまたはバーテンダーにお見せください", orderTooLong:"注文が1つのコードには大きすぎます。2つに分けてください。" }
+ru: { etaAt:"Принесём примерно к", svcBtn:"Услуги в номер", svcClean:"Уборка номера", svcTowels:"Полотенца", svcTaxi:"Вызвать такси", svcLate:"Поздний выезд", svcPick:"Что нужно?", svcNote:"Например: время, сколько полотенец, куда ехать", svcSend:"Отправить", svcSent:"отправлено", svcTaken:"принято, скоро займёмся", svcNeed:"Выберите, что нужно", svcRoom:"Для этого укажите номер комнаты", svcAgain:"Уже отправили, ждём ответа", rateAsk:"Как вам заказ", rateNote:"Что понравилось или что исправить? Необязательно", rateSend:"Отправить оценку", rateThanks:"Спасибо за оценку!", stars:"из 5", withThis:"С этим берут", again:"Повторить", gone:"Сейчас нет", priceNew:"Цены обновились. Проверьте сумму и отправьте ещё раз", hide:"Скрыть", profile:"Профиль", histBtn:"Мои заказы", histEmpty:"Заказов пока нет", histSum:"Потрачено всего", histCount:"Заказов", histNote:"Хранится только на этом телефоне для номера", histLess:"без учёта отменённых", home:"Главная", search:"Найти блюдо или напиток", notFound:"Ничего не нашлось. Попробуйте другое слово.", addOrder:"В корзину", whereTo:"Указать ваши данные", specify:"указать", orQR:"Показать официанту", qrDone:"Официант принял заказ", undo:"Вернуть корзину", g:"г", sending:"Отправляем…", sentTitle:"Заказ отправлен", sentNote:"Номер заказа", tooMany:"Слишком много заказов подряд. Подождите минуту и попробуйте снова.", qrFail:"QR-код не загрузился. Покажите персоналу текст заказа.", orNoTable:"Укажите номер комнаты", grpAlc:"Алкоголь", grpSoft:"Безалкогольное", gStaff:"Персонал", gTitle:"Гость опаздывает на ужин", gHint:"Стрелки или свайп — смена ряда. Пробел или свайп вверх — прыжок (держите для высокого). Вниз — пригнуться. Не дайте персоналу себя догнать.", gScore:"Счёт", gBest:"Рекорд", gStart:"Нажмите, чтобы начать", gOver:"Вас догнали! Счёт", gUnlock:"Игра открыта!", ny:"С Новым годом!", sendOrder:"Сделать заказ", sendFail:"Не удалось отправить, попробуйте ещё раз", restNoNum:"Ресторан", optTable:"Номер стола необязательно", guestName:"Ваше имя", guestPhone:"Телефон", needName:"Укажите ваше имя", needPhone:"Укажите номер телефона полностью", waitCall:"Ожидайте звонка от персонала для подтверждения заказа", geoNote:"Перед отправкой сайт проверит по геолокации, что вы в отеле", geoCheck:"Проверяем…", geoDenied:"Без доступа к геолокации заказать нельзя. Разрешите его этому сайту в настройках браузера и попробуйте ещё раз.", geoFail:"Не удалось определить, где вы. Включите геолокацию на телефоне и попробуйте ещё раз.", geoFar:"Заказать можно только из отеля: Шота Руставели, 111.", noRoom:"Такой комнаты в отеле нет. Проверьте номер.", forget:"Забыть меня", forgetSure:"Точно? Нажмите ещё раз, всё сотрётся", payTitle:"Способ оплаты", payCash:"Наличными", payCard:"Картой", needPay:"Выберите, как будете платить: наличными или картой", closed:"Кухня работает с 10:00 до 22:00", limit:"Не больше 20 порций одного блюда", soldOut:"закончилось", stopErr:"Закончилось: {x}. Уберите из корзины и попробуйте снова.", menuOld:"Меню обновилось. Обновите страницу и попробуйте снова.", noteTitle:"Комментарий к заказу", notePh:"Например: поострее, аллергия на орехи", callBtn:"Позвать официанта", callAgain:"Официанта уже позвали, подождите немного", callSent:"Вызов отправлен, ждём ответа", callGoing:"Официант идёт к вам", stNew:"Отправлен", stAccept:"Готовится", stReady:"Несут", stCancel:"Отменён", cancelNote:"Заказ отменён. Если это ошибка, позвоните в ресторан: 256", guestTitle:"Ваши данные", guestSub:"Заполните, чтобы мы могли принять заказ. Телефон нужен только для его подтверждения.", pRoom:"В номере", pRest:"В ресторане", guestGo:"Продолжить", guestChange:"изменить", guestAsk:"Укажите ваши данные", inRoom:"Комната", inRest:"Стол", guestNumRoomPh:"Номер комнаты, например 305", guestNumRestPh:"Номер стола", backStep:"Назад", showWaiter:"Покажите этот код официанту или бармену", orderTooLong:"Заказ слишком большой для одного кода. Разделите его на два.", tapIng:"Нажмите на ингредиент, чтобы убрать его", without:"без", abv:"Крепость", hintTeapot:"Цена за чайник 0,5 л", perTeapot:"за чайник 0,5 л", out:"Выход", kcal:"Ккал", prot:"Белки", fat:"Жиры", carb:"Углеводы", approx:"Значения ориентировочные, не лабораторные.", clarify:"Рецептура уточняется. ", hintLiter:"Цена за 1 л", perLiter:"за 1 л", hint100:"Цена за 100 г", per100:"за 100 г", hintPiece:"Цена за штуку", perPiece:"за штуку", pickTitle:"Не можете выбрать?", pickSub:"Укажите количество персон, и по салату и второму блюду на каждого добавится в корзину. Веганские позиции отмечены по составу, уточняйте у персонала.", persons:"Персон", vegan:"Питание", regular:"Обычное", veganYes:"Веган", pickBtn:"Подобрать заказ", sub:"Выберите раздел меню", rest:"Ресторан", restDesc:"Блюда, состав, вес и калории", bar:"Бар", barDesc:"Пиво, виски, водка, ром и другое", contacts:"Контакты", cRest:"Ресторан", cBar:"Бар", cRecep:"Ресепшен", notePhone:"Набирайте номера с телефона, который стоит в вашем номере.", back:"← Назад", footer:"Цены указаны в сумах", cart:"Корзина", cartEmpty:"Корзина пуста. Нажмите + у позиции, чтобы добавить.", total:"К оплате", noTip:"Без чаевых", tips:"Чаевые", tipNote:"Чаевые округлены до 1 000 сум. Их можно отдать бармену или официанту наличными.", sum:"Сумма заказа", clear:"Очистить", close:"Закрыть", cur:"сум", tbd:"уточняется", hintBottle:"Цена за бутылку", hint50:"Цена за 50 г", hintPortion:"Цена за порцию", perBottle:"за бутылку", per50:"за 50 г", perPortion:"за порцию", noDesc:"Состав, вес и калорийность скоро добавим.", welcome:"Добро пожаловать" },
+uk: { etaAt:"Принесемо приблизно до", svcBtn:"Послуги в номер", svcClean:"Прибирання номера", svcTowels:"Рушники", svcTaxi:"Викликати таксі", svcLate:"Пізній виїзд", svcPick:"Що потрібно?", svcNote:"Наприклад: час, скільки рушників, куди їхати", svcSend:"Надіслати", svcSent:"надіслано", svcTaken:"прийнято, скоро займемося", svcNeed:"Виберіть, що потрібно", svcRoom:"Для цього вкажіть номер кімнати", svcAgain:"Уже надіслали, чекаємо на відповідь", rateAsk:"Як вам замовлення", rateNote:"Що сподобалося або що виправити? Необов’язково", rateSend:"Надіслати оцінку", rateThanks:"Дякуємо за оцінку!", stars:"з 5", withThis:"З цим беруть", again:"Повторити", gone:"Зараз немає", priceNew:"Ціни оновилися. Перевірте суму та надішліть ще раз", hide:"Сховати", profile:"Профіль", histBtn:"Мої замовлення", histEmpty:"Замовлень поки немає", histSum:"Витрачено всього", histCount:"Замовлень", histNote:"Зберігається лише на цьому телефоні для номера", histLess:"без скасованих", home:"Головна", search:"Знайти страву або напій", notFound:"Нічого не знайдено. Спробуйте інше слово.", addOrder:"До кошика", whereTo:"Вказати ваші дані", specify:"вказати", orQR:"Показати офіціанту", qrDone:"Офіціант прийняв замовлення", undo:"Повернути кошик", g:"г", sending:"Надсилаємо…", sentTitle:"Замовлення надіслано", sentNote:"Номер замовлення", tooMany:"Забагато замовлень поспіль. Зачекайте хвилину та спробуйте знову.", qrFail:"QR-код не завантажився. Покажіть персоналу текст замовлення.", orNoTable:"Вкажіть номер кімнати", grpAlc:"Алкоголь", grpSoft:"Безалкогольне", gStaff:"Персонал", gTitle:"Гість запізнюється на вечерю", gHint:"Стрілки або свайп — зміна ряду. Пробіл або свайп угору — стрибок (утримуйте для високого). Вниз — пригнутися. Не дайте персоналу себе наздогнати.", gScore:"Рахунок", gBest:"Рекорд", gStart:"Натисніть, щоб почати", gOver:"Вас наздогнали! Рахунок", gUnlock:"Гру відкрито!", ny:"З Новим роком!", sendOrder:"Зробити замовлення", sendFail:"Не вдалося надіслати, спробуйте ще раз", restNoNum:"Ресторан", optTable:"Номер столу необов’язковий", guestName:"Ваше ім’я", guestPhone:"Телефон", needName:"Вкажіть ваше ім’я", needPhone:"Вкажіть номер телефону повністю", waitCall:"Очікуйте дзвінка від персоналу для підтвердження замовлення", geoNote:"Перед надсиланням сайт перевірить за геолокацією, що ви в готелі", geoCheck:"Перевіряємо…", geoDenied:"Без доступу до геолокації замовити не можна. Дозвольте його цьому сайту в налаштуваннях браузера та спробуйте ще раз.", geoFail:"Не вдалося визначити, де ви. Увімкніть геолокацію на телефоні та спробуйте ще раз.", geoFar:"Замовити можна лише з готелю: Шота Руставелі, 111.", noRoom:"Такої кімнати в готелі немає. Перевірте номер.", forget:"Забути мене", forgetSure:"Точно? Натисніть ще раз, усе зітреться", payTitle:"Спосіб оплати", payCash:"Готівкою", payCard:"Карткою", needPay:"Виберіть, як платитимете: готівкою чи карткою", closed:"Кухня працює з 10:00 до 22:00", limit:"Не більше 20 порцій однієї страви", soldOut:"закінчилося", stopErr:"Закінчилося: {x}. Приберіть із кошика та спробуйте знову.", menuOld:"Меню оновилося. Оновіть сторінку та спробуйте знову.", noteTitle:"Коментар до замовлення", notePh:"Наприклад: гостріше, алергія на горіхи", callBtn:"Покликати офіціанта", callAgain:"Офіціанта вже покликали, зачекайте трохи", callSent:"Виклик надіслано, чекаємо на відповідь", callGoing:"Офіціант іде до вас", stNew:"Надіслано", stAccept:"Готується", stReady:"Несуть", stCancel:"Скасовано", cancelNote:"Замовлення скасовано. Якщо це помилка, зателефонуйте в ресторан: 256", guestTitle:"Ваші дані", guestSub:"Заповніть, щоб ми могли прийняти замовлення. Телефон потрібен лише для його підтвердження.", pRoom:"У номері", pRest:"У ресторані", guestGo:"Продовжити", guestChange:"змінити", guestAsk:"Вкажіть ваші дані", inRoom:"Кімната", inRest:"Стіл", guestNumRoomPh:"Номер кімнати, наприклад 305", guestNumRestPh:"Номер столу", backStep:"Назад", showWaiter:"Покажіть цей код офіціанту або бармену", orderTooLong:"Замовлення завелике для одного коду. Розділіть його на два.", tapIng:"Натисніть на інгредієнт, щоб прибрати його", without:"без", abv:"Міцність", hintTeapot:"Ціна за чайник 0,5 л", perTeapot:"за чайник 0,5 л", out:"Вихід", kcal:"Ккал", prot:"Білки", fat:"Жири", carb:"Вуглеводи", approx:"Значення орієнтовні, не лабораторні.", clarify:"Рецептура уточнюється. ", hintLiter:"Ціна за 1 л", perLiter:"за 1 л", hint100:"Ціна за 100 г", per100:"за 100 г", hintPiece:"Ціна за штуку", perPiece:"за штуку", pickTitle:"Не можете вибрати?", pickSub:"Вкажіть кількість осіб, і по салату та другій страві на кожного додасться до кошика. Веганські позиції позначено за складом, уточнюйте в персоналу.", persons:"Осіб", vegan:"Харчування", regular:"Звичайне", veganYes:"Веган", pickBtn:"Підібрати замовлення", sub:"Виберіть розділ меню", rest:"Ресторан", restDesc:"Страви, склад, вага та калорії", bar:"Бар", barDesc:"Пиво, віскі, горілка, ром та інше", contacts:"Контакти", cRest:"Ресторан", cBar:"Бар", cRecep:"Рецепція", notePhone:"Набирайте номери з телефону, який стоїть у вашому номері.", back:"← Назад", footer:"Ціни вказано в сумах", cart:"Кошик", cartEmpty:"Кошик порожній. Натисніть + біля позиції, щоб додати.", total:"До сплати", noTip:"Без чайових", tips:"Чайові", tipNote:"Чайові округлено до 1 000 сум. Їх можна віддати бармену або офіціанту готівкою.", sum:"Сума замовлення", clear:"Очистити", close:"Закрити", cur:"сум", tbd:"уточнюється", hintBottle:"Ціна за пляшку", hint50:"Ціна за 50 г", hintPortion:"Ціна за порцію", perBottle:"за пляшку", per50:"за 50 г", perPortion:"за порцію", noDesc:"Склад, вагу та калорійність скоро додамо.", welcome:"Ласкаво просимо" },
+en: { etaAt:"Expected around", svcBtn:"Room services", svcClean:"Room cleaning", svcTowels:"Towels", svcTaxi:"Call a taxi", svcLate:"Late check-out", svcPick:"What do you need?", svcNote:"For example: time, number of towels, destination", svcSend:"Send", svcSent:"sent", svcTaken:"accepted, we are on it", svcNeed:"Choose what you need", svcRoom:"Please enter your room number for this", svcAgain:"Already sent, waiting for a reply", rateAsk:"How was your order", rateNote:"What did you like, or what should we fix? Optional", rateSend:"Send rating", rateThanks:"Thank you for your rating!", stars:"out of 5", withThis:"Goes well with", again:"Order again", gone:"Not available now", priceNew:"Prices have changed. Check the total and send again", hide:"Hide", profile:"Profile", histBtn:"My orders", histEmpty:"No orders yet", histSum:"Total spent", histCount:"Orders", histNote:"Kept only on this phone for the number", histLess:"not counting cancelled", home:"Home", search:"Search food and drinks", notFound:"Nothing found. Try another word.", addOrder:"Add to cart", whereTo:"Enter your details", specify:"set", orQR:"Show to waiter", qrDone:"The waiter took my order", undo:"Restore cart", g:"g", sending:"Sending…", sentTitle:"Order sent", sentNote:"Order number", tooMany:"Too many orders in a row. Please wait a minute and try again.", qrFail:"The QR code did not load. Please show the order text to the staff.", orNoTable:"Enter your room number", grpAlc:"Alcohol", grpSoft:"Non-alcoholic", gStaff:"Staff", gTitle:"The guest is late for dinner", gHint:"Arrows or swipe to change lane. Space or swipe up to jump (hold for higher). Down to slide. Don't let the staff catch you.", gScore:"Score", gBest:"Best", gStart:"Tap to start", gOver:"Caught! Score", gUnlock:"Game unlocked!", ny:"Happy New Year!", sendOrder:"Place order", sendFail:"Could not send, please try again", restNoNum:"Restaurant", optTable:"Table number is optional", guestName:"Your name", guestPhone:"Phone number", needName:"Please enter your name", needPhone:"Please enter your full phone number", waitCall:"Please wait for a call from our staff to confirm your order", geoNote:"Before sending, the site checks your location to confirm you are at the hotel", geoCheck:"Checking…", geoDenied:"You can't order without location access. Allow it for this site in your browser settings and try again.", geoFail:"We couldn't find your location. Turn on location on your phone and try again.", geoFar:"You can only order from inside the hotel: 111 Shota Rustaveli Street.", noRoom:"There is no such room in the hotel. Please check the number.", forget:"Forget me", forgetSure:"Sure? Tap again to erase everything", payTitle:"Payment method", payCash:"Cash", payCard:"Card", needPay:"Please choose how you will pay: cash or card", closed:"The kitchen is open from 10:00 to 22:00", limit:"No more than 20 portions of one dish", soldOut:"sold out", stopErr:"Sold out: {x}. Remove it from the cart and try again.", menuOld:"The menu has been updated. Refresh the page and try again.", noteTitle:"Note for the kitchen", notePh:"For example: extra spicy, nut allergy", callBtn:"Call a waiter", callAgain:"A waiter has already been called, please wait a moment", callSent:"Call sent, waiting for a reply", callGoing:"A waiter is on the way", stNew:"Sent", stAccept:"Being prepared", stReady:"On its way", stCancel:"Cancelled", cancelNote:"The order was cancelled. If this is a mistake, call the restaurant: 256", guestTitle:"Your details", guestSub:"Please fill this in so we can take your order. Your phone is only used to confirm it.", pRoom:"In my room", pRest:"In the restaurant", guestGo:"Continue", guestChange:"change", guestAsk:"Enter your details", inRoom:"Room", inRest:"Table", guestNumRoomPh:"Room number, e.g. 305", guestNumRestPh:"Table number", backStep:"Back", showWaiter:"Show this code to the waiter or bartender", orderTooLong:"The order is too large for one code. Please split it in two.", tapIng:"Tap an ingredient to remove it", without:"without", abv:"ABV", hintTeapot:"Price per 0.5 L teapot", perTeapot:"per 0.5 L teapot", out:"Yield", kcal:"kcal", prot:"Protein", fat:"Fat", carb:"Carbs", approx:"Values are approximate, not lab-tested.", clarify:"Recipe to be confirmed. ", hintLiter:"Price per 1 L", perLiter:"per 1 L", hint100:"Price per 100 g", per100:"per 100 g", hintPiece:"Price per piece", perPiece:"per piece", pickTitle:"Can't decide?", pickSub:"Choose the number of guests and we'll add a salad and a main course for each person to your cart. Vegan dishes are based on ingredients; please check with staff.", persons:"Guests", vegan:"Diet", regular:"Regular", veganYes:"Vegan", pickBtn:"Pick my order", sub:"Choose a section", rest:"Restaurant", restDesc:"Dishes, ingredients, weight and calories", bar:"Bar", barDesc:"Beer, whisky, vodka, rum and more", contacts:"Contacts", cRest:"Restaurant", cBar:"Bar", cRecep:"Reception", notePhone:"Please dial the numbers from the phone in your room.", back:"← Back", footer:"Prices in UZS", cart:"Cart", cartEmpty:"Your cart is empty. Tap + on an item to add it.", total:"To pay", noTip:"No tip", tips:"Tip", tipNote:"Tips are rounded to the nearest 1,000 UZS. You can give them to the bartender or waiter in cash.", sum:"Order total", clear:"Clear", close:"Close", cur:"UZS", tbd:"TBA", hintBottle:"Price per bottle", hint50:"Price per 50 g", hintPortion:"Price per portion", perBottle:"per bottle", per50:"per 50 g", perPortion:"per portion", noDesc:"Ingredients, weight and calories coming soon.", welcome:"Welcome" },
+uz: { etaAt:"Taxminan olib kelamiz:", svcBtn:"Xona xizmatlari", svcClean:"Xonani tozalash", svcTowels:"Sochiqlar", svcTaxi:"Taksi chaqirish", svcLate:"Kech chiqish", svcPick:"Nima kerak?", svcNote:"Masalan: vaqti, nechta sochiq, qayerga borasiz", svcSend:"Yuborish", svcSent:"yuborildi", svcTaken:"qabul qilindi, tez orada bajaramiz", svcNeed:"Nima kerakligini tanlang", svcRoom:"Buning uchun xona raqamini kiriting", svcAgain:"Yuborilgan, javob kutyapmiz", rateAsk:"Buyurtma yoqdimi", rateNote:"Nima yoqdi yoki nimani tuzatish kerak? Ixtiyoriy", rateSend:"Bahoni yuborish", rateThanks:"Bahoyingiz uchun rahmat!", stars:"/ 5", withThis:"Bunga mos keladi", again:"Takrorlash", gone:"Hozir yo'q", priceNew:"Narxlar yangilandi. Summani tekshirib, qayta yuboring", hide:"Yashirish", profile:"Profil", histBtn:"Buyurtmalarim", histEmpty:"Hozircha buyurtma yo'q", histSum:"Jami sarflandi", histCount:"Buyurtmalar", histNote:"Faqat shu telefonda saqlanadi, raqam:", histLess:"bekor qilinganlarsiz", home:"Asosiy", search:"Taom yoki ichimlik qidirish", notFound:"Hech narsa topilmadi. Boshqa so'z yozing.", addOrder:"Savatga", whereTo:"Ma'lumotlarni kiritish", specify:"ko'rsatish", orQR:"Ofitsiantga ko'rsatish", qrDone:"Ofitsiant buyurtmani oldi", undo:"Savatni qaytarish", g:"g", sending:"Yuborilmoqda…", sentTitle:"Buyurtma yuborildi", sentNote:"Buyurtma raqami", tooMany:"Ketma-ket juda ko'p buyurtma. Bir daqiqa kutib, qayta urining.", qrFail:"QR kod yuklanmadi. Buyurtma matnini xodimga ko'rsating.", orNoTable:"Xona raqamini kiriting", grpAlc:"Alkogol", grpSoft:"Alkogolsiz", gStaff:"Xodimlar", gTitle:"Mehmon kechki ovqatga kechikmoqda", gHint:"Strelkalar yoki surish — qator. Probel yoki yuqoriga surish — sakrash (ushlab turing). Pastga — egilish. Xodimlar sizni ushlamasin.", gScore:"Ball", gBest:"Rekord", gStart:"Boshlash uchun bosing", gOver:"Sizni ushlashdi! Ball", gUnlock:"O'yin ochildi!", ny:"Yangi yil bilan!", sendOrder:"Buyurtma berish", sendFail:"Yuborib bo\'lmadi, qayta urining", restNoNum:"Restoran", optTable:"Stol raqami ixtiyoriy", guestName:"Ismingiz", guestPhone:"Telefon raqami", needName:"Ismingizni kiriting", needPhone:"Telefon raqamini to'liq kiriting", waitCall:"Buyurtmani tasdiqlash uchun xodimimiz qo'ng'irog'ini kuting", geoNote:"Yuborishdan oldin sayt geolokatsiya orqali mehmonxonada ekaningizni tekshiradi", geoCheck:"Tekshirilmoqda…", geoDenied:"Geolokatsiyaga ruxsatsiz buyurtma berib bo'lmaydi. Brauzer sozlamalarida ushbu saytga ruxsat bering va qayta urinib ko'ring.", geoFail:"Joylashuvingizni aniqlab bo'lmadi. Telefonda geolokatsiyani yoqing va qayta urinib ko'ring.", geoFar:"Faqat mehmonxonadan buyurtma berish mumkin: Shota Rustaveli, 111.", noRoom:"Mehmonxonada bunday xona yo'q. Raqamni tekshiring.", forget:"Meni unutish", forgetSure:"Aniqmi? Hammasini o'chirish uchun yana bosing", payTitle:"To'lov usuli", payCash:"Naqd", payCard:"Karta", needPay:"To'lov usulini tanlang: naqd yoki karta", closed:"Oshxona 10:00 dan 22:00 gacha ishlaydi", limit:"Bitta taomdan 20 portsiyadan ko'p emas", soldOut:"tugadi", stopErr:"Tugadi: {x}. Savatdan olib tashlang va qayta urinib ko'ring.", menuOld:"Menyu yangilandi. Sahifani yangilang va qayta urinib ko'ring.", noteTitle:"Buyurtmaga izoh", notePh:"Masalan: achchiqroq, yong'oqqa allergiya", callBtn:"Ofitsiantni chaqirish", callAgain:"Ofitsiant allaqachon chaqirilgan, biroz kuting", callSent:"Chaqiruv yuborildi, javob kutilmoqda", callGoing:"Ofitsiant yo'lda", stNew:"Yuborildi", stAccept:"Tayyorlanmoqda", stReady:"Olib kelinmoqda", stCancel:"Bekor qilindi", cancelNote:"Buyurtma bekor qilindi. Agar bu xato bo'lsa, restoranga qo'ng'iroq qiling: 256", guestTitle:"Ma'lumotlaringiz", guestSub:"Buyurtmani qabul qilishimiz uchun to'ldiring. Telefon faqat buyurtmani tasdiqlash uchun kerak.", pRoom:"Xonada", pRest:"Restoranda", guestGo:"Davom etish", guestChange:"o'zgartirish", guestAsk:"Ma'lumotlaringizni kiriting", inRoom:"Xona", inRest:"Stol", guestNumRoomPh:"Xona raqami, masalan 305", guestNumRestPh:"Stol raqami", backStep:"Orqaga", showWaiter:"Ushbu kodni ofitsiant yoki barmenga ko'rsating", orderTooLong:"Buyurtma bitta kod uchun juda katta. Ikkitaga bo'ling.", tapIng:"Ingredientga bosing, olib tashlash uchun", without:"siz", abv:"Mustahkamlik", hintTeapot:"0,5 l choynak narxi", perTeapot:"0,5 l choynak", out:"Chiqish", kcal:"kkal", prot:"Oqsil", fat:"Yog'", carb:"Uglevod", approx:"Qiymatlar taxminiy, laboratoriya tekshiruvidan o'tmagan.", clarify:"Retsept aniqlanmoqda. ", hintLiter:"1 l uchun narx", perLiter:"1 l", hint100:"100 g uchun narx", per100:"100 g", hintPiece:"Bir dona narxi", perPiece:"dona", pickTitle:"Tanlay olmayapsizmi?", pickSub:"Kishilar sonini tanlang, har bir kishi uchun salat va asosiy taom savatga qo'shiladi. Vegan pozitsiyalar tarkibi bo'yicha belgilangan, xodimdan aniqlang.", persons:"Kishi", vegan:"Ovqatlanish", regular:"Oddiy", veganYes:"Vegan", pickBtn:"Buyurtmani tanlash", sub:"Bo'limni tanlang", rest:"Restoran", restDesc:"Taomlar, tarkibi, og'irligi va kaloriyasi", bar:"Bar", barDesc:"Pivo, viski, vodka, rom va boshqalar", contacts:"Kontaktlar", cRest:"Restoran", cBar:"Bar", cRecep:"Qabulxona", notePhone:"Raqamlarni xonangizdagi telefondan terib oling.", back:"← Orqaga", footer:"Narxlar so'mda", cart:"Savat", cartEmpty:"Savat bo'sh. Qo'shish uchun pozitsiya yonidagi + tugmasini bosing.", total:"To'lovga", noTip:"Choychaqasiz", tips:"Choychaqa", tipNote:"Choychaqa 1 000 so'mgacha yaxlitlanadi. Uni barmen yoki ofitsiantga naqd pulda berishingiz mumkin.", sum:"Buyurtma summasi", clear:"Tozalash", close:"Yopish", cur:"so'm", tbd:"aniqlanmoqda", hintBottle:"Bir shisha narxi", hint50:"50 g uchun narx", hintPortion:"Bir porsiya narxi", perBottle:"bir shisha", per50:"50 g", perPortion:"porsiya", noDesc:"Tarkibi, og'irligi va kaloriyasi tez orada qo'shiladi.", welcome:"Xush kelibsiz" },
+  zh: { etaAt:"预计送达时间", svcBtn:"客房服务", svcClean:"打扫房间", svcTowels:"毛巾", svcTaxi:"叫出租车", svcLate:"延迟退房", svcPick:"您需要什么？", svcNote:"例如：时间、毛巾数量、目的地", svcSend:"发送", svcSent:"已发送", svcTaken:"已接受，马上处理", svcNeed:"请选择所需服务", svcRoom:"请先填写房间号", svcAgain:"已发送，正在等待回复", rateAsk:"您对订单满意吗", rateNote:"喜欢什么或需要改进什么？选填", rateSend:"提交评价", rateThanks:"感谢您的评价！", stars:"/ 5", withThis:"搭配推荐", again:"再来一单", gone:"暂时没有", priceNew:"价格已更新，请核对金额后重新发送", hide:"隐藏", profile:"个人中心", histBtn:"我的订单", histEmpty:"暂无订单", histSum:"总消费", histCount:"订单数", histNote:"仅保存在本手机上，号码：", histLess:"不含已取消", home:"首页", search:"搜索菜品或饮品", notFound:"未找到，请换个词试试。", addOrder:"加入购物车", whereTo:"填写您的信息", specify:"填写", orQR:"出示给服务员", qrDone:"服务员已接单", undo:"恢复购物车", g:"克", sending:"正在发送…", sentTitle:"订单已发送", sentNote:"订单号", tooMany:"连续下单过多，请等一分钟后再试。", qrFail:"二维码未能加载，请向工作人员出示订单文字。", orNoTable:"请输入房间号", sendOrder:"下单", sendFail:"发送失败，请重试", backStep:"返回", grpAlc:"酒类", grpSoft:"无酒精", ny:"新年快乐！", guestName:"您的姓名", guestPhone:"电话号码", needName:"请填写您的姓名", needPhone:"请填写完整的电话号码", waitCall:"请等待工作人员来电确认订单", geoNote:"发送前，网站会通过定位确认您在酒店内", geoCheck:"正在确认…", geoDenied:"未开启定位权限无法下单。请在浏览器设置中允许本网站获取位置，然后重试。", geoFail:"无法确定您的位置。请打开手机定位后重试。", geoFar:"只能在酒店内下单：Shota Rustaveli 街 111 号。", noRoom:"酒店没有这个房间，请检查房间号。", forget:"清除我的信息", forgetSure:"确定吗？再点一次将全部清除", payTitle:"付款方式", payCash:"现金", payCard:"刷卡", needPay:"请选择付款方式：现金或刷卡", closed:"厨房营业时间为 10:00 至 22:00", limit:"每道菜最多 20 份", soldOut:"已售完", stopErr:"已售完：{x}。请从购物车中移除后重试。", menuOld:"菜单已更新，请刷新页面后重试。", noteTitle:"订单备注", notePh:"例如：多放辣、对坚果过敏", callBtn:"呼叫服务员", callAgain:"已呼叫服务员，请稍候", callSent:"已发送呼叫，等待回复", callGoing:"服务员正在过来", stNew:"已发送", stAccept:"制作中", stReady:"正在送来", stCancel:"已取消", cancelNote:"订单已取消。如有误，请致电餐厅：256", guestTitle:"您的信息", guestSub:"请填写以下信息以便我们接单。电话仅用于确认订单。", pRoom:"在房间", pRest:"在餐厅", guestGo:"继续", guestChange:"修改", guestAsk:"请填写您的信息", inRoom:"房间", inRest:"桌号", guestNumRoomPh:"房间号，例如 305", guestNumRestPh:"桌号", optTable:"桌号可不填", restNoNum:"餐厅", pickTitle:"拿不定主意？", pickSub:"选择人数，每位顾客会自动加入一份沙拉和一份主菜。素食菜品按配料标注，请向工作人员确认。", persons:"人数", vegan:"饮食", regular:"普通", veganYes:"素食", pickBtn:"自动选餐", sub:"请选择菜单类别", rest:"餐厅", restDesc:"菜品、配料、重量与热量", bar:"酒吧", barDesc:"啤酒、威士忌、伏特加、朗姆酒等", contacts:"联系方式", cRest:"餐厅", cBar:"酒吧", cRecep:"前台", notePhone:"请使用房间内的电话拨打以上号码。", back:"← 返回", footer:"价格单位：苏姆", cart:"购物车", cartEmpty:"购物车是空的。点击商品旁的 + 即可添加。", total:"应付金额", noTip:"不付小费", tips:"小费", tipNote:"小费按1000苏姆取整，可以现金支付给酒保或服务员。", sum:"订单金额", clear:"清空", close:"关闭", cur:"苏姆", tbd:"待定", hintBottle:"每瓶价格", hint50:"每50克价格", hintPortion:"每份价格", perBottle:"每瓶", per50:"每50克", perPortion:"每份", noDesc:"配料、重量和热量即将添加。", welcome:"欢迎光临", hintLiter:"每升价格", perLiter:"每升", hint100:"每100克价格", per100:"每100克", hintPiece:"每件价格", perPiece:"每件", abv:"酒精度", hintTeapot:"每0.5升茶壶价格", perTeapot:"每0.5升茶壶", tapIng:"点击配料即可移除", without:"不要", out:"份量", kcal:"热量", prot:"蛋白质", fat:"脂肪", carb:"碳水化合物", approx:"数值为估算，并非实验室检测。", clarify:"配方待确认。", showWaiter:"请将此二维码出示给服务员或酒保", orderTooLong:"订单太大，无法生成一个二维码，请分成两个订单。" },
+  ja: { etaAt:"お届け予定時刻", svcBtn:"ルームサービス各種", svcClean:"客室清掃", svcTowels:"タオル", svcTaxi:"タクシーを呼ぶ", svcLate:"レイトチェックアウト", svcPick:"ご用件をお選びください", svcNote:"例：時間、タオルの枚数、行き先", svcSend:"送信", svcSent:"送信済み", svcTaken:"承りました。まもなく対応します", svcNeed:"ご用件を選択してください", svcRoom:"部屋番号を入力してください", svcAgain:"送信済みです。返信をお待ちください", rateAsk:"ご注文はいかがでしたか", rateNote:"良かった点や改善点（任意）", rateSend:"評価を送信", rateThanks:"評価ありがとうございます！", stars:"/ 5", withThis:"ご一緒にいかがですか", again:"もう一度注文", gone:"現在ありません", priceNew:"価格が更新されました。合計を確認して、もう一度送信してください", hide:"閉じる", profile:"プロフィール", histBtn:"注文履歴", histEmpty:"まだ注文がありません", histSum:"合計利用額", histCount:"注文数", histNote:"この端末にのみ保存されます。番号：", histLess:"キャンセル分を除く", home:"ホーム", search:"料理・飲み物を検索", notFound:"見つかりませんでした。別の言葉でお試しください。", addOrder:"カートに追加", whereTo:"お客様情報を入力", specify:"入力", orQR:"ウェイターに見せる", qrDone:"ウェイターが注文を受けました", undo:"カートを元に戻す", g:"g", sending:"送信中…", sentTitle:"注文を送信しました", sentNote:"注文番号", tooMany:"注文が続きすぎています。1分ほど待ってからもう一度お試しください。", qrFail:"QRコードを読み込めませんでした。注文内容をスタッフにお見せください。", orNoTable:"部屋番号を入力してください", sendOrder:"注文する", sendFail:"送信できませんでした。もう一度お試しください", backStep:"戻る", grpAlc:"お酒", grpSoft:"ノンアルコール", ny:"明けましておめでとうございます！", guestName:"お名前", guestPhone:"電話番号", needName:"お名前を入力してください", needPhone:"電話番号を正しく入力してください", waitCall:"ご注文確認のため、スタッフからのお電話をお待ちください", geoNote:"送信前に、位置情報でホテル内にいらっしゃることを確認します", geoCheck:"確認中…", geoDenied:"位置情報の許可がないと注文できません。ブラウザの設定でこのサイトに許可してから、もう一度お試しください。", geoFail:"現在地を確認できませんでした。スマートフォンの位置情報をオンにして、もう一度お試しください。", geoFar:"ご注文はホテル内からのみ可能です：Shota Rustaveli 111。", noRoom:"該当する客室がありません。部屋番号をご確認ください。", forget:"私の情報を消去", forgetSure:"よろしいですか？もう一度押すとすべて消去されます", payTitle:"お支払い方法", payCash:"現金", payCard:"カード", needPay:"お支払い方法を選択してください：現金またはカード", closed:"厨房の営業時間は10:00～22:00です", limit:"1品につき20人前までです", soldOut:"売り切れ", stopErr:"売り切れ：{x}。カートから削除して、もう一度お試しください。", menuOld:"メニューが更新されました。ページを更新して、もう一度お試しください。", noteTitle:"ご注文の備考", notePh:"例：辛めに、ナッツアレルギー", callBtn:"スタッフを呼ぶ", callAgain:"すでにスタッフを呼んでいます。少々お待ちください", callSent:"呼び出しを送信しました。返答をお待ちください", callGoing:"スタッフが向かっています", stNew:"送信済み", stAccept:"調理中", stReady:"お届け中", stCancel:"キャンセル", cancelNote:"ご注文はキャンセルされました。お心当たりがない場合は、レストラン（256）へお電話ください", guestTitle:"お客様情報", guestSub:"ご注文を承るためにご入力ください。電話番号はご注文の確認にのみ使用します。", pRoom:"客室にいます", pRest:"レストランにいます", guestGo:"次へ", guestChange:"変更", guestAsk:"お客様情報を入力してください", inRoom:"部屋", inRest:"テーブル", guestNumRoomPh:"部屋番号（例：305）", guestNumRestPh:"テーブル番号", optTable:"テーブル番号は任意です", restNoNum:"レストラン", pickTitle:"選べませんか？", pickSub:"人数を選ぶと、お一人ごとにサラダとメイン料理がカートに追加されます。ヴィーガン料理は材料をもとに表示しています。スタッフにご確認ください。", persons:"人数", vegan:"食事", regular:"通常", veganYes:"ヴィーガン", pickBtn:"おまかせで注文", sub:"メニューをお選びください", rest:"レストラン", restDesc:"料理・材料・重量・カロリー", bar:"バー", barDesc:"ビール、ウイスキー、ウォッカ、ラムなど", contacts:"連絡先", cRest:"レストラン", cBar:"バー", cRecep:"フロント", notePhone:"客室の電話から上記の番号におかけください。", back:"← 戻る", footer:"価格はスム建て", cart:"カート", cartEmpty:"カートは空です。商品の + を押して追加してください。", total:"お支払い額", noTip:"チップなし", tips:"チップ", tipNote:"チップは1,000スム単位で調整されます。バーテンダーやウェイターに現金でお渡しいただけます。", sum:"注文金額", clear:"クリア", close:"閉じる", cur:"スム", tbd:"未定", hintBottle:"1本あたりの価格", hint50:"50gあたりの価格", hintPortion:"1人前の価格", perBottle:"1本", per50:"50g", perPortion:"1人前", noDesc:"材料・重量・カロリーは近日追加予定です。", welcome:"ようこそ", hintLiter:"1リットルあたりの価格", perLiter:"1リットル", hint100:"100gあたりの価格", per100:"100g", hintPiece:"1個あたりの価格", perPiece:"1個", abv:"アルコール度数", hintTeapot:"0.5Lポットの価格", perTeapot:"0.5Lポット", tapIng:"材料をタップすると取り除けます", without:"抜き", out:"重量", kcal:"カロリー", prot:"タンパク質", fat:"脂質", carb:"炭水化物", approx:"数値は目安で、実験室での測定値ではありません。", clarify:"レシピは確認中です。", showWaiter:"このQRコードをウェイターまたはバーテンダーにお見せください", orderTooLong:"注文が1つのコードには大きすぎます。2つに分けてください。" }
 };
 
 // ---------- РЕСТОРАН: [ru, en, uz] ----------
@@ -999,6 +1010,46 @@ const STORE = "asia-order", STORE_LANG = "asia-lang", STORE_MS = 6 * 3600 * 1000
 // Отпечаток меню: если список позиций изменился, старая корзина не подставит чужое блюдо
 const MENU_ID = [...FOOD, ...DRINKS].map(c => c.items.map(i => i.n[0]).join()).join(";")
   .split("").reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7);
+// Цены, скрытые и новые позиции, которые персонал поменял в Telegram командой /menu
+const listOf = sec => sec[0] === "f" ? FOOD[+sec.slice(1)] : DRINKS[+sec];
+const SECS = [...FOOD.map((c, i) => "f" + i), ...DRINKS.map((c, i) => String(i))];
+const LIST = SECS.map(sec => listOf(sec).items.map(it => it.p));   // цены из этого файла
+let menuNow = "";
+function applyMenu({ price = {}, hide = [], add = [] }) {
+  const text = n => String(n).replace(/\B(?=(\d{3})+$)/g, " ");
+  SECS.forEach((sec, n) => {
+    const { items } = listOf(sec), size = LIST[n].length;
+    items.length = size;
+    if (sec[0] === "f") NUTR[n].length = size;
+    for (const [s, name, p] of add) if (s === sec) {
+      items.push({ n: Array(5).fill(name.replace(/[<>&"'`]/g, "")), p: text(p) });
+      if (sec[0] === "f") NUTR[n].push({ ing: [], out: 0, k: 0, b: 0, f: 0, c: 0 });
+    }
+    items.forEach((it, i) => { const base = sec + "-" + i; if (i < size) it.p = price[base] ? text(price[base]) : LIST[n][i]; it.off = hide.includes(base); });
+  });
+}
+try {   // последние известные правки: меню сразу открывается верным
+  const s = JSON.parse(localStorage.getItem("asia-menu"));
+  if (s && s.id === MENU_ID) { applyMenu(s.m); menuNow = JSON.stringify(s.m); }
+} catch (e) {}
+// Сервер прислал правки: перерисовываем, только если что-то изменилось
+function setMenu(m) {
+  const now = JSON.stringify(m);
+  if (!m || now === (menuNow || '{"price":{},"hide":[],"add":[]}')) return false;
+  menuNow = now;
+  applyMenu(m);
+  try { localStorage.setItem("asia-menu", JSON.stringify({ id: MENU_ID, m })); } catch (e) {}
+  for (const k in cart) if (!itemAt(splitKey(k).base).it) delete cart[k];
+  drawnLang = {};
+  searchIndex = null;
+  catTops = null;
+  if (isMenu(current)) { renderMenu(current); if (current === "bar") moveDrop(); }
+  ["restaurant", "bar"].forEach(v => { if ($(v).classList.contains("searching")) search(v); });
+  prepareMenus();
+  save();
+  if (step === "cart" && !sending) renderCart(); else renderCartButton();
+  return true;
+}
 let stopped = new Set();  // что закончилось: персонал отмечает в Telegram командой /stop
 const cart = {};          // ключ: "ci-ii" (напитки) или "f ci-ii" (блюда)
 let tipPct = 0;
@@ -1142,6 +1193,9 @@ async function post(data) {
       renderCart();
       const names = [...new Set(Object.keys(cart).map(k => splitKey(k).base).filter(b => stopped.has(b)))].map(b => tr(itemAt(b).it.n));
       err.text = ui("stopErr").replace("{x}", names.join(", "));
+    } else if (why.error === "menu") {   // цены могли измениться, пока гость выбирал
+      await refreshState([], true);
+      err.text = ui(menuFresh ? "priceNew" : "menuOld");
     } else if (REFUSE[why.error]) err.text = ui(REFUSE[why.error]);
     throw err;
   } finally {
@@ -1158,12 +1212,13 @@ function setStopped(list) {
   refreshSteps();
   return true;
 }
-const TRACK_MS = 3 * 3600 * 1000, FINAL = { order: ["ready", "cancel"], call: ["going"] };
-let track = { order: null, call: null };   // последний заказ и последний вызов официанта с этого телефона
+const TRACK_MS = 3 * 3600 * 1000, FINAL = { order: ["ready", "cancel"], call: ["going"], svc: ["going"] };
+let track = { order: null, call: null, svc: null };   // последний заказ, вызов официанта и просьба в номер с этого телефона
 function saveTrack() { try { localStorage.setItem("asia-track", JSON.stringify(track)); } catch (e) {} renderTrack(); watch(); }
 try { Object.assign(track, JSON.parse(localStorage.getItem("asia-track"))); } catch (e) {}
 const fresh = x => x && Date.now() - x.t < TRACK_MS ? x : null;
-const waiting = () => ["order", "call"].filter(k => fresh(track[k]) && !FINAL[k].includes(track[k].st));
+const WAIT_KINDS = ["order", "call", "svc"];
+const waiting = () => WAIT_KINDS.filter(k => fresh(track[k]) && !FINAL[k].includes(track[k].st));
 
 // ---------- История заказов: хранится на этом телефоне отдельно для каждого номера ----------
 const HIST_MAX = 300;
@@ -1173,7 +1228,7 @@ const saveHistory = () => { try { localStorage.setItem("asia-history", JSON.stri
 function addHistory(lines) {
   const total = lines.reduce((a, l) => a + l.sum, 0), list = hist[guest.phone] || [], { id, no, t } = track.order;
   if (list.some(o => o.id === id)) return;
-  hist[guest.phone] = [{ id, no, t, st: "new", sum: total + tipSum(total), items: lines.map(l => [itemAt(splitKey(l.k).base).it.n, l.qty]) }, ...list].slice(0, HIST_MAX);
+  hist[guest.phone] = [{ id, no, t, st: "new", sum: total + tipSum(total), items: lines.map(l => { const { base, ex } = splitKey(l.k); return [itemAt(base).it.n, l.qty, ex.map(i => ingList(base)[i])]; }) }, ...list].slice(0, HIST_MAX);
   saveHistory();
   renderProfile();
 }
@@ -1187,7 +1242,7 @@ function renderProfile() {
   $("meBody").innerHTML = guestOk() ? `<div class="glass me-card"><span class="me-ava" aria-hidden="true">${escHTML([...guest.name][0].toUpperCase())}</span><div><b>${escHTML(guest.name)}</b><small>${escHTML(guest.phone)}</small><small>${escHTML(guestLabel())}</small></div><button type="button" class="link-btn" onclick="openGuest()">${ui("guestChange")}</button></div>`
     : `<button type="button" class="pick-btn" onclick="openGuest()">${ui("guestAsk")}</button>`;
   $("meOrders").innerHTML = !guestOk() ? "" : `<div class="hist-sum"><small>${ui("histSum")}</small><b>${fmt(good.reduce((a, o) => a + o.sum, 0))}</b><small>${ui("histCount")}: ${good.length}${good.length < list.length ? ` (${ui("histLess")})` : ""}</small></div>
-    <div class="glass hist-card"><h2>${ui("histBtn")}</h2>${list.map(o => `<div class="hist ${o.st === "cancel" ? "off" : ""}"><div><span>№ ${o.no}</span><b>${fmt(o.sum)}</b></div><p>${when(o.t)}${o.st === "cancel" ? " · " + ui("stCancel") : ""}</p><p>${o.items.map(([n, q]) => `${q} × ${escHTML(tr(n))}`).join(", ")}</p></div>`).join("") || `<p class="empty">${ui("histEmpty")}</p>`}</div>
+    <div class="glass hist-card"><h2>${ui("histBtn")}</h2>${list.map(o => `<div class="hist ${o.st === "cancel" ? "off" : ""}"><div><span>№ ${o.no}</span><b>${fmt(o.sum)}</b></div><p>${when(o.t)}${o.st === "cancel" ? " · " + ui("stCancel") : ""}</p><p>${o.items.map(([n, q]) => `${q} × ${escHTML(tr(n))}`).join(", ")}</p>${o.rate ? `<p>${"★".repeat(o.rate)}${"☆".repeat(5 - o.rate)}</p>` : ""}<button type="button" class="link-btn" onclick="repeatOrder('${o.id}')">↻ ${ui("again")}</button></div>`).join("") || `<p class="empty">${ui("histEmpty")}</p>`}</div>
     <p class="note">${ui("histNote")} ${escHTML(guest.phone)}</p>`;
 }
 
@@ -1195,43 +1250,53 @@ function renderProfile() {
 const READY_MS = 5 * 60 * 1000;
 let hideTimer = 0;
 const readyLeft = o => (o.e || o.t) + READY_MS - Date.now();
+const clock = t => new Date(t + 5 * 3600 * 1000).toISOString().slice(11, 16);   // время Ташкента
+const etaText = o => `${ui("etaAt")} ${clock(o.due)}`;
 function trackHTML() {
   const o = fresh(track.order);
   if (!o || (o.st === "ready" && readyLeft(o) <= 0)) return "";
   if (o.st === "cancel") return `<div class="track bad"><b>№ ${o.no} · ${ui("stCancel")}</b><p>${ui("cancelNote")}</p></div>`;
   const at = { new: 0, accept: 1, ready: 2 }[o.st] || 0;
-  return `<div class="track"><b>№ ${o.no}</b><ol>${["stNew", "stAccept", "stReady"].map((k, i) => `<li class="${i <= at ? "on" : ""}" ${i === at ? 'aria-current="step"' : ""}>${ui(k)}</li>`).join("")}</ol></div>`;
+  return `<div class="track"><b>№ ${o.no}</b><ol>${["stNew", "stAccept", "stReady"].map((k, i) => `<li class="${i <= at ? "on" : ""}" ${i === at ? 'aria-current="step"' : ""}>${ui(k)}</li>`).join("")}</ol>${o.st === "accept" && o.due > Date.now() ? `<p>🕐 ${etaText(o)}</p>` : ""}</div>`;
 }
 function callText() {
   const c = fresh(track.call);
   return c && Date.now() - c.t < 10 * 60 * 1000 ? (c.st === "going" ? "🏃 " + ui("callGoing") : "🔔 " + ui("callSent")) : "🔔 " + ui("callBtn");
 }
 function renderTrack() {
-  const html = trackHTML();
+  const html = trackHTML() + svcHTML();
+  document.querySelectorAll(".rate-slot").forEach(x => { const h = rateHTML(x.dataset.where === "home"); if (x.dataset.h !== h) { x.innerHTML = h; x.dataset.h = h; } });
   document.querySelectorAll(".track-slot").forEach(x => { if (x.innerHTML !== html) x.innerHTML = html; });
   clearTimeout(hideTimer);
-  if (html && track.order.st === "ready") hideTimer = setTimeout(renderTrack, readyLeft(track.order) + 50);
+  const next = [track.order, track.svc].filter(o => o && (o.st === "ready" || o.st === "going")).map(readyLeft)
+    .concat(track.order && track.order.st === "ready" ? [readyLeft(track.order) + RATE_MS - READY_MS] : [], track.order && track.order.due ? [track.order.due - Date.now()] : []).filter(ms => ms > 0);
+  if (next.length) hideTimer = setTimeout(renderTrack, Math.min(...next) + 50);
+  $("svcBtn").textContent = `🛎 ${ui("svcBtn")}`;
   $("callBtn").textContent = callText();
   $("shut").textContent = isOpen() ? "" : "🌙 " + ui("closed");
 }
 let watchTimer = 0, asked = 0;
-async function refreshState(more = []) {
+let menuFresh = false;
+async function refreshState(more = [], sendingNow) {
   asked = Date.now();
   const ids = [...new Set([...waiting().map(k => track[k].id), ...more])];
   try {
     const r = await (await fetch(`${ORDER_URL}?state=${ids.join(",")}`, { cache: "no-store" })).json();
     if (!r.ok) return;
+    menuFresh = setMenu(r.menu);
+    if (menuFresh && sendingNow) renderCart();
     if (setStopped(r.stop) && step === "cart" && !sending) renderCart();
     let news = "", quiet = false, changed = false;
-    for (const o of Object.values(hist).flat()) if (r.st[o.id] && r.st[o.id] !== o.st) { o.st = r.st[o.id]; changed = true; }
+    for (const o of Object.values(hist).flat()) if (r.st[o.id] && r.st[o.id] !== o.st) { o.st = r.st[o.id]; o.e = Date.now() - ((r.ago && r.ago[o.id]) || 0); changed = true; }
     if (changed) { saveHistory(); renderProfile(); }
-    for (const k of ["order", "call"]) {
+    for (const k of WAIT_KINDS) {
       const x = track[k], st = x && r.st[x.id];
       if (!st || st === x.st) continue;
       x.st = st;
       x.e = Date.now() - ((r.ago && r.ago[x.id]) || 0);
       if (st === "ready" && readyLeft(x) <= 0) { quiet = true; continue; }   // давно принесли, сообщать уже незачем
-      news = k === "call" ? ui("callGoing") : `№ ${x.no}: ${ui({ accept: "stAccept", ready: "stReady", cancel: "stCancel" }[st] || "stNew")}`;
+      if (r.due && r.due[x.id]) x.due = Date.now() + r.due[x.id];
+      news = k === "call" ? ui("callGoing") : k === "svc" ? svcText(x) : `№ ${x.no}: ${ui({ accept: "stAccept", ready: "stReady", cancel: "stCancel" }[st] || "stNew")}${st === "accept" && x.due ? ". " + etaText(x) : ""}`;
     }
     if (news) toast(news);
     if (news || quiet) { try { localStorage.setItem("asia-track", JSON.stringify(track)); } catch (e) {} }
@@ -1246,6 +1311,139 @@ function watch() {
   watchTimer = setTimeout(() => refreshState().then(watch), age < 10 * 60 * 1000 ? 12000 : 40000);
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - asked > 5000) refreshState().then(watch); else watch(); });
+
+// ---------- Услуги в номер ----------
+const SERVICES = [["clean", "🧹", "svcClean"], ["towels", "🛁", "svcTowels"], ["taxi", "🚕", "svcTaxi"], ["late", "🕐", "svcLate"]];
+let svcKind = "", svcNote = "";
+const svcName = kind => { const x = SERVICES.find(s => s[0] === kind); return x ? `${x[1]} ${ui(x[2])}` : ""; };
+const svcText = x => `${svcName(x.kind)}: ${ui(x.st === "going" ? "svcTaken" : "svcSent")}`;
+function svcHTML() {
+  const x = fresh(track.svc);
+  return !x || (x.st === "going" && readyLeft(x) <= 0) ? "" : `<div class="track"><b>${svcText(x)}</b></div>`;
+}
+function openServices() {
+  if (!guestOk()) return openGuest();
+  toggleCart(true);
+  svcKind = svcNote = "";
+  step = "svc";   // без goStep: анимация в момент открытия окна оставляла его пустым в Chrome
+  renderCart();
+}
+function pickService(kind) { svcKind = kind; renderCart(); }
+function renderServices() {
+  $("cartBody").innerHTML = `<p class="note">📍 ${escHTML(guestLabel())}</p><b>${ui("svcPick")}</b>
+    <div class="svc" role="group" aria-label="${ui("svcPick")}">${SERVICES.map(([k]) => `<button type="button" class="tip ${k === svcKind ? "on" : ""}" aria-pressed="${k === svcKind}" onclick="pickService('${k}')">${svcName(k)}</button>`).join("")}</div>
+    <textarea class="room-input" rows="2" maxlength="${RULES.maxNote}" aria-label="${ui("noteTitle")}" placeholder="${ui("svcNote")}" oninput="svcNote = this.value">${escHTML(svcNote)}</textarea>
+    <p class="geo-note">${ui("geoNote")}</p>`;
+  $("cartFoot").innerHTML = `<p class="err" id="svcErr" role="alert">${isOpen() ? "" : ui("closed")}</p><div class="sheet-actions two"><button class="primary" onclick="sendService(this)">${ui("svcSend")}</button><button onclick="toggleCart(false)">${ui("close")}</button></div>`;
+}
+async function sendService(btn) {
+  if (sending) return;
+  const say = t => { if ($("svcErr")) $("svcErr").textContent = t; }, old = fresh(track.svc);
+  if (!svcKind) return say(ui("svcNeed"));
+  if (svcKind !== "taxi" && guest.place !== "room") return say(ui("svcRoom"));
+  if (!isOpen()) return say(ui("closed"));
+  if (old && old.kind === svcKind && old.st === "new" && Date.now() - old.t < 10 * 60 * 1000) return say(ui("svcAgain"));
+  sending = true;
+  btn.disabled = true;
+  btn.textContent = ui("geoCheck");
+  say("");
+  const kind = svcKind, text = svcNote;
+  try {
+    let geo;
+    try { geo = await locate(); } catch (e) { throw { text: ui(e.code === 1 ? "geoDenied" : "geoFail") }; }
+    if (step !== "svc" || !$("cartSheet").classList.contains("open")) return;   // гость закрыл окно, пока искали место
+    btn.textContent = ui("sending");
+    const id = newId();
+    await post({ type: "service", kind, id, geo, note: text });
+    track.svc = { id, kind, st: "new", t: Date.now() };
+    saveTrack();
+    toast(svcText(track.svc));
+    toggleCart(false);
+  } catch (e) {
+    say(e.text || ui("sendFail"));
+  } finally {
+    sending = false;
+    btn.disabled = false;
+    btn.textContent = ui("svcSend");
+  }
+}
+
+// ---------- Оценка заказа: на главной через 20 минут после «Несут», в профиле сразу ----------
+const RATE_MS = 20 * 60 * 1000;
+let stars = { id: "", n: 0, text: "" };
+function rateHTML(home) {
+  const o = (hist[guest.phone] || []).find(x => x.st === "ready" && x.e && Date.now() - x.e < (home ? 12 * 3600000 : 13 * 86400000));   // только последний принесённый заказ
+  if (!o || o.rate !== undefined || (home && (o.later || Date.now() - o.e < RATE_MS))) return "";
+  const n = stars.id === o.id ? stars.n : 0;
+  return `<div class="track rate"><b>${ui("rateAsk")} № ${o.no}?</b>${home ? `<button type="button" class="rate-x" aria-label="${ui("hide")}" onclick="rateLater('${o.id}')">✕</button>` : ""}
+    <div class="stars" role="group" aria-label="${ui("rateAsk")}">${[1, 2, 3, 4, 5].map(i => `<button type="button" class="${i <= n ? "on" : ""}" aria-pressed="${i === n}" aria-label="${i} ${ui("stars")}" onclick="setStars('${o.id}',${i})">★</button>`).join("")}</div>
+    ${n ? `<textarea class="room-input" rows="2" maxlength="${RULES.maxNote}" aria-label="${ui("rateNote")}" placeholder="${ui("rateNote")}" oninput="stars.text = this.value"></textarea><button type="button" class="pick-btn" onclick="sendRate('${o.id}', this)">${ui("rateSend")}</button>` : ""}</div>`;
+}
+const histOne = id => (hist[guest.phone] || []).find(o => o.id === id);
+function setStars(id, n) {
+  stars = { id, n, text: stars.id === id ? stars.text : "" };
+  renderTrack();
+  document.querySelectorAll(".rate textarea").forEach(t => { t.value = stars.text; });
+}
+function rateLater(id) { histOne(id).later = 1; saveHistory(); renderTrack(); }   // на главной больше не спрашиваем, в профиле можно
+async function sendRate(id, btn) {
+  if (btn.disabled) return;
+  btn.disabled = true;
+  try {
+    await post({ type: "rate", id, stars: stars.n, text: stars.text });
+    const o = histOne(id);
+    if (o) o.rate = stars.n;
+    saveHistory();
+    renderTrack();
+    renderProfile();
+    toast(ui("rateThanks"));
+  } catch (e) {
+    btn.disabled = false;
+    toast(ui("sendFail"));
+  }
+}
+
+// ---------- «С этим берут» и повтор заказа ----------
+const PAIRS = [   // [что в корзине, что предложить по порядку]
+  [b => /^f[13]-/.test(b), ["Ачучук", "Греческий салат"]],
+  [b => b[0] === "f", ["Чай с лимоном", "Махито", "Кола 0,5 л"]],
+  [b => /^0-/.test(b), ["Картофель фри", "Чипсы Pringles"]],
+  [b => /^[89]-/.test(b), ["Шоколад Millennium на выбор", "Печенье Oreo"]],
+];
+function findItem(name) {
+  for (const sec of SECS) { const i = listOf(sec).items.findIndex(it => it.n[0] === name); if (i >= 0) return sec + "-" + i; }
+  return "";
+}
+const canOrder = base => { const it = base && itemAt(base).it; return !!it && !it.off && !!parsePrice(it.p) && !stopped.has(base); };
+function pairsFor() {
+  const have = Object.keys(cart).map(k => splitKey(k).base), secs = have.map(b => b.split("-")[0]), out = [];
+  for (const [when, names] of PAIRS) {
+    if (!have.some(when)) continue;
+    const bases = names.map(findItem).filter(canOrder), kind = bases.map(b => b.split("-")[0]);
+    if (bases.some(b => have.includes(b)) || kind.some(s => secs.includes(s)) || (kind.includes("9") && secs.some(s => s[0] !== "f"))) continue;   // салат или напиток уже выбран
+    if (bases[0] && !out.includes(bases[0])) out.push(bases[0]);
+  }
+  return out.slice(0, 3);
+}
+function pairsHTML() {
+  const list = pairsFor();
+  return list.length ? `<div class="pairs"><b>${ui("withThis")}</b>${list.map(b => { const { it } = itemAt(b); return `<div><span>${tr(it.n)}<small>${priceText(it.p)}</small></span><button type="button" class="add" aria-label="+ ${escHTML(tr(it.n))}" onclick="addItem('${b}')">+</button></div>`; }).join("")}</div>` : "";
+}
+function repeatOrder(id) {
+  const o = histOne(id), miss = [];
+  if (!o || sending) return;
+  o.items.forEach(([n, q, ex]) => {
+    const base = findItem(n[0]);
+    if (!canOrder(base)) return miss.push(tr(n));
+    const all = ingList(base), off = (ex || []).map(x => all.indexOf(x)).filter(i => i >= 0).sort((a, b) => a - b);
+    const add = Math.min(q, RULES.maxQty - qtyOf(base));
+    if (add > 0) put(off.length ? base + "~" + off.join(",") : base, add);
+  });
+  cleared = null;
+  cartChanged();
+  if (miss.length) toast(`${ui("gone")}: ${miss.join(", ")}`);
+  if (Object.keys(cart).length) toggleCart(true);
+}
 
 async function callWaiter() {
   const btn = $("callBtn"), c = fresh(track.call);
@@ -1334,7 +1532,7 @@ function metaHTML(base) {
 }
 function nutriHTML(ci, ii) {
   const N = NUTR[ci][ii];
-  if (!N) return ui("noDesc");
+  if (!N || !N.ing.length) return ui("noDesc");
   const ingr = chipsHTML("f" + ci + "-" + ii, N.ing.map(([n, w]) => ({ n, w })));
   return `<div class="nutri" data-base="f${ci}-${ii}">
     <ul class="ingr">${ingr}</ul>
@@ -1376,10 +1574,10 @@ function fillDetails(d) {
 }
 function menuHTML(list, p) {
   return list.map((c, ci) => `<section class="glass cat" id="cat-${p}${ci}" data-g="${groupOf(c)}"><h2>${tr(c.t)}</h2>
-    ${c.note ? `<p class="note">${tr(c.note)}</p>` : ""}${c.items.map((it, ii) => rowHTML((p === "f" ? "f" : "") + ci + "-" + ii)).join("")}</section>`).join("");
+    ${c.note ? `<p class="note">${tr(c.note)}</p>` : ""}${c.items.map((it, ii) => it.off ? "" : rowHTML((p === "f" ? "f" : "") + ci + "-" + ii)).join("")}</section>`).join("");
 }
 const groupOf = c => SOFT_CATS.includes(c.t[0]) ? "soft" : "alc";
-const drawnLang = {};     // на каком языке раздел уже нарисован
+let drawnLang = {};     // на каком языке раздел уже нарисован
 function renderMenu(id) {
   if (drawnLang[id] !== lang) {
     drawnLang[id] = lang;
@@ -1467,6 +1665,7 @@ const hasWord = (text, w) => /[a-zа-яіїєґ0-9]/.test(w) ? (" " + text).incl
 function buildIndex() {
   const out = [];
   [[FOOD, "f"], [DRINKS, ""]].forEach(([list, p]) => list.forEach((c, ci) => c.items.forEach((it, ii) => {
+    if (it.off) return;
     const ing = p ? NUTR[ci][ii].ing.flatMap(([n]) => [n, UK_T[n] || "", ...(ING_T[n] || [])]) : [];
     out.push({ base: p + ci + "-" + ii, name: plain([...it.n, UK_T[it.n[0]]].join(" ")), all: plain([...it.n, UK_T[it.n[0]], ...c.t, UK_T[c.t[0]], ...ing].join(" ")) });
   })));
@@ -1829,6 +2028,8 @@ function renderCartButton() {
 function renderCart() {
   renderCartButton();
   if (!$("cartSheet").classList.contains("open") || step === "sent") return;
+  $("cartTitle").textContent = ui(step === "svc" ? "svcBtn" : "cart");
+  if (step === "svc") return renderServices();
   const lines = cartLines();
   const total = lines.reduce((a, l) => a + l.sum, 0);
   const body = $("cartBody"), foot = $("cartFoot");
@@ -1843,6 +2044,7 @@ function renderCart() {
   body.innerHTML = `
     <button class="place ${guestOk() ? "" : "need"}" onclick="openGuest()"><span>📍 ${guestOk() ? escHTML(guestLabel()) : ui("guestTitle")}</span><b>${ui(guestOk() ? "guestChange" : "specify")}</b></button>
     ${lines.map(lineHTML).join("")}
+    ${pairsHTML()}
     <button class="link-btn" onclick="clearCart()">${ui("clear")}</button>
     <label class="note-box"><b>${ui("noteTitle")}</b><textarea id="orderNote" class="room-input" rows="2" maxlength="${RULES.maxNote}" placeholder="${ui("notePh")}" oninput="setNote(this.value)">${escHTML(note)}</textarea></label>
     <div class="tip-box"><b>${ui("tips")}</b>
@@ -1934,7 +2136,7 @@ function setVeg(v) {
 function pickRandom() {
   // Веган: берём блюда из списка, а второе — из любого раздела, кроме салатов
   const pool = cats => cats.flatMap(ci => FOOD[ci].items.map((it, ii) => ({ it, ci, ii })))
-    .filter(x => !stopped.has("f" + x.ci + "-" + x.ii))
+    .filter(x => !x.it.off && x.it.p && !stopped.has("f" + x.ci + "-" + x.ii))
     .filter(x => !veg || VEGAN.includes(x.it.n[0]));
   const salads = pool([0]), mains = pool(veg ? [1, 3] : [1]);
   if (!salads.length || !mains.length) return;

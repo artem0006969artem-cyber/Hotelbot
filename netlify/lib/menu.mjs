@@ -1,6 +1,7 @@
 // Меню, комнаты и правила берём прямо из index.html, чтобы цены и названия менялись в одном месте
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { getMenu } from "./store.mjs";
 
 function page() {
   for (const dir of [process.cwd(), process.env.LAMBDA_TASK_ROOT, "/var/task"].filter(Boolean)) {
@@ -33,6 +34,31 @@ export const SECTIONS = [[FOOD, "f"], [DRINKS, ""]].flatMap(([list, p]) => list.
   })),
 })));
 export const ITEMS = new Map(SECTIONS.flatMap((x) => x.items).map((i) => [i.base, i]));
+
+// ---------- Правки меню из бота: цены, скрытые и новые позиции ----------
+const LIST = SECTIONS.map((s) => s.items.map((i) => i.price));   // цены из index.html
+export function applyMenu({ price: prices = {}, hide = [], add = [] } = {}) {
+  SECTIONS.forEach((s, n) => {
+    s.items.length = LIST[n].length;
+    s.items.forEach((i, k) => { i.price = LIST[n][k]; });
+    for (const a of add) if (a.sec === s.id) s.items.push({ base: `${s.id}-${s.items.length}`, key: itemKey(s, a.name), name: a.name, price: a.price, ing: [], extra: true });
+    for (const i of s.items) { i.price = prices[i.key] ?? i.price; i.hide = hide.includes(i.key); }
+  });
+  ITEMS.clear();
+  SECTIONS.forEach((s) => s.items.forEach((i) => ITEMS.set(i.base, i)));
+}
+export const itemKey = (s, name) => `${s.id[0] === "f" ? "f" : ""}|${s.name}|${name}`;
+export const loadMenu = async () => applyMenu(await getMenu());
+// Что изменилось по сравнению с index.html: это получает сайт
+export function menuChanges() {
+  const price = {}, hide = [], add = [];
+  SECTIONS.forEach((s, n) => s.items.forEach((i, k) => {
+    if (i.extra) add.push([s.id, i.name, i.price]);
+    else if (i.price !== LIST[n][k]) price[i.base] = i.price;
+    if (i.hide) hide.push(i.base);
+  }));
+  return { price, hide, add };
+}
 
 // Время Ташкента (UTC+5, без перевода часов)
 export function tashkent(t = Date.now()) {

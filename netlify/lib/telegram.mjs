@@ -49,12 +49,22 @@ export async function sendAll(text, buttons) {
   return res.filter(Boolean);
 }
 
+// Ответ на сообщение с заказом во всех группах
+export async function replyAll(msgs, text, extra) {
+  const res = await Promise.all(msgs.map((m) => telegram("sendMessage", {
+    chat_id: m.chat, text, reply_parameters: { message_id: m.msg, allow_sending_without_reply: true }, ...extra,
+  })));
+  return res.filter((r) => r.ok).map((r) => ({ chat: r.result.chat.id, msg: r.result.message_id }));
+}
+export const removeAll = (msgs) => Promise.all((msgs || []).map((m) => telegram("deleteMessage", { chat_id: m.chat, message_id: m.msg })));
+
 // Telegram подписывает свои запросы этим словом, поэтому чужой запрос бот не примет
 export const secret = () => createHmac("sha256", config().token).update("asia-webhook").digest("hex");
 
 const COMMANDS = [
   { command: "stop", description: "Стоп-лист: что закончилось" },
-  { command: "report", description: "Отчёт за сегодня" },
+  { command: "report", description: "Отчёт: сегодня, неделя, месяц" },
+  { command: "menu", description: "Цены и позиции меню" },
   { command: "staff", description: "Пароли персонала для сайта" },
 ];
 // Подключаем кнопки бота. Чужой адрес, если бот уже где-то работает, не трогаем

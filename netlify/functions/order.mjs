@@ -4,9 +4,9 @@
 //   CHAT_IDS        — номера групп через запятую, например -1001111111111,-1002222222222
 //   ALLOWED_ORIGIN  — необязательно: другой сайт, с которого можно слать заказы, например https://hotel.uz
 //   GEO_RADIUS_M    — необязательно: с какого расстояния от отеля принимать заказы, в метрах (обычно 200; 0 — не проверять)
-import { ITEMS, MENU_ID, ROOMS, RULES, isOpen, readItems, sum, tashkent } from "../lib/menu.mjs";
-import { config as bot, connectBot, sendAll, telegram } from "../lib/telegram.mjs";
-import { addRecord, changeRecord, getPlace, getRecord, getStop, newId, removeKey } from "../lib/store.mjs";
+import { ITEMS, MENU_ID, ROOMS, RULES, isOpen, loadMenu, menuChanges, readItems, sum, tashkent } from "../lib/menu.mjs";
+import { config as bot, connectBot, replyAll, sendAll, telegram } from "../lib/telegram.mjs";
+import { addRecord, changeRecord, getPlace, getRecord, getStop, newId, removeRecord } from "../lib/store.mjs";
 import { buttonsFor } from "../lib/buttons.mjs";
 import { line, sameSite, tooMany } from "../lib/http.mjs";
 
@@ -55,6 +55,19 @@ function deviceLines(device, agent) {
 // Хранилище может быть недоступно: заказ всё равно должен дойти
 const safe = async (f, or) => { try { return await f(); } catch (e) { console.error("store", e); return or; } };
 
+const soldOut = (stop) => [...ITEMS.values()].filter((i) => i.hide || stop.includes(i.key)).map((i) => i.base);
+const SERVICES = { clean: "🧹 Уборка номера", towels: "🛁 Полотенца в номер", taxi: "🚕 Вызвать такси", late: "🕐 Поздний выезд" };
+// Оценка заказа: один раз и только после «Готово, несём»
+async function rate(b) {
+  const s = b.stars, text = line(b.text, RULES.maxNote);
+  if (!Number.isInteger(s) || s < 1 || s > 5) return false;
+  const { rec, done } = await changeRecord(b.id, (r) => (r.type === "order" && r.st === "ready" && !r.rate ? { ...r, rate: { s } } : null));
+  if (!done) return !!(rec && rec.rate);   // повтор после обрыва связи
+  const bad = s <= 3;
+  await replyAll(rec.msgs, `${bad ? "⚠️" : "⭐"} Оценка ${s} из 5 · заказ № ${rec.no}${text ? "\n💬 " + text : ""}${bad ? "\n\nГость недоволен, свяжитесь с ним: телефон в заказе." : ""}`, { disable_notification: !bad });
+  return true;
+}
+
 // Проверка настроек: /.netlify/functions/order?check=1. Токен и номера не показывает, заодно подключает кнопки бота
 async function check() {
   const { token, ids } = bot();
@@ -89,10 +102,11 @@ export default async (req, context) => {
     if (url.searchParams.has("check")) return tooMany("check", 10, now) ? fail(429, "too many") : json(200, await check());
     if (url.searchParams.has("state")) {   // стоп-лист и статусы заказов этого гостя
       const wanted = url.searchParams.get("state").split(",").filter(newId).slice(0, 12);
-      const [stop, ...recs] = await Promise.all([safe(getStop, []), ...wanted.map((id) => safe(() => getRecord(id), null))]);
-      return json(200, { ok: true, open: isOpen(), stop: [...ITEMS.values()].filter((i) => stop.includes(i.key)).map((i) => i.base),
+      const [stop, , ...recs] = await Promise.all([safe(getStop, []), safe(loadMenu), ...wanted.map((id) => safe(() => getRecord(id), null))]);
+      return json(200, { ok: true, open: isOpen(), stop: soldOut(stop), menu: menuChanges(),
         st: Object.fromEntries(wanted.map((id, i) => [id, recs[i] ? recs[i].st : ""])),
-        ago: Object.fromEntries(wanted.flatMap((id, i) => (recs[i] && recs[i].et ? [[id, now - recs[i].et]] : []))) });   // сколько прошло с нажатия кнопки
+        ago: Object.fromEntries(wanted.flatMap((id, i) => (recs[i] && recs[i].et ? [[id, now - recs[i].et]] : []))),   // сколько прошло с нажатия кнопки
+        due: Object.fromEntries(wanted.flatMap((id, i) => (recs[i] && recs[i].due ? [[id, recs[i].due - now]] : []))) });   // через сколько принесут
     }
   }
   if (req.method !== "POST") return fail(405, "method");
@@ -105,9 +119,15 @@ export default async (req, context) => {
   let body;
   try { body = JSON.parse(raw) || {}; } catch { return fail(400, "bad json"); }
 
-  const call = body.type === "call", { time } = tashkent(now);
   if (!newId(body.id)) return fail(400, "data");
-  const who = guestLines(body.guest, time, !call && /^\d{4}$/.test(body.no) ? body.no : "");
+  const ip = "ip:" + ((context && context.ip) || "unknown");
+  if (body.type === "rate") {
+    if (tooMany(ip, MAX_PER_IP, now)) return fail(429, "too many");
+    return await safe(() => rate(body), false) ? json(200, { ok: true }) : fail(409, "data");
+  }
+
+  const call = body.type === "call", service = body.type === "service", { time } = tashkent(now);
+  const who = guestLines(body.guest, time, !call && !service && /^\d{4}$/.test(body.no) ? body.no : "");
   if (!Array.isArray(who)) return fail(400, who);
   if (!isOpen(now, body.guest)) return fail(409, "closed");
   who.push(`Язык гостя: ${LANG[body.lang] || LANG.en}`);
@@ -115,7 +135,14 @@ export default async (req, context) => {
   let rec = { type: "call", t: now, st: "new", log: [] }, text;
   if (call) {
     text = ["🔔 Гость зовёт официанта", "", ...who].join("\n");
+  } else if (service) {
+    const kind = Object.hasOwn(SERVICES, body.kind) && body.kind, note = line(body.note, RULES.maxNote);
+    if (!kind) return fail(400, "data");
+    if (kind !== "taxi" && body.guest.place !== "room") return fail(400, "room");
+    rec = { ...rec, type: "service", kind };
+    text = [SERVICES[kind], "", ...who, ...(note ? ["", "💬 " + note] : [])].join("\n");
   } else {
+    await safe(loadMenu);
     const items = readItems(body.items);
     if (!items) return fail(409, "menu");
     const total = items.reduce((a, x) => a + x.item.price * x.q, 0);
@@ -124,8 +151,8 @@ export default async (req, context) => {
     items.forEach((x) => { count[x.item.base] = (count[x.item.base] || 0) + x.q; });
     if (Object.values(count).some((n) => n > RULES.maxQty)) return fail(400, "limit");
     if (body.pay !== "cash" && body.pay !== "card") return fail(400, "data");
-    const stop = await safe(getStop, []), out = [...new Set(items.filter((x) => stop.includes(x.item.key)).map((x) => x.item.base))];
-    if (out.length) return fail(409, "stop", { stop: [...ITEMS.values()].filter((i) => stop.includes(i.key)).map((i) => i.base) });
+    const stop = await safe(getStop, []), out = [...new Set(items.filter((x) => x.item.hide || stop.includes(x.item.key)).map((x) => x.item.base))];
+    if (out.length) return fail(409, "stop", { stop: soldOut(stop) });
     const pct = [5, 10, 20].includes(body.tip) ? body.tip : 0, tip = Math.round((total * pct) / 100 / 1000) * 1000;
     const note = line(body.note, RULES.maxNote);
     rec = { ...rec, type: "order", no: body.no, sum: total, tip, pay: body.pay, items: Object.entries(count).map(([b, q]) => [ITEMS.get(b).name, q]) };
@@ -146,7 +173,7 @@ export default async (req, context) => {
     if (p && now < p.until && distance(p, body.geo) <= p.r + Math.min(body.geo.acc, MAX_ERROR_M)) place = "";
   }
   if (place) return fail(403, place);
-  if (tooMany("ip:" + ((context && context.ip) || "unknown"), MAX_PER_IP, now) || tooMany("all", MAX_TOTAL, now)) return fail(429, "too many");
+  if (tooMany(ip, MAX_PER_IP, now) || tooMany("all", MAX_TOTAL, now)) return fail(429, "too many");
   if (!bot().token) return fail(500, "server not configured");
 
   // Повтор после обрыва связи: этот заказ уже дошёл, второй раз не отправляем
@@ -157,7 +184,7 @@ export default async (req, context) => {
   const saved = before === null && await safe(async () => { await addRecord(body.id, { ...rec, msgs: [] }); return true; }, false);
   const msgs = await sendAll(text, saved ? buttonsFor(rec, body.id) : null);
   if (!msgs.length) {
-    if (saved) await safe(() => removeKey("rec/" + body.id));
+    if (saved) await safe(() => removeRecord(body.id));
     return fail(502, "telegram");
   }
   if (saved) await safe(() => changeRecord(body.id, (r) => ({ ...r, msgs })));
