@@ -1,4 +1,4 @@
-// Каждые две минуты в рабочие часы: напоминает в группе о заказах, которые никто не принял
+// Каждые три минуты: напоминает в группе о заказах, которые никто не принял
 import { changeRecord, getRecord, stopWaiting, waitingIds } from "../lib/store.mjs";
 import { removeAll, replyAll } from "../lib/telegram.mjs";
 
@@ -22,4 +22,4 @@ async function check(id) {
 export default async () => {
   for (const id of await waitingIds()) await check(id).catch((e) => console.error("remind", id, e));
 };
-export const config = { schedule: "*/2 5-17 * * *" };   // 10:00–22:58 по Ташкенту
+export const config = { schedule: "*/3 * * * *" };   // круглые сутки: бар работает и ночью

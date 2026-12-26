@@ -129,7 +129,7 @@ export default async (req, context) => {
   const call = body.type === "call", service = body.type === "service", { time } = tashkent(now);
   const who = guestLines(body.guest, time, !call && !service && /^\d{4}$/.test(body.no) ? body.no : "");
   if (!Array.isArray(who)) return fail(400, who);
-  if (!isOpen(now, body.guest)) return fail(409, "closed");
+  const kitchen = isOpen(now, body.guest);   // бар и вызов официанта работают круглосуточно
   who.push(`Язык гостя: ${LANG[body.lang] || LANG.en}`);
 
   let rec = { type: "call", t: now, st: "new", log: [] }, text;
@@ -138,6 +138,7 @@ export default async (req, context) => {
   } else if (service) {
     const kind = Object.hasOwn(SERVICES, body.kind) && body.kind, note = line(body.note, RULES.maxNote);
     if (!kind || !RULES.services) return fail(400, "data");
+    if (!kitchen) return fail(409, "closed");
     if (kind !== "taxi" && body.guest.place !== "room") return fail(400, "room");
     rec = { ...rec, type: "service", kind };
     text = [SERVICES[kind], "", ...who, ...(note ? ["", "💬 " + note] : [])].join("\n");
@@ -145,6 +146,7 @@ export default async (req, context) => {
     await safe(loadMenu);
     const items = readItems(body.items);
     if (!items) return fail(409, "menu");
+    if (!kitchen && items.some((x) => x.item.base[0] === "f")) return fail(409, "closed");
     const total = items.reduce((a, x) => a + x.item.price * x.q, 0);
     if (body.menu !== MENU_ID || body.total !== total) return fail(409, "menu");   // у гостя открыто старое меню
     const count = {};
