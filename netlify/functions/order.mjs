@@ -137,7 +137,7 @@ export default async (req, context) => {
     text = ["🔔 Гость зовёт официанта", "", ...who].join("\n");
   } else if (service) {
     const kind = Object.hasOwn(SERVICES, body.kind) && body.kind, note = line(body.note, RULES.maxNote);
-    if (!kind) return fail(400, "data");
+    if (!kind || !RULES.services) return fail(400, "data");
     if (kind !== "taxi" && body.guest.place !== "room") return fail(400, "room");
     rec = { ...rec, type: "service", kind };
     text = [SERVICES[kind], "", ...who, ...(note ? ["", "💬 " + note] : [])].join("\n");

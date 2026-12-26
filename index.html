@@ -137,7 +137,7 @@ summary::-webkit-details-marker{display:none}
 .shut{margin:4px 0 14px;text-align:center;color:var(--gold);font-weight:600;font-size:15px}.shut:empty{display:none}
 .call-btn{display:block;width:100%;margin:16px 0 0;padding:18px 20px;border:0;border-radius:26px;color:var(--ivory);font:700 17px Manrope,sans-serif;cursor:pointer}
 .call-btn:disabled{opacity:.7}
-#svcBtn{margin-top:10px}
+#svcBtn{margin-top:10px}#svcBtn[hidden]{display:none}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.svc .tip{min-height:52px;padding:10px 8px;line-height:1.25}
 .pairs{margin:14px 0 6px;padding:14px 16px 6px;border-radius:20px;border:1px solid var(--edge);background:rgba(255,255,255,.06)}
 .pairs>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}.pairs small{display:block;color:var(--muted);font-size:14px}
@@ -433,7 +433,7 @@ footer b{color:var(--gold);font-weight:600}
       <a class="glass card bar" href="#bar"><span class="ico" aria-hidden="true">🍸</span><div><h2 id="cardBarTitle"></h2><p id="cardBarDesc"></p></div><span class="go" aria-hidden="true">›</span></a>
     </div>
     <button type="button" class="glass call-btn" id="callBtn" onclick="callWaiter()"></button>
-    <button type="button" class="glass call-btn" id="svcBtn" onclick="openServices()"></button>
+    <button type="button" class="glass call-btn" id="svcBtn" onclick="openServices()" hidden></button>
     <div class="glass contacts">
       <h3 id="contactsTitle"></h3>
       <div class="contact-row"><span id="rowRest"></span><a href="tel:256">256</a></div>
@@ -1057,7 +1057,7 @@ const tipSum = total => Math.round(total * tipPct / 100 / 1000) * 1000;
 let note = "";             // комментарий к заказу
 let pay = "";              // cash | card: официант знает, брать ли терминал
 // Правила заказа. Сервер берёт их, комнаты и меню прямо из этого файла
-const RULES = { open: 10, close: 22, maxQty: 20, maxNote: 200, openUntil: "2026-12-24T19:02:00Z", early: { room: "205", until: "2026-12-25T05:00:00Z" } };   // часы по Ташкенту; openUntil: до этого времени открыто и вне часов работы; early: то же для одной комнаты
+const RULES = { open: 10, close: 22, maxQty: 20, maxNote: 200, services: false, openUntil: "2026-12-24T19:02:00Z", early: { room: "205", until: "2026-12-25T05:00:00Z" } };   // часы по Ташкенту; openUntil: до этого времени открыто и вне часов работы; early: то же для одной комнаты; services: показывать «Услуги в номер»
 // Комнаты отеля
 const ROOMS = new Set((
   "100 101 102 103 104 105 106 107 108 109 110 111 112 114 115 " +
@@ -1271,6 +1271,7 @@ function renderTrack() {
   const next = [track.order, track.svc].filter(o => o && (o.st === "ready" || o.st === "going")).map(readyLeft)
     .concat(track.order && track.order.st === "ready" ? [readyLeft(track.order) + RATE_MS - READY_MS] : [], track.order && track.order.due ? [track.order.due - Date.now()] : []).filter(ms => ms > 0);
   if (next.length) hideTimer = setTimeout(renderTrack, Math.min(...next) + 50);
+  $("svcBtn").hidden = !RULES.services;
   $("svcBtn").textContent = `🛎 ${ui("svcBtn")}`;
   $("callBtn").textContent = callText();
   $("shut").textContent = isOpen() ? "" : "🌙 " + ui("closed");
